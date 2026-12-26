@@ -30,6 +30,7 @@ readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
 readonly CURRENT_FILE="$STATE_DIR/current.json"
 readonly ALERT_FILE="$STATE_DIR/alert.json"
 readonly LOCK_FILE="$STATE_DIR/lock"
+readonly DEFAULT_EXCLUSIONS=(.cache .local/share/Trash .local/share/Steam node_modules)
 
 fail() { # fail <código> <mensagem>
 	printf 'clamav-scan: %s\n' "$2" >&2
@@ -77,6 +78,26 @@ acquire_lock() {
 	flock -n 9 || fail 1 "outra varredura segura o lock $LOCK_FILE; aguarde ela terminar"
 }
 
+cmd_full() { # cmd_full [--exclude <padrão>]...
+	local -a exclusion_args=()
+	while [[ $# -gt 0 ]]; do
+		[[ $1 == --exclude && $# -ge 2 ]] || fail 2 "argumento inválido: '$1'; uso: clamav-scan full [--exclude <padrão>]..."
+		exclusion_args+=(--exclude "$2")
+		shift 2
+	done
+	if [[ ${#exclusion_args[@]} -eq 0 ]]; then
+		mapfile -t exclusion_args < <(default_exclusion_args)
+	fi
+	start_scan full "$HOME" "${exclusion_args[@]}"
+}
+
+default_exclusion_args() {
+	local pattern
+	for pattern in "${DEFAULT_EXCLUSIONS[@]}"; do
+		printf -- '--exclude\n%s\n' "$pattern"
+	done
+}
+
 init_scan() { # init_scan <tipo> <alvo>
 	SCAN_TYPE=$1
 	SCAN_TARGET=$2
@@ -98,9 +119,25 @@ write_current() {
 		'{$id, $type, $target, $engine, $started}' | write_atomic "$CURRENT_FILE"
 }
 
-build_file_list() {
-	find "$SCAN_TARGET" -type f ! -name $'*\n*' -print >"$FILE_LIST" 2>>"$SCAN_LOG" || true
+# O clamdscan ignora --exclude-dir; as exclusões viram -prune no find e o
+# scanner recebe só a lista resultante (RNF3, docs/decisoes.md D2).
+build_file_list() { # build_file_list [--exclude <padrão>]...
+	local -a prune=(-path "$STATE_DIR")
+	while [[ $# -gt 0 ]]; do
+		prune+=(-o "$(exclusion_test "$2")" "$(exclusion_value "$2")")
+		shift 2
+	done
+	find "$SCAN_TARGET" \( "${prune[@]}" \) -prune -o -type f ! -name $'*\n*' -print >"$FILE_LIST" 2>>"$SCAN_LOG" || true
 	SCAN_FILES=$(wc -l <"$FILE_LIST")
+}
+
+# Sem "/" casa o nome em qualquer nível; com "/" é relativo à raiz da varredura.
+exclusion_test() {
+	[[ $1 == */* ]] && echo -path || echo -name
+}
+
+exclusion_value() {
+	[[ $1 == */* ]] && echo "$SCAN_TARGET/$1" || echo "$1"
 }
 
 run_scanner() {
@@ -207,7 +244,7 @@ format_duration() { # format_duration <segundos>
 	printf '%ds' "$seconds"
 }
 
-cmd_run() { # cmd_run <tipo> <alvo>
+cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
 	acquire_lock
 	init_scan "$1" "$2"
 	trap finish_cancelled TERM INT
@@ -215,7 +252,8 @@ cmd_run() { # cmd_run <tipo> <alvo>
 		finish_scan error "alvo não encontrado: $SCAN_TARGET"
 		return
 	fi
-	build_file_list
+	shift 2
+	build_file_list "$@"
 	run_scanner
 }
 
@@ -244,6 +282,7 @@ main() {
 	local command=${1:-}
 	shift || true
 	case $command in
+	full) cmd_full "$@" ;;
 	folder) cmd_folder "$@" ;;
 	cancel) cmd_cancel ;;
 	ack) cmd_ack ;;
