@@ -28,6 +28,7 @@ readonly STATE_DIR="$STATE_HOME/clamav-widget"
 readonly LOG_DIR="$STATE_DIR/logs"
 readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
 readonly CURRENT_FILE="$STATE_DIR/current.json"
+readonly ALERT_FILE="$STATE_DIR/alert.json"
 
 fail() { # fail <código> <mensagem>
 	printf 'clamav-scan: %s\n' "$2" >&2
@@ -101,12 +102,16 @@ run_scanner() {
 status_from_exit() {
 	case $1 in
 	0) echo ok ;;
+	1) echo infected ;;
 	*) echo error ;;
 	esac
 }
 
 finish_scan() { # finish_scan <status>
 	append_history "$1"
+	if [[ $1 == infected ]]; then
+		record_alert
+	fi
 	notify_result "$1"
 	rm -f "$CURRENT_FILE" "$FILE_LIST"
 }
@@ -115,9 +120,29 @@ append_history() { # append_history <status>
 	jq -cn --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
 		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" --arg ended "$(date -Iseconds)" \
 		--argjson duration "$(elapsed_seconds)" --argjson files "$SCAN_FILES" \
-		--argjson infected 0 --arg status "$1" --arg log "$SCAN_LOG" \
+		--argjson infected "$(infected_count)" --arg status "$1" --arg log "$SCAN_LOG" \
 		'{$id, $type, $target, $engine, $started, $ended, $duration, $files, $infected, $status, $log}' \
 		>>"$HISTORY_FILE"
+}
+
+infected_count() {
+	grep -c ' FOUND$' "$SCAN_LOG" || true
+}
+
+# Linhas "caminho: Assinatura FOUND" do log em [{path, signature}].
+found_entries() {
+	jq -Rn '[inputs | capture("^(?<path>.*): (?<signature>\\S+) FOUND$")]' \
+		< <(grep ' FOUND$' "$SCAN_LOG")
+}
+
+# O alerta acumula varreduras infectadas até o "Marcar como revisado"; uma
+# varredura limpa não o remove (RF8). Arquivo corrompido recomeça do zero.
+record_alert() {
+	local entry
+	entry=$(jq -n --arg id "$SCAN_ID" --arg at "$(date -Iseconds)" --arg log "$SCAN_LOG" \
+		--argjson infected "$(found_entries)" '{$id, $at, $log, $infected}')
+	{ jq --argjson entry "$entry" '.scans += [$entry]' "$ALERT_FILE" 2>/dev/null ||
+		jq -n --argjson entry "$entry" '{scans: [$entry]}'; } | write_atomic "$ALERT_FILE"
 }
 
 elapsed_seconds() {
@@ -125,6 +150,10 @@ elapsed_seconds() {
 }
 
 notify_result() { # notify_result <status>
+	if [[ $1 == infected ]]; then
+		notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG"
+		return
+	fi
 	notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")"
 }
 
