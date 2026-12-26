@@ -48,6 +48,13 @@ write_atomic() {
 	mv "$1.tmp" "$1"
 }
 
+# Sem jq não há como gravar JSON; só resta avisar (RNF4, docs/decisoes.md D8).
+require_jq() {
+	command -v jq >/dev/null && return
+	notify -u critical "ClamAV: jq não encontrado" "Instale com: sudo pacman -S jq"
+	fail 3 "jq não encontrado no PATH; instale com 'sudo pacman -S jq'"
+}
+
 usage() {
 	sed -n '/^# Uso:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
@@ -55,6 +62,7 @@ usage() {
 # A unidade systemd não herda o ambiente do shell; XDG_STATE_HOME garante que
 # ela grave onde o QML lê (RNF1).
 start_scan() { # start_scan <tipo> <alvo> [--exclude <padrão>]...
+	require_jq
 	# Uma varredura por vez (RF6).
 	if systemctl --user is-active --quiet "$UNIT_NAME"; then
 		notify "ClamAV" "Já existe uma varredura em andamento."
@@ -264,6 +272,7 @@ format_duration() { # format_duration <segundos>
 }
 
 cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
+	require_jq
 	acquire_lock
 	init_scan "$1" "$2"
 	trap finish_cancelled TERM INT
