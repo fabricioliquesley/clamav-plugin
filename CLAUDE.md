@@ -84,7 +84,9 @@ Formato: `<tipo>(<escopo opcional>): <descrição>`
   (RF8).
 - Notificação é disparada pelo wrapper com `notify-send -a "ClamAV"`, nunca
   pelo QML (RNF2).
-- Faltou `clamd` ou `jq`: registre `error`, notifique e avise no painel.
+- `clamd` parado: use o fallback `clamscan` e avise na notificação. `jq` ausente:
+  notifique e saia com código 3, sem linha no JSONL (sem `jq` não há JSON);
+  o painel avisa (ver `docs/decisoes.md`).
 - Estado em `~/.local/state/clamav-widget/` (`scans.jsonl`, `logs/<timestamp>.log`,
   `current.json`, `alert.json`). Configuração só pela entrada do widget em
   `shell.json` (`barWidget.defaults`/`schema`): limiares de cor (7 e 14 dias) e
