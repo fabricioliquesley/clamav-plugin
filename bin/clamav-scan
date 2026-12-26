@@ -92,6 +92,10 @@ build_file_list() {
 
 run_scanner() {
 	local exit_code=0
+	if ((SCAN_FILES == 0)); then
+		finish_scan ok
+		return
+	fi
 	"${SCANNER_CMD[@]}" --infected --file-list="$FILE_LIST" >>"$SCAN_LOG" 2>&1 &
 	SCAN_PID=$!
 	wait "$SCAN_PID" || exit_code=$?
@@ -107,7 +111,10 @@ status_from_exit() {
 	esac
 }
 
-finish_scan() { # finish_scan <status>
+finish_scan() { # finish_scan <status> [mensagem para o log]
+	if [[ -n ${2:-} ]]; then
+		printf '%s\n' "$2" >>"$SCAN_LOG"
+	fi
 	append_history "$1"
 	if [[ $1 == infected ]]; then
 		record_alert
@@ -117,12 +124,28 @@ finish_scan() { # finish_scan <status>
 }
 
 append_history() { # append_history <status>
+	ensure_trailing_newline "$HISTORY_FILE"
 	jq -cn --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
 		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" --arg ended "$(date -Iseconds)" \
-		--argjson duration "$(elapsed_seconds)" --argjson files "$SCAN_FILES" \
+		--argjson duration "$(elapsed_seconds)" --argjson files "$(files_for_status "$1")" \
 		--argjson infected "$(infected_count)" --arg status "$1" --arg log "$SCAN_LOG" \
 		'{$id, $type, $target, $engine, $started, $ended, $duration, $files, $infected, $status, $log}' \
 		>>"$HISTORY_FILE"
+}
+
+# Uma linha truncada (shell morto no meio da escrita) não pode grudar na próxima.
+ensure_trailing_newline() {
+	if [[ -s $1 && -n $(tail -c 1 "$1") ]]; then
+		echo >>"$1"
+	fi
+}
+
+# Só varreduras concluídas sabem quantos arquivos foram varridos.
+files_for_status() {
+	case $1 in
+	ok | infected) echo "$SCAN_FILES" ;;
+	*) echo null ;;
+	esac
 }
 
 infected_count() {
@@ -150,11 +173,11 @@ elapsed_seconds() {
 }
 
 notify_result() { # notify_result <status>
-	if [[ $1 == infected ]]; then
-		notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG"
-		return
-	fi
-	notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")"
+	case $1 in
+	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")" ;;
+	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
+	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
+	esac
 }
 
 format_duration() { # format_duration <segundos>
@@ -172,6 +195,10 @@ format_duration() { # format_duration <segundos>
 
 cmd_run() { # cmd_run <tipo> <alvo>
 	init_scan "$1" "$2"
+	if [[ ! -d $SCAN_TARGET ]]; then
+		finish_scan error "alvo não encontrado: $SCAN_TARGET"
+		return
+	fi
 	build_file_list
 	run_scanner
 }
