@@ -29,6 +29,7 @@ readonly LOG_DIR="$STATE_DIR/logs"
 readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
 readonly CURRENT_FILE="$STATE_DIR/current.json"
 readonly ALERT_FILE="$STATE_DIR/alert.json"
+readonly LOCK_FILE="$STATE_DIR/lock"
 
 fail() { # fail <código> <mensagem>
 	printf 'clamav-scan: %s\n' "$2" >&2
@@ -53,6 +54,11 @@ usage() {
 # A unidade systemd não herda o ambiente do shell; XDG_STATE_HOME garante que
 # ela grave onde o QML lê (RNF1).
 start_scan() { # start_scan <tipo> <alvo> [--exclude <padrão>]...
+	# Uma varredura por vez (RF6).
+	if systemctl --user is-active --quiet "$UNIT_NAME"; then
+		notify "ClamAV" "Já existe uma varredura em andamento."
+		fail 1 "já existe uma varredura em andamento (unidade $UNIT_NAME); aguarde ou use 'clamav-scan cancel'"
+	fi
 	systemd-run --user --unit="$UNIT_NAME" --collect --quiet \
 		--setenv=XDG_STATE_HOME="$STATE_HOME" \
 		-- "$(readlink -f "${BASH_SOURCE[0]}")" _run "$@"
@@ -62,6 +68,13 @@ cmd_folder() {
 	[[ $# -eq 1 ]] || fail 2 "uso: clamav-scan folder <caminho>"
 	[[ -d $1 ]] || fail 2 "pasta não encontrada: '$1'; informe um diretório existente"
 	start_scan folder "$(realpath "$1")"
+}
+
+# Segunda defesa do RF6, caso a unidade seja iniciada por fora do modo público.
+acquire_lock() {
+	mkdir -p "$STATE_DIR"
+	exec 9>"$LOCK_FILE"
+	flock -n 9 || fail 1 "outra varredura segura o lock $LOCK_FILE; aguarde ela terminar"
 }
 
 init_scan() { # init_scan <tipo> <alvo>
@@ -194,6 +207,7 @@ format_duration() { # format_duration <segundos>
 }
 
 cmd_run() { # cmd_run <tipo> <alvo>
+	acquire_lock
 	init_scan "$1" "$2"
 	if [[ ! -d $SCAN_TARGET ]]; then
 		finish_scan error "alvo não encontrado: $SCAN_TARGET"
