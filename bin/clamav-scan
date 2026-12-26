@@ -176,11 +176,17 @@ cmd_run() { # cmd_run <tipo> <alvo>
 	run_scanner
 }
 
+# "Marcar como revisado" (RF8).
+cmd_ack() {
+	rm -f "$ALERT_FILE"
+}
+
 main() {
 	local command=${1:-}
 	shift || true
 	case $command in
 	folder) cmd_folder "$@" ;;
+	ack) cmd_ack ;;
 	_run) cmd_run "$@" ;;
 	-h | --help) usage ;;
 	*)
