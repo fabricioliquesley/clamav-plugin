@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#
+# clamav-scan: dispara e registra varreduras do ClamAV para o widget fls.clamav.
+#
+# Uso:
+#   clamav-scan full [--exclude <padrão>]...   varre o $HOME
+#   clamav-scan folder <caminho>               varre uma pasta
+#   clamav-scan cancel                         cancela a varredura em andamento
+#   clamav-scan ack                            marca o alerta de infecção como revisado
+#
+# Exemplos:
+#   clamav-scan full
+#   clamav-scan full --exclude .cache --exclude .local/share/Steam
+#   clamav-scan folder ~/Downloads
+#   clamav-scan cancel
+#   clamav-scan ack
+#
+# Padrões de exclusão sem "/" casam o nome em qualquer nível (node_modules);
+# com "/" são relativos ao $HOME (.local/share/Steam). Sem --exclude, valem
+# .cache, .local/share/Trash, .local/share/Steam e node_modules.
+#
+# O modo interno "_run" só deve rodar dentro da unidade systemd (RNF1).
+set -euo pipefail
+
+usage() {
+	sed -n '/^# Uso:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+}
+
+main() {
+	local command=${1:-}
+	case $command in
+	-h | --help) usage ;;
+	*)
+		usage >&2
+		exit 2
+		;;
+	esac
+}
+
+main "$@"
