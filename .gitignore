@@ -1,0 +1,18 @@
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# QML / Qt
+*.qmlc
+*.jsc
+.qmlls.ini
+
+# Testes locais (EICAR, logs e estado temporário)
+test/tmp/
+*.log
+
+# Claude Code
+.claude/settings.local.json
