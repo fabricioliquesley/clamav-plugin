@@ -2,7 +2,7 @@
 
 Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara varreduras do [ClamAV](https://www.clamav.net), roda tudo em segundo plano, guarda o histórico e mostra há quantos dias não é feita uma varredura completa.
 
-> **Status: em desenvolvimento.** Ainda não há versão estável. O escopo está em [`PRD.md`](PRD.md) e o andamento em [`PLAN.md`](PLAN.md).
+> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`) está pronto e testado; o widget e o painel ainda não. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
 
 ## Recursos planejados
 
@@ -27,11 +27,30 @@ sudo systemctl enable --now clamav-freshclam clamav-daemon
 
 Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo.
 
+## Uso pelo terminal
+
+O widget chama o wrapper `bin/clamav-scan`, que também pode ser usado direto:
+
+```bash
+bin/clamav-scan full                          # $HOME com as exclusões padrão
+bin/clamav-scan full --exclude .cache --exclude .local/share/Steam
+bin/clamav-scan folder ~/Downloads
+bin/clamav-scan cancel                        # cancela a varredura em andamento
+bin/clamav-scan ack                           # marca o alerta de infecção como revisado
+```
+
+A varredura roda na unidade `clamav-scan` do `systemd --user` e termina com uma notificação. Acompanhe com `systemctl --user status clamav-scan`.
+
+Exclusões: padrões sem `/` casam o nome em qualquer nível (`node_modules`); com `/` são relativos ao `$HOME` (`.local/share/Steam`). Sem `--exclude`, valem `.cache`, `.local/share/Trash`, `.local/share/Steam` e `node_modules`. As exclusões não se aplicam à varredura de pasta.
+
+Códigos de saída: `0` sucesso, `1` já existe varredura em andamento (ou nada para cancelar), `2` uso incorreto, `3` falta o `jq`.
+
 ## Limitações conhecidas
 
 - Sem porcentagem de progresso: o ClamAV não informa quanto falta.
-- Cancelar pode levar alguns segundos para o `clamd` parar de trabalhar.
 - Sem quarentena nem remoção: trate os arquivos infectados manualmente.
+- Arquivos com quebra de linha no nome não são varridos.
+- O número de arquivos é o total enviado ao scanner; em varreduras canceladas ou com erro ele fica em branco.
 
 ## Instalação
 
@@ -52,10 +71,16 @@ omarchy plugin enable fls.clamav
 
 Antes de instalar pelo GitHub, remova o link (`rm ~/.config/omarchy/plugins/fls.clamav`): dois plugins com o mesmo id se sobrescrevem.
 
-Testes (requer `bats`; os unitários não precisam de ClamAV nem systemd):
+Testes (requer `bats`; os unitários usam fakes em `test/fakes/` e não precisam de ClamAV nem systemd):
 
 ```bash
 bats test/
+```
+
+Integração com o ClamAV real (`clamd` ativo; cria um arquivo EICAR em `/tmp`):
+
+```bash
+CLAMAV_INTEGRATION=1 bats test/integration.bats
 ```
 
 Checagens antes de publicar:
@@ -74,6 +99,8 @@ As convenções do projeto (TDD, commits, regras de tema) estão em [`CLAUDE.md`
 | Item | Local |
 |---|---|
 | Histórico | `~/.local/state/clamav-widget/scans.jsonl` |
+| Varredura em andamento | `~/.local/state/clamav-widget/current.json` |
+| Alerta de infecção pendente | `~/.local/state/clamav-widget/alert.json` |
 | Logs brutos | `~/.local/state/clamav-widget/logs/` |
 | Configuração | entrada do widget em `~/.config/omarchy/shell.json` |
 
