@@ -18,6 +18,8 @@ O passo 0.5 elimina o principal risco da seção 11 do PRD (nomes de API). Regis
 
 ## Fase 1 — Wrapper `bin/clamav-scan`
 
+> **Concluída em 26/12/2026** (branch `fase-1-wrapper`). Decisões em `docs/decisoes.md`. Falta validar no Omarchy real o que os fakes cobrem: `systemd-run --user`, `systemctl --user stop` e `notify-send`.
+
 ### 1.1 Spikes (decisões antes de codar)
 Rodar manualmente e registrar o resultado em `docs/decisoes.md`:
 
