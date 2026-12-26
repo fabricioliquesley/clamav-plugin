@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Fake do systemctl: só entende "--user is-active" e "--user stop".
+# FAKE_UNIT_ACTIVE=1 faz a unidade parecer ativa.
+set -euo pipefail
+"$(dirname "$0")/record-call" systemctl "$@"
+case " $* " in
+*" is-active "*) [[ ${FAKE_UNIT_ACTIVE:-0} == 1 ]] ;;
+*" stop "*) exit 0 ;;
+*) exit 1 ;;
+esac

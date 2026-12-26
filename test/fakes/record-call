@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Registra a chamada de um fake em $FAKE_CALLS_DIR/<nome>, uma linha por chamada,
+# com os argumentos separados por " | " para facilitar as asserções.
+set -euo pipefail
+name=$1
+shift
+mkdir -p "$FAKE_CALLS_DIR"
+(
+	IFS='|'
+	printf '%s\n' "$*" | sed 's/|/ | /g'
+) >>"$FAKE_CALLS_DIR/$name"

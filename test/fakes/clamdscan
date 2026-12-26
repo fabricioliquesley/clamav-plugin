@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Fake do clamdscan/clamscan. Lê a lista de --file-list e reporta FOUND para
+# arquivos cujo conteúdo contém "EICAR". Controles:
+#   FAKE_CLAMD_DOWN=1   --ping falha (código 21), como com o clamd parado
+#   FAKE_SCAN_EXIT=N    força o código de saída da varredura
+#   FAKE_SCAN_SLEEP=N   dorme N segundos no lugar de varrer (teste de cancelamento)
+set -euo pipefail
+name=${FAKE_SCANNER_NAME:-$(basename "$0")}
+"$(dirname "$0")/record-call" "$name" "$@"
+list=""
+for arg in "$@"; do
+	case $arg in
+	--ping) [[ ${FAKE_CLAMD_DOWN:-0} == 1 ]] && exit 21 || exit 0 ;;
+	--file-list=*) list=${arg#--file-list=} ;;
+	esac
+done
+if [[ -n ${FAKE_SCAN_SLEEP:-} ]]; then
+	exec sleep "$FAKE_SCAN_SLEEP"
+fi
+found=0
+while IFS= read -r file; do
+	if grep -q EICAR "$file"; then
+		printf '%s: Eicar-Test-Signature FOUND\n' "$file"
+		found=$((found + 1))
+	fi
+done <"$list"
+printf '\n----------- SCAN SUMMARY -----------\nInfected files: %d\n' "$found"
+if [[ -n ${FAKE_SCAN_EXIT:-} ]]; then
+	exit "$FAKE_SCAN_EXIT"
+fi
+[[ $found -eq 0 ]] && exit 0 || exit 1

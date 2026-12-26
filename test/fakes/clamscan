@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Mesmo comportamento do fake do clamdscan, registrado como clamscan.
+FAKE_SCANNER_NAME=clamscan exec "$(dirname "$0")/clamdscan" "$@"
