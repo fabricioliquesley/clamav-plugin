@@ -15,6 +15,7 @@ for arg in "$@"; do
 	esac
 done
 if [[ -n ${FAKE_SCAN_SLEEP:-} ]]; then
+	echo $$ >"$FAKE_CALLS_DIR/$name.pid"
 	exec sleep "$FAKE_SCAN_SLEEP"
 fi
 found=0

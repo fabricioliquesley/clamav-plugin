@@ -187,6 +187,7 @@ elapsed_seconds() {
 
 notify_result() { # notify_result <status>
 	case $1 in
+	cancelled) notify "Varredura cancelada" "$SCAN_TARGET" ;;
 	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")" ;;
 	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
 	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
@@ -209,12 +210,29 @@ format_duration() { # format_duration <segundos>
 cmd_run() { # cmd_run <tipo> <alvo>
 	acquire_lock
 	init_scan "$1" "$2"
+	trap finish_cancelled TERM INT
 	if [[ ! -d $SCAN_TARGET ]]; then
 		finish_scan error "alvo não encontrado: $SCAN_TARGET"
 		return
 	fi
 	build_file_list
 	run_scanner
+}
+
+cmd_cancel() {
+	systemctl --user is-active --quiet "$UNIT_NAME" || fail 1 "nenhuma varredura em andamento"
+	systemctl --user stop "$UNIT_NAME"
+}
+
+# systemctl stop manda SIGTERM para a unidade; o registro sai daqui (RF7).
+finish_cancelled() {
+	trap - TERM INT
+	if [[ -n ${SCAN_PID:-} ]]; then
+		kill "$SCAN_PID" 2>/dev/null || true
+		wait "$SCAN_PID" 2>/dev/null || true
+	fi
+	finish_scan cancelled
+	exit 143
 }
 
 # "Marcar como revisado" (RF8).
@@ -227,6 +245,7 @@ main() {
 	shift || true
 	case $command in
 	folder) cmd_folder "$@" ;;
+	cancel) cmd_cancel ;;
 	ack) cmd_ack ;;
 	_run) cmd_run "$@" ;;
 	-h | --help) usage ;;
