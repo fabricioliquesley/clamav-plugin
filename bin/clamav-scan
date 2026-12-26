@@ -22,13 +22,137 @@
 # O modo interno "_run" só deve rodar dentro da unidade systemd (RNF1).
 set -euo pipefail
 
+readonly UNIT_NAME="clamav-scan"
+readonly STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+readonly STATE_DIR="$STATE_HOME/clamav-widget"
+readonly LOG_DIR="$STATE_DIR/logs"
+readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
+readonly CURRENT_FILE="$STATE_DIR/current.json"
+
+fail() { # fail <código> <mensagem>
+	printf 'clamav-scan: %s\n' "$2" >&2
+	exit "$1"
+}
+
+# Sem sessão gráfica o notify-send falha; isso não deve derrubar a varredura.
+notify() {
+	notify-send -a "ClamAV" "$@" || true
+}
+
+# Grava a entrada padrão em <arquivo> de uma vez, para o QML nunca ler JSON pela metade.
+write_atomic() {
+	cat >"$1.tmp"
+	mv "$1.tmp" "$1"
+}
+
 usage() {
 	sed -n '/^# Uso:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
+# A unidade systemd não herda o ambiente do shell; XDG_STATE_HOME garante que
+# ela grave onde o QML lê (RNF1).
+start_scan() { # start_scan <tipo> <alvo> [--exclude <padrão>]...
+	systemd-run --user --unit="$UNIT_NAME" --collect --quiet \
+		--setenv=XDG_STATE_HOME="$STATE_HOME" \
+		-- "$(readlink -f "${BASH_SOURCE[0]}")" _run "$@"
+}
+
+cmd_folder() {
+	[[ $# -eq 1 ]] || fail 2 "uso: clamav-scan folder <caminho>"
+	[[ -d $1 ]] || fail 2 "pasta não encontrada: '$1'; informe um diretório existente"
+	start_scan folder "$(realpath "$1")"
+}
+
+init_scan() { # init_scan <tipo> <alvo>
+	SCAN_TYPE=$1
+	SCAN_TARGET=$2
+	SCAN_ID=$(date +%Y%m%dT%H%M%S.%3N)
+	SCAN_STARTED=$(date -Iseconds)
+	SCAN_START_EPOCH=$(date +%s)
+	SCAN_LOG="$LOG_DIR/$SCAN_ID.log"
+	FILE_LIST="$STATE_DIR/$SCAN_ID.files"
+	SCAN_ENGINE=clamdscan
+	SCANNER_CMD=(clamdscan --multiscan --fdpass)
+	mkdir -p "$LOG_DIR"
+	: >"$SCAN_LOG"
+	write_current
+}
+
+write_current() {
+	jq -n --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
+		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" \
+		'{$id, $type, $target, $engine, $started}' | write_atomic "$CURRENT_FILE"
+}
+
+build_file_list() {
+	find "$SCAN_TARGET" -type f ! -name $'*\n*' -print >"$FILE_LIST" 2>>"$SCAN_LOG" || true
+	SCAN_FILES=$(wc -l <"$FILE_LIST")
+}
+
+run_scanner() {
+	local exit_code=0
+	"${SCANNER_CMD[@]}" --infected --file-list="$FILE_LIST" >>"$SCAN_LOG" 2>&1 &
+	SCAN_PID=$!
+	wait "$SCAN_PID" || exit_code=$?
+	finish_scan "$(status_from_exit "$exit_code")"
+}
+
+# Códigos do ClamAV: 0 limpo, 1 vírus encontrado, demais erro.
+status_from_exit() {
+	case $1 in
+	0) echo ok ;;
+	*) echo error ;;
+	esac
+}
+
+finish_scan() { # finish_scan <status>
+	append_history "$1"
+	notify_result "$1"
+	rm -f "$CURRENT_FILE" "$FILE_LIST"
+}
+
+append_history() { # append_history <status>
+	jq -cn --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
+		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" --arg ended "$(date -Iseconds)" \
+		--argjson duration "$(elapsed_seconds)" --argjson files "$SCAN_FILES" \
+		--argjson infected 0 --arg status "$1" --arg log "$SCAN_LOG" \
+		'{$id, $type, $target, $engine, $started, $ended, $duration, $files, $infected, $status, $log}' \
+		>>"$HISTORY_FILE"
+}
+
+elapsed_seconds() {
+	echo $(($(date +%s) - SCAN_START_EPOCH))
+}
+
+notify_result() { # notify_result <status>
+	notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")"
+}
+
+format_duration() { # format_duration <segundos>
+	local seconds=$1
+	if ((seconds >= 3600)); then
+		printf '%dh %02dmin' $((seconds / 3600)) $((seconds % 3600 / 60))
+		return
+	fi
+	if ((seconds >= 60)); then
+		printf '%dmin %02ds' $((seconds / 60)) $((seconds % 60))
+		return
+	fi
+	printf '%ds' "$seconds"
+}
+
+cmd_run() { # cmd_run <tipo> <alvo>
+	init_scan "$1" "$2"
+	build_file_list
+	run_scanner
+}
+
 main() {
 	local command=${1:-}
+	shift || true
 	case $command in
+	folder) cmd_folder "$@" ;;
+	_run) cmd_run "$@" ;;
 	-h | --help) usage ;;
 	*)
 		usage >&2
