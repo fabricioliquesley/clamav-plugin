@@ -106,11 +106,24 @@ init_scan() { # init_scan <tipo> <alvo>
 	SCAN_START_EPOCH=$(date +%s)
 	SCAN_LOG="$LOG_DIR/$SCAN_ID.log"
 	FILE_LIST="$STATE_DIR/$SCAN_ID.files"
-	SCAN_ENGINE=clamdscan
-	SCANNER_CMD=(clamdscan --multiscan --fdpass)
 	mkdir -p "$LOG_DIR"
 	: >"$SCAN_LOG"
+	select_engine
 	write_current
+}
+
+# Com o clamd parado não há como perguntar ao usuário (notificações sem botões),
+# então o fallback é automático e avisado (RNF3, docs/decisoes.md D6).
+# nice/ionice só fazem efeito no clamscan; no clamdscan quem varre é o clamd.
+select_engine() {
+	if clamdscan --ping 1 >/dev/null 2>&1; then
+		SCAN_ENGINE=clamdscan
+		SCANNER_CMD=(clamdscan --multiscan --fdpass)
+		return
+	fi
+	SCAN_ENGINE=clamscan
+	SCANNER_CMD=(nice -n 19 ionice -c3 clamscan)
+	echo "clamd parado: usando clamscan (mais lento)" >>"$SCAN_LOG"
 }
 
 write_current() {
@@ -225,10 +238,16 @@ elapsed_seconds() {
 notify_result() { # notify_result <status>
 	case $1 in
 	cancelled) notify "Varredura cancelada" "$SCAN_TARGET" ;;
-	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")" ;;
+	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")$(engine_note)" ;;
 	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
 	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
 	esac
+}
+
+engine_note() {
+	if [[ $SCAN_ENGINE == clamscan ]]; then
+		echo " (clamd parado: usado clamscan)"
+	fi
 }
 
 format_duration() { # format_duration <segundos>
