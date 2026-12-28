@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "fls.clamav",
+  "name": "ClamAV Scanner",
+  "version": "0.1.0",
+  "author": "fabricioliquesley",
+  "description": "Varreduras do ClamAV pela barra, com histórico e alerta de infecção",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "ClamAV",
+    "description": "Há quantos dias não há varredura completa do ClamAV",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "warnDays": 7, "urgentDays": 14 },
+    "schema": [
+      { "key": "warnDays", "type": "integer", "label": "Dias até destacar", "min": 0, "max": 365, "step": 1, "defaultValue": 7 },
+      { "key": "urgentDays", "type": "integer", "label": "Dias até alertar", "min": 0, "max": 365, "step": 1, "defaultValue": 14 }
+    ]
+  }
+}
