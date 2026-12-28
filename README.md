@@ -25,7 +25,7 @@ sudo freshclam
 sudo systemctl enable --now clamav-freshclam clamav-daemon
 ```
 
-Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo.
+Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo. O plugin varre com metade dos núcleos do processador, no máximo 8 arquivos por vez; um `MaxThreads` menor que isso reduz a carga.
 
 ## Painel
 
@@ -69,7 +69,8 @@ Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
 - Sem porcentagem de progresso: o ClamAV não informa quanto falta.
 - Sem quarentena nem remoção: trate os arquivos infectados manualmente.
 - Arquivos com quebra de linha no nome não são varridos.
-- O número de arquivos é o total enviado ao scanner; em varreduras canceladas ou com erro ele fica em branco.
+- Arquivos que somem durante a varredura ou que você não pode ler são pulados: a notificação diz quantos e o log diz quais.
+- O número de arquivos é o total enviado ao scanner menos os não lidos; em varreduras canceladas ou com erro ele fica em branco.
 
 ## Instalação
 
@@ -78,6 +79,15 @@ Quando houver uma versão estável:
 ```bash
 omarchy plugin add https://github.com/fabricioliquesley/clamav-plugin --enable
 ```
+
+Para atualizar, reinicie também o shell; sem isso, ele pode continuar rodando a versão anterior do plugin:
+
+```bash
+omarchy plugin update fls.clamav
+omarchy restart shell
+```
+
+Uma varredura em andamento não é interrompida pelo reinício.
 
 ## Desenvolvimento
 
@@ -89,7 +99,7 @@ omarchy-shell shell rescanPlugins
 omarchy plugin enable fls.clamav
 ```
 
-O shell não vigia arquivos através do link: depois de editar, rode `omarchy-shell shell rescanPlugins`.
+O shell não vigia arquivos através do link e mantém em memória o QML já carregado: depois de editar, rode `omarchy restart shell`.
 
 Antes de instalar pelo GitHub, remova o link (`rm ~/.config/omarchy/plugins/fls.clamav`): dois plugins com o mesmo id se sobrescrevem.
 

@@ -40,7 +40,8 @@ Modelo: `shell/plugins/panels/clock/`.
 ## Link simbólico de desenvolvimento
 
 - O registro lista `~/.config/omarchy/plugins/*/`, que **segue** links: o plugin é encontrado.
-- O recarregamento ao salvar usa `inotifywait -r`, que **não** segue links: depois de editar, rode `omarchy-shell shell rescanPlugins`.
+- O recarregamento ao salvar usa `inotifywait -r`, que **não** segue links: depois de editar, rode `omarchy restart shell`.
+- `rescanPlugins` e `reloadPlugins` (usado pelo `omarchy plugin update`) não garantem código novo: a limpeza do cache depende de `Qt.clearComponentCache`, ausente no Qt 6.10. Visto na atualização 0.1.0 → 0.2.0: o painel só abriu depois do `omarchy restart shell`.
 - Valide a pasta do projeto, não o link: o `validate` recusa o próprio link.
 
 ## Quickshell `FileView`

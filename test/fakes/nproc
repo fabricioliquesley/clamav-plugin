@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Fake do nproc. FAKE_NPROC=N define os núcleos; o padrão é 8.
+echo "${FAKE_NPROC:-8}"

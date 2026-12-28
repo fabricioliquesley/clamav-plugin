@@ -3,6 +3,8 @@
 # arquivos cujo conteúdo contém "EICAR". Controles:
 #   FAKE_CLAMD_DOWN=1   --ping falha (código 21), como com o clamd parado
 #   FAKE_SCAN_EXIT=N    força o código de saída da varredura
+#   FAKE_SCAN_ERROR_ON=texto  sai com código 2 se a lista contiver o texto
+#   FAKE_SCAN_VANISHED=texto  arquivos com o texto no caminho não podem ser lidos
 #   FAKE_SCAN_SLEEP=N   dorme N segundos no lugar de varrer (teste de cancelamento)
 set -euo pipefail
 name=${FAKE_SCANNER_NAME:-$(basename "$0")}
@@ -15,18 +17,29 @@ for arg in "$@"; do
 	esac
 done
 if [[ -n ${FAKE_SCAN_SLEEP:-} ]]; then
-	echo $$ >"$FAKE_CALLS_DIR/$name.pid"
+	echo $$ >>"$FAKE_CALLS_DIR/$name.pid"
 	exec sleep "$FAKE_SCAN_SLEEP"
 fi
 found=0
+unread=0
 while IFS= read -r file; do
+	if [[ -n ${FAKE_SCAN_VANISHED:-} && $file == *"$FAKE_SCAN_VANISHED"* ]]; then
+		printf "ERROR: Can't access file %s\n" "$file"
+		unread=$((unread + 1))
+		continue
+	fi
 	if grep -q EICAR "$file"; then
 		printf '%s: Eicar-Test-Signature FOUND\n' "$file"
 		found=$((found + 1))
 	fi
 done <"$list"
 printf '\n----------- SCAN SUMMARY -----------\nInfected files: %d\n' "$found"
+((unread == 0)) || printf 'Total errors: %d\n' "$unread"
 if [[ -n ${FAKE_SCAN_EXIT:-} ]]; then
 	exit "$FAKE_SCAN_EXIT"
 fi
+if [[ -n ${FAKE_SCAN_ERROR_ON:-} ]] && grep -q "$FAKE_SCAN_ERROR_ON" "$list"; then
+	exit 2
+fi
+[[ $found -eq 0 && $unread -gt 0 ]] && exit 2
 [[ $found -eq 0 ]] && exit 0 || exit 1
