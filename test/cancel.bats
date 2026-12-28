@@ -8,7 +8,8 @@ start_slow_scan() {
 	FAKE_SCAN_SLEEP=30 "$SCAN_BIN" _run folder "$1" 3>&- &
 	SCAN_PID=$!
 	local tries=0
-	until [[ -s $FAKE_CALLS_DIR/clamdscan.pid ]]; do
+	# make_clean_tree cria 2 arquivos, um por scanner.
+	until [[ $(cat "$FAKE_CALLS_DIR/clamdscan.pid" 2>/dev/null | wc -l) -eq 2 ]]; do
 		((++tries < 100)) || return 1
 		sleep 0.1
 	done
@@ -38,12 +39,16 @@ start_slow_scan() {
 	[ ! -e "$STATE/current.json" ]
 }
 
-@test "SIGTERM encerra o scanner em execução (RF7)" {
+@test "SIGTERM encerra todos os scanners em execução (RF7)" {
 	make_clean_tree "$HOME/docs"
 	start_slow_scan "$HOME/docs"
 	kill -TERM "$SCAN_PID"
 	wait "$SCAN_PID" || true
-	! kill -0 "$(cat "$FAKE_CALLS_DIR/clamdscan.pid")" 2>/dev/null
+	[ "$(wc -l <"$FAKE_CALLS_DIR/clamdscan.pid")" -eq 2 ]
+	local pid
+	while read -r pid; do
+		! kill -0 "$pid" 2>/dev/null || return 1
+	done <"$FAKE_CALLS_DIR/clamdscan.pid"
 }
 
 @test "cancelamento notifica (critério: notificação em todos os status)" {

@@ -86,3 +86,17 @@ O `schema` do Omarchy não tem tipo lista. Vazio aplica as exclusões padrão do
 
 ### D23. Botões somem em vez de desabilitar
 Durante a varredura só existe "Cancelar". O `Button` nativo não tem visual de desabilitado.
+
+## Fase 4 — revisão (28/12/2026)
+
+### D24. Vários `clamdscan` em paralelo (resolve a D7)
+Com `--file-list`, o `clamdscan` ignora `--multiscan` e varre um arquivo por vez. Medido no sandbox (16 núcleos, base só com o EICAR, 400 arquivos, 293 MB, conteúdo inédito em cada rodada):
+
+| Forma | Tempo |
+|---|---|
+| 1 cliente com `--file-list` (antes) | 16,3 s |
+| 4 clientes | 4,9 s |
+| 8 clientes | 3,4 s |
+| pasta direto com `--multiscan` | 3,0 s |
+
+Passar a pasta direto perderia as exclusões (D2). **Decisão:** dividir a lista entre metade dos núcleos, de 1 a 8 clientes. O `MaxThreads` do `clamd` continua sendo o teto. Cada cliente tem o próprio log, reunido no fim: no mesmo arquivo, linhas `FOUND` poderiam se misturar. O `clamscan` continua único, porque cada processo carrega a base inteira.

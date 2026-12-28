@@ -3,6 +3,7 @@
 # arquivos cujo conteúdo contém "EICAR". Controles:
 #   FAKE_CLAMD_DOWN=1   --ping falha (código 21), como com o clamd parado
 #   FAKE_SCAN_EXIT=N    força o código de saída da varredura
+#   FAKE_SCAN_ERROR_ON=texto  sai com código 2 se a lista contiver o texto
 #   FAKE_SCAN_SLEEP=N   dorme N segundos no lugar de varrer (teste de cancelamento)
 set -euo pipefail
 name=${FAKE_SCANNER_NAME:-$(basename "$0")}
@@ -15,7 +16,7 @@ for arg in "$@"; do
 	esac
 done
 if [[ -n ${FAKE_SCAN_SLEEP:-} ]]; then
-	echo $$ >"$FAKE_CALLS_DIR/$name.pid"
+	echo $$ >>"$FAKE_CALLS_DIR/$name.pid"
 	exec sleep "$FAKE_SCAN_SLEEP"
 fi
 found=0
@@ -28,5 +29,8 @@ done <"$list"
 printf '\n----------- SCAN SUMMARY -----------\nInfected files: %d\n' "$found"
 if [[ -n ${FAKE_SCAN_EXIT:-} ]]; then
 	exit "$FAKE_SCAN_EXIT"
+fi
+if [[ -n ${FAKE_SCAN_ERROR_ON:-} ]] && grep -q "$FAKE_SCAN_ERROR_ON" "$list"; then
+	exit 2
 fi
 [[ $found -eq 0 ]] && exit 0 || exit 1
