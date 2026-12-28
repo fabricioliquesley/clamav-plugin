@@ -24,3 +24,11 @@ run_qml_test() { # run_qml_test <arquivo>
 @test "pílula: arquivos de estado, cores do tema, alerta e barra vertical (RF4, RF8, RNF-T8, RNF-T10)" {
 	run_qml_test tst_bar_widget.qml
 }
+
+@test "modelo do painel: histórico, pastas, cronômetro, exclusões e alerta (RF1, RF2, RF5, RF8)" {
+	run_qml_test tst_panel_model.qml
+}
+
+@test "painel: ações, teclado, alerta, histórico e avisos (RF2, RF5, RF7, RF8, RNF4, RNF-T9)" {
+	run_qml_test tst_panel.qml
+}

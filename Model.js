@@ -75,9 +75,18 @@ function pillText(days, running) {
   return days === 1 ? "há 1 dia" : "há " + days + " dias"
 }
 
+function heroTitle(days) {
+  return days < 0 ? "Nenhuma varredura completa" : "Última varredura completa " + pillText(days, false)
+}
+
 function tooltip(days, running, hasAlert) {
   if (hasAlert) return "ClamAV: ameaça detectada, revise o alerta" + (running ? " (varrendo…)" : "")
   if (running) return "ClamAV: varrendo…"
   if (days < 0) return "ClamAV: nenhuma varredura completa"
   return "ClamAV: última varredura completa " + pillText(days, false)
+}
+
+// Caminho local de uma URL file://, com espaços e acentos decodificados.
+function localPath(url) {
+  return decodeURIComponent(String(url).replace(/^file:\/\//, ""))
 }

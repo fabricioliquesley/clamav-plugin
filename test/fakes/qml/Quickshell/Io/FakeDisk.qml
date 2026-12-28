@@ -7,12 +7,16 @@ QtObject {
 
   property var files: ({})
   property var folders: ({})
+  property var calls: []
+  property var results: ({})
 
   signal changed(string path)
 
   function reset() {
     files = ({})
     folders = ({})
+    calls = []
+    results = ({})
   }
 
   function folderOf(path) {
