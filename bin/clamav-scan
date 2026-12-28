@@ -118,6 +118,8 @@ init_scan() { # init_scan <tipo> <alvo>
 	SCAN_LOG="$LOG_DIR/$SCAN_ID.log"
 	FILE_LIST="$STATE_DIR/$SCAN_ID.files"
 	SCAN_PIDS=()
+	CLIENT_LOGS=()
+	SCAN_UNREAD=0
 	mkdir -p "$LOG_DIR"
 	: >"$SCAN_LOG"
 	select_engine
@@ -187,6 +189,12 @@ run_scanner() {
 	start_clients
 	wait_clients exit_code
 	merge_client_logs
+	SCAN_UNREAD=$(unread_count "$SCAN_LOG")
+	SCAN_FILES=$((SCAN_FILES - SCAN_UNREAD))
+	# Sem nenhum arquivo lido não há o que declarar limpo.
+	if ((SCAN_FILES <= 0)); then
+		exit_code=2
+	fi
 	finish_scan "$(status_from_exit "$exit_code")"
 }
 
@@ -198,21 +206,38 @@ start_clients() {
 	for list in "$FILE_LIST".*; do
 		"${SCANNER_CMD[@]}" --infected --file-list="$list" >"$SCAN_LOG.${list##*.}" 2>&1 &
 		SCAN_PIDS+=("$!")
+		CLIENT_LOGS+=("$SCAN_LOG.${list##*.}")
 	done
 }
 
 # Como no clamdscan, infecção (1) vence erro (2 ou mais), que vence limpo (0).
 wait_clients() { # wait_clients <variável do código de saída>
 	local -n result=$1
-	local pid code
+	local index code
 	result=0
-	for pid in "${SCAN_PIDS[@]}"; do
+	for index in "${!SCAN_PIDS[@]}"; do
 		code=0
-		wait "$pid" || code=$?
+		wait "${SCAN_PIDS[index]}" || code=$?
+		if ((code == 2)) && only_unread_errors "${CLIENT_LOGS[index]}"; then
+			code=0
+		fi
 		if ((code == 1 || (code > 1 && result != 1))); then
 			result=$code
 		fi
 	done
+}
+
+# Arquivos somem ou não têm permissão de leitura numa pasta em uso, e um só já
+# faz o scanner sair com 2. Um clamd que caiu dá outras mensagens e segue como
+# erro (docs/decisoes.md D25).
+only_unread_errors() { # only_unread_errors <log do cliente>
+	local total
+	total=$(sed -n 's/^Total errors: //p' "$1")
+	[[ -n $total && $total -eq $(unread_count "$1") ]]
+}
+
+unread_count() { # unread_count <log>
+	grep -cE "^ERROR: Can't access file |: Can't access file\$|: Failed to open file\$" "$1" || true
 }
 
 merge_client_logs() {
@@ -297,10 +322,16 @@ elapsed_seconds() {
 notify_result() { # notify_result <status>
 	case $1 in
 	cancelled) notify "Varredura cancelada" "$SCAN_TARGET" ;;
-	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")$(engine_note)" ;;
+	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")$(unread_note)$(engine_note)" ;;
 	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
 	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
 	esac
+}
+
+unread_note() {
+	if ((SCAN_UNREAD > 0)); then
+		echo " ($SCAN_UNREAD não lidos)"
+	fi
 }
 
 engine_note() {

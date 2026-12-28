@@ -100,3 +100,6 @@ Com `--file-list`, o `clamdscan` ignora `--multiscan` e varre um arquivo por vez
 | pasta direto com `--multiscan` | 3,0 s |
 
 Passar a pasta direto perderia as exclusões (D2). **Decisão:** dividir a lista entre metade dos núcleos, de 1 a 8 clientes. O `MaxThreads` do `clamd` continua sendo o teto. Cada cliente tem o próprio log, reunido no fim: no mesmo arquivo, linhas `FOUND` poderiam se misturar. O `clamscan` continua único, porque cada processo carrega a base inteira.
+
+### D25. Arquivo não lido não derruba a varredura
+O `clamdscan` sai com código 2 se um único arquivo da lista sumiu ou não pode ser lido, o que é quase certo numa varredura longa do `$HOME`. Antes, a varredura inteira virava `error` e a pílula não era atualizada. **Decisão:** se todos os erros de um cliente ("Total errors") são de arquivo não lido, ele conta como concluído; a notificação informa quantos e o log diz quais. Verificado matando o `clamd` no meio: as mensagens são outras, e o resultado continua `error`. Se nenhum arquivo foi lido, também é `error`.

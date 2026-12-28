@@ -25,7 +25,7 @@ sudo freshclam
 sudo systemctl enable --now clamav-freshclam clamav-daemon
 ```
 
-Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo.
+Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo. O plugin varre com metade dos núcleos do processador, no máximo 8 arquivos por vez; um `MaxThreads` menor que isso reduz a carga.
 
 ## Painel
 
@@ -69,7 +69,8 @@ Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
 - Sem porcentagem de progresso: o ClamAV não informa quanto falta.
 - Sem quarentena nem remoção: trate os arquivos infectados manualmente.
 - Arquivos com quebra de linha no nome não são varridos.
-- O número de arquivos é o total enviado ao scanner; em varreduras canceladas ou com erro ele fica em branco.
+- Arquivos que somem durante a varredura ou que você não pode ler são pulados: a notificação diz quantos e o log diz quais.
+- O número de arquivos é o total enviado ao scanner menos os não lidos; em varreduras canceladas ou com erro ele fica em branco.
 
 ## Instalação
 
