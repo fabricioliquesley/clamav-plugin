@@ -79,6 +79,15 @@ Quando houver uma versão estável:
 omarchy plugin add https://github.com/fabricioliquesley/clamav-plugin --enable
 ```
 
+Para atualizar, reinicie também o shell; sem isso, ele pode continuar rodando a versão anterior do plugin:
+
+```bash
+omarchy plugin update fls.clamav
+omarchy restart shell
+```
+
+Uma varredura em andamento não é interrompida pelo reinício.
+
 ## Desenvolvimento
 
 O plugin é testado a partir de um link simbólico para a pasta de plugins do Omarchy:
@@ -89,7 +98,7 @@ omarchy-shell shell rescanPlugins
 omarchy plugin enable fls.clamav
 ```
 
-O shell não vigia arquivos através do link: depois de editar, rode `omarchy-shell shell rescanPlugins`.
+O shell não vigia arquivos através do link e mantém em memória o QML já carregado: depois de editar, rode `omarchy restart shell`.
 
 Antes de instalar pelo GitHub, remova o link (`rm ~/.config/omarchy/plugins/fls.clamav`): dois plugins com o mesmo id se sobrescrevem.
 
