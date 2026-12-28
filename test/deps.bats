@@ -30,3 +30,31 @@ use_path_without_jq() {
 	[ ! -e "$STATE/scans.jsonl" ]
 	[ ! -e "$STATE/current.json" ]
 }
+
+@test "check não imprime nada quando está tudo disponível" {
+	run "$SCAN_BIN" check
+	[ "$status" -eq 0 ]
+	[ -z "$output" ]
+}
+
+@test "check aponta o clamd parado (RNF3)" {
+	FAKE_CLAMD_DOWN=1 run "$SCAN_BIN" check
+	[ "$status" -eq 0 ]
+	[ "$output" = "clamd" ]
+}
+
+@test "check aponta o jq ausente (RNF4)" {
+	use_path_without_jq
+	run "$SCAN_BIN" check
+	[ "$status" -eq 0 ]
+	[ "$output" = "jq" ]
+}
+
+@test "check aponta o ClamAV não instalado" {
+	use_path_without_jq
+	ln -s "$(PATH=/usr/bin:/bin command -v jq)" "$BATS_TEST_TMPDIR/bin-sem-jq/jq"
+	rm "$BATS_TEST_TMPDIR/bin-sem-jq/clamscan" 2>/dev/null || true
+	export PATH="$BATS_TEST_TMPDIR/bin-sem-jq"
+	run "$SCAN_BIN" check
+	[ "$output" = "clamav" ]
+}

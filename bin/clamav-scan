@@ -7,6 +7,8 @@
 #   clamav-scan folder <caminho>               varre uma pasta
 #   clamav-scan cancel                         cancela a varredura em andamento
 #   clamav-scan ack                            marca o alerta de infecção como revisado
+#   clamav-scan recover                        encerra o registro de uma varredura interrompida
+#   clamav-scan check                          lista dependências ausentes (jq, clamav, clamd)
 #
 # Exemplos:
 #   clamav-scan full
@@ -306,6 +308,39 @@ cmd_ack() {
 	rm -f "$ALERT_FILE"
 }
 
+# Um desligamento abrupto deixa current.json para trás e a pílula presa em
+# "varrendo…". Quem segura o lock está vivo; se ele está livre, é órfão.
+cmd_recover() {
+	mkdir -p "$STATE_DIR"
+	[[ -e $CURRENT_FILE ]] || return 0
+	exec 9>"$LOCK_FILE"
+	flock -n 9 || return 0
+	# A varredura pode ter terminado entre o teste e o lock.
+	[[ -e $CURRENT_FILE ]] || return 0
+	command -v jq >/dev/null || fail 3 "jq não encontrado no PATH; instale com 'sudo pacman -S jq'"
+	record_interrupted
+	rm -f "$CURRENT_FILE" "$STATE_DIR"/*.files
+}
+
+record_interrupted() {
+	local entry
+	entry=$(jq -ce --arg ended "$(date -Iseconds)" --arg logs "$LOG_DIR" \
+		'. + {$ended, duration: null, files: null, infected: null, status: "error", log: "\($logs)/\(.id).log"}' \
+		"$CURRENT_FILE" 2>/dev/null) || return 0
+	ensure_trailing_newline "$HISTORY_FILE"
+	printf '%s\n' "$entry" >>"$HISTORY_FILE"
+}
+
+# Uma dependência ausente por linha; o painel traduz em avisos (RNF3, RNF4).
+cmd_check() {
+	command -v jq >/dev/null || echo jq
+	if ! command -v clamscan >/dev/null; then
+		echo clamav
+		return
+	fi
+	clamdscan --ping 1 >/dev/null 2>&1 || echo clamd
+}
+
 main() {
 	local command=${1:-}
 	shift || true
@@ -314,6 +349,8 @@ main() {
 	folder) cmd_folder "$@" ;;
 	cancel) cmd_cancel ;;
 	ack) cmd_ack ;;
+	recover) cmd_recover ;;
+	check) cmd_check ;;
 	_run) cmd_run "$@" ;;
 	-h | --help) usage ;;
 	*)
