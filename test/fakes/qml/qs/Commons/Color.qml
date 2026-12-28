@@ -6,4 +6,7 @@ QtObject {
   property color foreground: "#111111"
   property color accent: "#222222"
   property color urgent: "#333333"
+  readonly property QtObject popups: QtObject {
+    property color text: "#777777"
+  }
 }

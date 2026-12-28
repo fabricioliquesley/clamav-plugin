@@ -10,6 +10,8 @@ Item {
   property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   property bool pressable: true
 
+  signal pressed(int button)
+
   implicitWidth: 27
   implicitHeight: 26
 }

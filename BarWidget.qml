@@ -20,11 +20,33 @@ BarWidget {
     return neutralColor
   }
 
+  // Contrato do shell para summon/hide/toggle e para o revezamento de painéis
+  // da barra (RNF-T9, docs/omarchy-api.md).
+  readonly property bool opened: panelLoader.item ? panelLoader.item.opened : false
+  readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing : false
+
+  function open() { if (panelLoader.item) panelLoader.item.open() }
+  function close() { if (panelLoader.item) panelLoader.item.close() }
+  function closeForPopoutSwitch() { if (panelLoader.item) panelLoader.item.closeForPopoutSwitch() }
+
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
   ScanState {
     id: scanState
+  }
+
+  Loader {
+    id: panelLoader
+    source: Qt.resolvedUrl("Panel.qml")
+    visible: false
+    onLoaded: {
+      item.bar = Qt.binding(function() { return root.bar })
+      item.settings = Qt.binding(function() { return root.settings })
+      item.anchorItem = button
+      item.hostWidget = root
+      item.scanState = scanState
+    }
   }
 
   // A pulsação fica fora do botão, que já controla a própria opacidade.
@@ -52,8 +74,7 @@ BarWidget {
       labelText: root.vertical ? "" : Model.pillText(scanState.daysSinceFull, scanState.running)
       tooltipText: Model.tooltip(scanState.daysSinceFull, scanState.running, scanState.hasAlert)
       foreground: root.stateColor
-      // O painel chega na Fase 3; até lá não há o que clicar.
-      pressable: false
+      onPressed: root.opened ? root.close() : root.open()
     }
   }
 }

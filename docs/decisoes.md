@@ -69,3 +69,20 @@ O PRD escolheu `accent` porque o tema não tinha papel de aviso. A 4.6 criou `Co
 
 ### D18. `exclusions` fica fora do manifest até a Fase 3
 Só o botão "Varredura completa" do painel usa as exclusões. Declarar antes seria uma configuração sem efeito.
+
+## Fase 3 — painel (28/12/2026)
+
+### D19. `recover` encerra varreduras órfãs
+Um desligamento abrupto deixa `current.json` para trás, e a pílula ficaria em "varrendo…". Ao iniciar, o widget chama `clamav-scan recover`: se o lock está livre, ninguém está varrendo, e a varredura vira uma linha `error` com `duration` `null`. `ended` é o momento da recuperação, não o da interrupção, que não se conhece.
+
+### D20. `check` lista as dependências ausentes
+Imprime `jq`, `clamav` ou `clamd`, um por linha. O teste do `clamd` é o mesmo `--ping` que escolhe o motor (D6), para o aviso nunca divergir do que a varredura faz.
+
+### D21. O painel chama o wrapper sem shell
+Os argumentos vão direto ao processo (`Wrapper.qml`), não por `bar.run()`, que usa `bash -lc`. Caminhos com espaço ou aspas não precisam de escape, e a mensagem de erro do wrapper aparece no painel.
+
+### D22. `exclusions` é texto separado por vírgulas
+O `schema` do Omarchy não tem tipo lista. Vazio aplica as exclusões padrão do wrapper; não há como varrer sem nenhuma exclusão pelo painel.
+
+### D23. Botões somem em vez de desabilitar
+Durante a varredura só existe "Cancelar". O `Button` nativo não tem visual de desabilitado.

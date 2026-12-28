@@ -2,9 +2,9 @@
 
 Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara varreduras do [ClamAV](https://www.clamav.net), roda tudo em segundo plano, guarda o histórico e mostra há quantos dias não é feita uma varredura completa.
 
-> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`) e a pílula da barra estão prontos; o painel ainda não. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
+> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`), a pílula e o painel estão implementados; falta a revisão visual e a versão 1.0. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
 
-## Recursos planejados
+## Recursos
 
 - Pílula na barra com "há X dias", "nunca" ou "varrendo…", nas cores do tema ativo: neutra, depois `accent` (7+ dias), depois `urgent` (14+ dias). Os limiares são configuráveis.
 - Painel com varredura completa do `$HOME`, varredura de pasta específica, cancelamento, cronômetro e as últimas 10 varreduras.
@@ -27,6 +27,12 @@ sudo systemctl enable --now clamav-freshclam clamav-daemon
 
 Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo.
 
+## Painel
+
+Clique na pílula para abrir. Pelo teclado: setas escolhem, Enter aciona, Tab passa ao painel vizinho e Escape fecha.
+
+"Varrer pasta…" aceita caminhos com `~` e lista as últimas 5 pastas varridas.
+
 ## Uso pelo terminal
 
 O widget chama o wrapper `bin/clamav-scan`, que também pode ser usado direto:
@@ -37,6 +43,7 @@ bin/clamav-scan full --exclude .cache --exclude .local/share/Steam
 bin/clamav-scan folder ~/Downloads
 bin/clamav-scan cancel                        # cancela a varredura em andamento
 bin/clamav-scan ack                           # marca o alerta de infecção como revisado
+bin/clamav-scan check                         # lista dependências ausentes
 ```
 
 A varredura roda na unidade `clamav-scan` do `systemd --user` e termina com uma notificação. Acompanhe com `systemctl --user status clamav-scan`.
@@ -53,6 +60,7 @@ Ficam na entrada do widget em `~/.config/omarchy/shell.json`:
 |---|---|---|
 | `warnDays` | 7 | acima disso, a pílula usa a cor `accent` |
 | `urgentDays` | 14 | acima disso, a pílula usa a cor `urgent` |
+| `exclusions` | `.cache, .local/share/Trash, .local/share/Steam, node_modules` | exclusões da varredura completa pelo painel, separadas por vírgula; vazio usa o padrão |
 
 Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
 

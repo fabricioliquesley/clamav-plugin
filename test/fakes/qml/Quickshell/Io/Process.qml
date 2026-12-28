@@ -1,11 +1,15 @@
 import QtQuick
+import Quickshell
 
-// Fake do Process: só conhece "mkdir -p <pasta>", o único comando da pílula.
+// Fake do Process: registra os argumentos em FakeDisk.calls e responde com
+// FakeDisk.results[<primeiro argumento>] = { code, out, err }.
 QtObject {
   id: root
 
   property var command: []
   property bool running: false
+  property StdioCollector stdout: null
+  property StdioCollector stderr: null
 
   signal exited(int exitCode, int exitStatus)
 
@@ -13,8 +17,14 @@ QtObject {
   onRunningChanged: if (running) Qt.callLater(finish)
 
   function finish() {
-    if (command[0] === "mkdir") FakeDisk.makeFolder(command[command.length - 1])
+    var args = command.slice(1)
+    var result = FakeDisk.results[args[0]] || {}
+    FakeDisk.calls = FakeDisk.calls.concat([args])
+    if (args[0] === "recover")
+      FakeDisk.makeFolder((Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/clamav-widget")
+    if (stdout) stdout.text = result.out || ""
+    if (stderr) stderr.text = result.err || ""
     running = false
-    exited(0, 0)
+    exited(result.code || 0, 0)
   }
 }

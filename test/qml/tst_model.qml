@@ -117,6 +117,10 @@ TestCase {
     }
   }
 
+  function test_url_vira_caminho_local() {
+    compare(Model.localPath("file:///home/u/Meus%20plugins/a%C3%A7%C3%A3o"), "/home/u/Meus plugins/ação")
+  }
+
   function test_tooltip() {
     compare(Model.tooltip(-1, false, false), "ClamAV: nenhuma varredura completa")
     compare(Model.tooltip(0, false, false), "ClamAV: última varredura completa hoje")

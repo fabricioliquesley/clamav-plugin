@@ -20,6 +20,8 @@ TestCase {
     property color barForeground: "#444444"
     property color urgent: "#555555"
     property bool vertical: false
+    property string fontFamily: "monospace"
+    property Item popupParent: null
   }
 
   Component {

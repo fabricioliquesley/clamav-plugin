@@ -77,7 +77,7 @@ Desenvolvimento em TDD com `bats` (ver `CLAUDE.md`). Um comando roda tudo: `bats
 
 ## Fase 2 — Plugin mínimo (pílula)
 
-> **Implementada em 28/12/2026** (branch `fase-2-pilula`), decisões D12 a D18. Onde o texto abaixo divergir (formato do `schema`, `exclusions`, ícones), valem `docs/omarchy-api.md` e `docs/decisoes.md`. Falta a verificação 2.5 no Omarchy real.
+> **Implementada em 28/12/2026** (branch `fase-2-pilula`), decisões D12 a D18. Onde o texto abaixo divergir (formato do `schema`, `exclusions`, ícones), valem `docs/omarchy-api.md` e `docs/decisoes.md`. Verificada no Omarchy real pelo usuário.
 
 ### 2.1 Arquivos
 - `manifest.json`:
@@ -135,6 +135,8 @@ Desenvolvimento em TDD com `bats` (ver `CLAUDE.md`). Um comando roda tudo: `bats
 
 ## Fase 3 — Painel
 
+> **Implementada em 28/12/2026** (branch `fase-3-painel`), decisões D19 a D23. Falta a verificação 3.3 no Omarchy real.
+
 ### 3.1 Estrutura do `Panel.qml`
 Carregado por `Loader` no `BarWidget.qml`; o clique na pílula alterna `open()`/`close()` com `bar.requestPopout`/`releasePopout`; `Keys.onEscapePressed` fecha.
 
@@ -144,8 +146,6 @@ De cima para baixo:
 3. **Estado**: parado ("Última completa: há X dias") ou varrendo (alvo + cronômetro `hh:mm:ss` por `Timer` de 1 s a partir de `current.started`).
 4. **Ações**: "Varredura completa" (repassa `settings.exclusions`), "Varrer pasta…" (abre o campo de texto + até 5 pastas recentes únicas do JSONL, clicáveis), "Cancelar" (visível só com `running`). Botões de ação desabilitados durante a varredura.
 5. **Histórico**: últimas 10 linhas (data, tipo, alvo abreviado com `~`, duração, status). O status aparece com ícone, e `infected`/`error` usam a cor `urgent`.
-
-Pendências vindas da Fase 2: declarar `exclusions` no `schema` (texto separado por vírgulas, não há tipo lista) e tratar `current.json` órfão, que sobra se a máquina desligar no meio da varredura e prende a pílula em "varrendo…" até a próxima varredura terminar.
 
 ### 3.2 Regras visuais
 Raiz `Panel {}` com `PopupCard`/`PanelHero`, fontes `Style.font.*`, espaçamento `Style.spacing.*`, raio `Style.cornerRadius`, bordas `BorderSurface`, controles nativos herdando `[controls]`. Nenhuma cor fixa.

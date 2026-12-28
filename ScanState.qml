@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import "Model.js" as Model
 
 // Estado das varreduras, lido dos arquivos que o bin/clamav-scan grava.
@@ -23,12 +22,11 @@ QtObject {
     return folderReady ? stateDir + "/" + name : ""
   }
 
-  // O FileView só vigia um arquivo se a pasta já existir; sem isto a primeira
-  // varredura não apareceria até o shell reiniciar.
-  readonly property Process createFolder: Process {
-    command: ["mkdir", "-p", root.stateDir]
-    running: true
-    onExited: root.folderReady = true
+  // "recover" também cria a pasta de estado: o FileView só vigia um arquivo se
+  // a pasta já existir, e sem ela a primeira varredura não apareceria.
+  readonly property Wrapper recovery: Wrapper {
+    onFinished: root.folderReady = true
+    Component.onCompleted: start(["recover"])
   }
 
   readonly property StateFile history: StateFile { path: root.pathOf("scans.jsonl") }

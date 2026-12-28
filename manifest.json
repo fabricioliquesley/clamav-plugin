@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "fls.clamav",
   "name": "ClamAV Scanner",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "fabricioliquesley",
   "description": "Varreduras do ClamAV pela barra, com histórico e alerta de infecção",
   "kinds": ["bar-widget"],
@@ -13,10 +13,17 @@
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right",
-    "defaults": { "warnDays": 7, "urgentDays": 14 },
+    "defaults": { "warnDays": 7, "urgentDays": 14, "exclusions": ".cache, .local/share/Trash, .local/share/Steam, node_modules" },
     "schema": [
       { "key": "warnDays", "type": "integer", "label": "Dias até destacar", "min": 0, "max": 365, "step": 1, "defaultValue": 7 },
-      { "key": "urgentDays", "type": "integer", "label": "Dias até alertar", "min": 0, "max": 365, "step": 1, "defaultValue": 14 }
+      { "key": "urgentDays", "type": "integer", "label": "Dias até alertar", "min": 0, "max": 365, "step": 1, "defaultValue": 14 },
+      {
+        "key": "exclusions",
+        "type": "string",
+        "label": "Exclusões da varredura completa",
+        "description": "Separadas por vírgula. Sem / casam o nome em qualquer nível; com / são relativas ao $HOME. Vazio usa o padrão.",
+        "defaultValue": ".cache, .local/share/Trash, .local/share/Steam, node_modules"
+      }
     ]
   }
 }
