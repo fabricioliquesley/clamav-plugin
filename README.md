@@ -2,7 +2,7 @@
 
 Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara varreduras do [ClamAV](https://www.clamav.net), roda tudo em segundo plano, guarda o histórico e mostra há quantos dias não é feita uma varredura completa.
 
-> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`) está pronto e testado; o widget e o painel ainda não. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
+> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`) e a pílula da barra estão prontos; o painel ainda não. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
 
 ## Recursos planejados
 
@@ -15,7 +15,7 @@ Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara va
 
 ## Requisitos
 
-- Omarchy 4 (Quattro)
+- Omarchy 4.5 ou mais novo
 - `clamav` com o `clamd` ativo e a base atualizada pelo `freshclam`
 - `jq`
 
@@ -45,6 +45,17 @@ Exclusões: padrões sem `/` casam o nome em qualquer nível (`node_modules`); c
 
 Códigos de saída: `0` sucesso, `1` já existe varredura em andamento (ou nada para cancelar), `2` uso incorreto, `3` falta o `jq`.
 
+## Configurações
+
+Ficam na entrada do widget em `~/.config/omarchy/shell.json`:
+
+| Chave | Padrão | Efeito |
+|---|---|---|
+| `warnDays` | 7 | acima disso, a pílula usa a cor `accent` |
+| `urgentDays` | 14 | acima disso, a pílula usa a cor `urgent` |
+
+Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
+
 ## Limitações conhecidas
 
 - Sem porcentagem de progresso: o ClamAV não informa quanto falta.
@@ -62,16 +73,19 @@ omarchy plugin add https://github.com/fabricioliquesley/clamav-plugin --enable
 
 ## Desenvolvimento
 
-O plugin é testado a partir de um link simbólico para a pasta de plugins do Omarchy, que recarrega ao salvar:
+O plugin é testado a partir de um link simbólico para a pasta de plugins do Omarchy:
 
 ```bash
 ln -s ~/dev/personal/clamav-plugin ~/.config/omarchy/plugins/fls.clamav
+omarchy-shell shell rescanPlugins
 omarchy plugin enable fls.clamav
 ```
 
+O shell não vigia arquivos através do link: depois de editar, rode `omarchy-shell shell rescanPlugins`.
+
 Antes de instalar pelo GitHub, remova o link (`rm ~/.config/omarchy/plugins/fls.clamav`): dois plugins com o mesmo id se sobrescrevem.
 
-Testes (requer `bats`; os unitários usam fakes em `test/fakes/` e não precisam de ClamAV nem systemd):
+Testes (requer `bats`, `jq` e `qt6-declarative`; os unitários usam fakes em `test/fakes/` e não precisam de ClamAV, systemd nem Omarchy). Sem o `qt6-declarative`, os testes de QML são pulados:
 
 ```bash
 bats test/
@@ -88,7 +102,7 @@ Checagens antes de publicar:
 ```bash
 shellcheck bin/clamav-scan
 shfmt -d bin/clamav-scan
-qmllint *.qml
+qmllint -I test/fakes/qml *.qml
 omarchy plugin validate .
 ```
 

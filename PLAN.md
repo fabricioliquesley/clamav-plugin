@@ -10,7 +10,7 @@ Base: `PRD.md` (rascunho revisado, 26/12/2026). Cada fase termina com uma verifi
 | 0.2 | ~~Repositório git~~ Feito: `~/dev/personal/clamav-plugin` vinculado a `github.com/fabricioliquesley/clamav-plugin`; `README.md`, `LICENSE` (MIT) e `.gitignore` criados | — |
 | 0.3 | Instalar ferramentas: `jq`, `shellcheck`, `shfmt`, `bats`, `qt6-declarative` (para `qmllint`) | `jq --version`, `shellcheck --version`, `shfmt --version`, `bats --version`, `qmllint --version` |
 | 0.4 | Conferir `clamd`: `systemctl status clamav-daemon` (ou `clamd@scan`), `freshclam` atualizado, `LocalSocket` no `clamd.conf` | `clamdscan --version` responde com a versão da base |
-| 0.5 | Clonar um plugin nativo para referência: `omarchy plugin clone omarchy.clock --edit` | anotar nomes reais de `BarWidget`, `WidgetButton`/`BarIconButton`, `Panel`, `PopupCard`, `PanelHero`, `Commons.Color.popups.*`, contrato `open()/close()/opened` |
+| 0.5 | ~~Conferir a API num plugin nativo~~ Feito pelo código-fonte da v4.6.3 | `docs/omarchy-api.md` |
 
 O passo 0.5 elimina o principal risco da seção 11 do PRD (nomes de API). Registre o que encontrar em `docs/omarchy-api.md` dentro do repositório.
 
@@ -76,6 +76,8 @@ Desenvolvimento em TDD com `bats` (ver `CLAUDE.md`). Um comando roda tudo: `bats
 ---
 
 ## Fase 2 — Plugin mínimo (pílula)
+
+> **Implementada em 28/12/2026** (branch `fase-2-pilula`), decisões D12 a D18. Onde o texto abaixo divergir (formato do `schema`, `exclusions`, ícones), valem `docs/omarchy-api.md` e `docs/decisoes.md`. Falta a verificação 2.5 no Omarchy real.
 
 ### 2.1 Arquivos
 - `manifest.json`:
@@ -143,6 +145,8 @@ De cima para baixo:
 4. **Ações**: "Varredura completa" (repassa `settings.exclusions`), "Varrer pasta…" (abre o campo de texto + até 5 pastas recentes únicas do JSONL, clicáveis), "Cancelar" (visível só com `running`). Botões de ação desabilitados durante a varredura.
 5. **Histórico**: últimas 10 linhas (data, tipo, alvo abreviado com `~`, duração, status). O status aparece com ícone, e `infected`/`error` usam a cor `urgent`.
 
+Pendências vindas da Fase 2: declarar `exclusions` no `schema` (texto separado por vírgulas, não há tipo lista) e tratar `current.json` órfão, que sobra se a máquina desligar no meio da varredura e prende a pílula em "varrendo…" até a próxima varredura terminar.
+
 ### 3.2 Regras visuais
 Raiz `Panel {}` com `PopupCard`/`PanelHero`, fontes `Style.font.*`, espaçamento `Style.spacing.*`, raio `Style.cornerRadius`, bordas `BorderSurface`, controles nativos herdando `[controls]`. Nenhuma cor fixa.
 
@@ -193,5 +197,4 @@ Corrigir e repetir até passar.
 | 5 | `README.md`, tag | 0,5 dia |
 
 ## Decisões pendentes
-- Estratégia de exclusões (spike 1.1.2).
 - Se "há X dias" deve considerar só varreduras completas `ok`/`infected` (proposta deste plano) ou também as canceladas.
