@@ -1,0 +1,3 @@
+module qs.Ui
+BarIconButton 1.0 BarIconButton.qml
+BarWidget 1.0 BarWidget.qml

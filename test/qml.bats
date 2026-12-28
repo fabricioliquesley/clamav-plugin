@@ -20,3 +20,7 @@ run_qml_test() { # run_qml_test <arquivo>
 @test "modelo da pílula: histórico, dias, limiares, textos e ícones (RF4)" {
 	run_qml_test tst_model.qml
 }
+
+@test "pílula: arquivos de estado, cores do tema, alerta e barra vertical (RF4, RF8, RNF-T8, RNF-T10)" {
+	run_qml_test tst_bar_widget.qml
+}
