@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fake do flock. FAKE_FLOCK_BUSY=1 simula o lock já ocupado.
+"$(dirname "$0")/record-call" flock "$@"
+[[ ${FAKE_FLOCK_BUSY:-0} != 1 ]]

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Fake do notify-send: só registra a chamada.
+"$(dirname "$0")/record-call" notify-send "$@"

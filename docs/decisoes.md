@@ -1,0 +1,48 @@
+# Decisões técnicas
+
+Registro das decisões tomadas durante o desenvolvimento, com o motivo e a evidência.
+
+## Fase 1 — testes iniciais com o ClamAV (26/12/2026)
+
+Ambiente: ClamAV 1.5.5, `clamd` com `User clamav`, assinatura local só do EICAR (a base oficial não estava disponível no sandbox). Diretório de teste com permissão `700`, nomes com espaço e acento.
+
+### D1. `--multiscan --fdpass` funciona com pastas privadas do usuário
+`clamdscan --multiscan --fdpass <pasta 700>` encontrou os 3 EICAR. Sem `--fdpass`, o `clamd` não lê a pasta e só reporta erros. **Decisão:** manter `--fdpass` sempre.
+
+### D2. Exclusões: lista de arquivos gerada pelo `find` + `--file-list`
+O `clamdscan` ignora `--exclude-dir`. Testado: `find <alvo> \( <exclusões> \) -prune -o -type f -print > lista` e depois `clamdscan --multiscan --fdpass --file-list=lista`. Os arquivos excluídos não foram varridos; nomes com espaço e acento funcionaram. O mesmo `--file-list` funciona no `clamscan`.
+
+**Decisão:** usar esse método nos dois motores. Não editamos o `clamd.conf` (`ExcludePath` seria global e exigiria `sudo`).
+
+Regra dos padrões de exclusão: sem `/` casam o nome em qualquer nível (`node_modules`, `.cache`); com `/` são relativos à raiz da varredura (`.local/share/Steam`). Exclusões valem só para a varredura completa; na de pasta, o usuário escolheu exatamente o que varrer.
+
+Limitação: arquivos com quebra de linha no nome não cabem em uma lista por linha e são ignorados.
+
+### D3. Quantidade de arquivos varridos = linhas da lista
+O resumo do `clamdscan` não tem `Scanned files` (só `Infected files`, `Time` e datas). **Decisão:** `files` no JSONL é a contagem da lista do `find`, igual para os dois motores. Em `cancelled` e `error` fica `null`, porque não se sabe quantos foram de fato varridos.
+
+### D4. Saída só com infectados
+Com `--file-list`, o `clamdscan` imprime uma linha `OK` por arquivo, o que geraria logs enormes numa varredura completa. **Decisão:** usar `--infected`; o log bruto mantém as linhas `FOUND`, erros e o resumo.
+
+### D5. Cancelamento interrompe o `clamd` na hora
+Medido pelo tempo de CPU do `clamd`: 100 ticks/s durante a varredura, 0 ticks/s meio segundo após matar o `clamdscan`. Com `--fdpass`, o cliente envia arquivo por arquivo, então parar o cliente para o trabalho. O risco "cancelar pode não interromper o `clamd`" (PRD §11) não se confirmou com `--file-list`.
+
+### D6. Detecção do `clamd` com `clamdscan --ping 1`
+Ativo: `PONG`, código 0. Parado: código 21. **Decisão:** `--ping 1` antes de varrer; se falhar, usar `nice -n 19 ionice -c3 clamscan` automaticamente. "Oferecer o fallback" (RNF3) vira: a varredura acontece com `clamscan` e a notificação avisa que o `clamd` estava parado. Não há como perguntar ao usuário, porque notificações não têm botões (PRD §3).
+
+### D7. Paralelismo do `--multiscan` com `--fdpass`
+Durante o teste, o `clamd` usou cerca de 1 núcleo (100 ticks/s) mesmo com `--multiscan`. Com `--fdpass`, a varredura pode estar sendo feita um arquivo por vez. Não bloqueia o MVP; medir numa varredura completa real no Omarchy e registrar aqui.
+
+## Fase 1 — wrapper
+
+### D8. `jq` ausente: notifica e sai, sem linha no histórico
+Todo JSON é escrito via `jq` (`CLAUDE.md`); sem ele não dá para gravar a linha `error`. **Decisão:** o wrapper notifica com instrução de instalação e sai com código 3. O painel mostra o aviso (Fase 3).
+
+### D9. `alert.json` acumula varreduras infectadas
+Formato: `{"scans":[{"id","at","log","infected":[{"path","signature"}]}]}`. Uma segunda varredura infectada antes do "Marcar como revisado" acrescenta uma entrada, em vez de sobrescrever a anterior. Varreduras limpas não mexem no arquivo (RF8). `clamav-scan ack` remove o arquivo.
+
+### D10. Sem comando `status`
+O QML lê `current.json`, `scans.jsonl` e `alert.json` diretamente. Um comando `status` seria código sem uso (YAGNI).
+
+### D11. Ambiente da unidade systemd
+A unidade criada por `systemd-run --user` não herda o ambiente do shell. O wrapper passa `XDG_STATE_HOME` com `--setenv` para que a unidade grave no mesmo diretório que o QML lê.

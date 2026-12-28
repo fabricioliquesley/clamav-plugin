@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Fake do systemd-run: registra as opções e executa na hora, em primeiro plano,
+# o comando após "--", aplicando os --setenv=VAR=valor.
+set -euo pipefail
+"$(dirname "$0")/record-call" systemd-run "$@"
+while [[ $# -gt 0 && $1 != -- ]]; do
+	if [[ $1 == --setenv=* ]]; then
+		export "${1#--setenv=}"
+	fi
+	shift
+done
+shift
+exec "$@"

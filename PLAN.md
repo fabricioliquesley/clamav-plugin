@@ -18,6 +18,8 @@ O passo 0.5 elimina o principal risco da seção 11 do PRD (nomes de API). Regis
 
 ## Fase 1 — Wrapper `bin/clamav-scan`
 
+> **Concluída em 26/12/2026** (branch `fase-1-wrapper`). Decisões em `docs/decisoes.md`. Falta validar no Omarchy real o que os fakes cobrem: `systemd-run --user`, `systemctl --user stop` e `notify-send`.
+
 ### 1.1 Spikes (decisões antes de codar)
 Rodar manualmente e registrar o resultado em `docs/decisoes.md`:
 
@@ -32,7 +34,6 @@ clamav-scan full   [--exclude <padrão>]...
 clamav-scan folder <caminho>
 clamav-scan cancel
 clamav-scan ack                # "Marcar como revisado": remove alert.json
-clamav-scan status             # imprime current.json ou {"running":false}
 clamav-scan _run <full|folder> [args]   # interno, só dentro da unidade
 ```
 As exclusões chegam por argumento (o QML repassa `settings.exclusions`); sem argumentos, usa o padrão do PRD. O wrapper não lê o `shell.json`.
@@ -46,13 +47,13 @@ As exclusões chegam por argumento (o QML repassa `settings.exclusions`); sem ar
    "log":"~/.local/state/clamav-widget/logs/20261226T140312.log"}
   ```
 - `current.json`: `{"id","type","target","engine","started"}`; existe só durante a varredura.
-- `alert.json`: `{"id","at","infected":[{"path","signature"}],"log"}`; criado quando há infecção, nunca removido por varredura limpa, só pelo `ack`.
+- `alert.json`: `{"scans":[{"id","at","log","infected":[{"path","signature"}]}]}`; criado quando há infecção, acumula varreduras infectadas até o `ack`, nunca removido por varredura limpa (ver `docs/decisoes.md` D9).
 - Escrita atômica: grava em `arquivo.tmp` e faz `mv` (o QML observa os arquivos e não pode ler meio escrito).
 
 ### 1.4 Lógica
 1. Modo público: `systemctl --user is-active --quiet clamav-scan` → se ativo, `notify-send` "Já existe uma varredura em andamento" e `exit 1`. Senão, `systemd-run --user --unit=clamav-scan --collect "$0" _run …`.
 2. `_run`: `exec 9>"$STATE/lock"; flock -n 9 || exit 1`; grava `current.json`; `trap on_term TERM INT`.
-3. Pré-requisitos: falta `jq` → notifica e sai. `clamd` parado → usa `nice -n 19 ionice -c3 clamscan` (engine `clamscan`) e registra isso no log.
+3. Pré-requisitos: falta `jq` → notifica e sai com código 3, sem linha no histórico (D8). `clamd` parado → usa `nice -n 19 ionice -c3 clamscan` (engine `clamscan`) e registra isso no log.
 4. Executa o scanner em segundo plano (`scanner … >"$log" 2>&1 & wait $!`), para o `trap` disparar na hora do cancelamento.
 5. Código de saída: `0` → `ok`, `1` → `infected`, `2` → `error`; `trap` → `cancelled`.
 6. Extrai do log as linhas `FOUND` (caminho e assinatura) e o resumo; acrescenta a linha ao JSONL com `jq -c`; remove `current.json`.

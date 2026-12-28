@@ -1,0 +1,326 @@
+#!/usr/bin/env bash
+#
+# clamav-scan: dispara e registra varreduras do ClamAV para o widget fls.clamav.
+#
+# Uso:
+#   clamav-scan full [--exclude <padrão>]...   varre o $HOME
+#   clamav-scan folder <caminho>               varre uma pasta
+#   clamav-scan cancel                         cancela a varredura em andamento
+#   clamav-scan ack                            marca o alerta de infecção como revisado
+#
+# Exemplos:
+#   clamav-scan full
+#   clamav-scan full --exclude .cache --exclude .local/share/Steam
+#   clamav-scan folder ~/Downloads
+#   clamav-scan cancel
+#   clamav-scan ack
+#
+# Padrões de exclusão sem "/" casam o nome em qualquer nível (node_modules);
+# com "/" são relativos ao $HOME (.local/share/Steam). Sem --exclude, valem
+# .cache, .local/share/Trash, .local/share/Steam e node_modules.
+#
+# O modo interno "_run" só deve rodar dentro da unidade systemd (RNF1).
+set -euo pipefail
+
+readonly UNIT_NAME="clamav-scan"
+readonly STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+readonly STATE_DIR="$STATE_HOME/clamav-widget"
+readonly LOG_DIR="$STATE_DIR/logs"
+readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
+readonly CURRENT_FILE="$STATE_DIR/current.json"
+readonly ALERT_FILE="$STATE_DIR/alert.json"
+readonly LOCK_FILE="$STATE_DIR/lock"
+readonly DEFAULT_EXCLUSIONS=(.cache .local/share/Trash .local/share/Steam node_modules)
+
+fail() { # fail <código> <mensagem>
+	printf 'clamav-scan: %s\n' "$2" >&2
+	exit "$1"
+}
+
+# Sem sessão gráfica o notify-send falha; isso não deve derrubar a varredura.
+notify() {
+	notify-send -a "ClamAV" "$@" || true
+}
+
+# Grava a entrada padrão em <arquivo> de uma vez, para o QML nunca ler JSON pela metade.
+write_atomic() {
+	cat >"$1.tmp"
+	mv "$1.tmp" "$1"
+}
+
+# Sem jq não há como gravar JSON; só resta avisar (RNF4, docs/decisoes.md D8).
+require_jq() {
+	command -v jq >/dev/null && return
+	notify -u critical "ClamAV: jq não encontrado" "Instale com: sudo pacman -S jq"
+	fail 3 "jq não encontrado no PATH; instale com 'sudo pacman -S jq'"
+}
+
+usage() {
+	sed -n '/^# Uso:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+}
+
+# A unidade systemd não herda o ambiente do shell; XDG_STATE_HOME garante que
+# ela grave onde o QML lê (RNF1).
+start_scan() { # start_scan <tipo> <alvo> [--exclude <padrão>]...
+	require_jq
+	# Uma varredura por vez (RF6).
+	if systemctl --user is-active --quiet "$UNIT_NAME"; then
+		notify "ClamAV" "Já existe uma varredura em andamento."
+		fail 1 "já existe uma varredura em andamento (unidade $UNIT_NAME); aguarde ou use 'clamav-scan cancel'"
+	fi
+	systemd-run --user --unit="$UNIT_NAME" --collect --quiet \
+		--setenv=XDG_STATE_HOME="$STATE_HOME" \
+		-- "$(readlink -f "${BASH_SOURCE[0]}")" _run "$@"
+}
+
+cmd_folder() {
+	[[ $# -eq 1 ]] || fail 2 "uso: clamav-scan folder <caminho>"
+	[[ -d $1 ]] || fail 2 "pasta não encontrada: '$1'; informe um diretório existente"
+	start_scan folder "$(realpath "$1")"
+}
+
+# Segunda defesa do RF6, caso a unidade seja iniciada por fora do modo público.
+acquire_lock() {
+	mkdir -p "$STATE_DIR"
+	exec 9>"$LOCK_FILE"
+	flock -n 9 || fail 1 "outra varredura segura o lock $LOCK_FILE; aguarde ela terminar"
+}
+
+cmd_full() { # cmd_full [--exclude <padrão>]...
+	local -a exclusion_args=()
+	while [[ $# -gt 0 ]]; do
+		[[ $1 == --exclude && $# -ge 2 ]] || fail 2 "argumento inválido: '$1'; uso: clamav-scan full [--exclude <padrão>]..."
+		exclusion_args+=(--exclude "$2")
+		shift 2
+	done
+	if [[ ${#exclusion_args[@]} -eq 0 ]]; then
+		mapfile -t exclusion_args < <(default_exclusion_args)
+	fi
+	start_scan full "$HOME" "${exclusion_args[@]}"
+}
+
+default_exclusion_args() {
+	local pattern
+	for pattern in "${DEFAULT_EXCLUSIONS[@]}"; do
+		printf -- '--exclude\n%s\n' "$pattern"
+	done
+}
+
+init_scan() { # init_scan <tipo> <alvo>
+	SCAN_TYPE=$1
+	SCAN_TARGET=$2
+	SCAN_ID=$(date +%Y%m%dT%H%M%S.%3N)
+	SCAN_STARTED=$(date -Iseconds)
+	SCAN_START_EPOCH=$(date +%s)
+	SCAN_LOG="$LOG_DIR/$SCAN_ID.log"
+	FILE_LIST="$STATE_DIR/$SCAN_ID.files"
+	mkdir -p "$LOG_DIR"
+	: >"$SCAN_LOG"
+	select_engine
+	write_current
+}
+
+# Com o clamd parado não há como perguntar ao usuário (notificações sem botões),
+# então o fallback é automático e avisado (RNF3, docs/decisoes.md D6).
+# nice/ionice só fazem efeito no clamscan; no clamdscan quem varre é o clamd.
+select_engine() {
+	if clamdscan --ping 1 >/dev/null 2>&1; then
+		SCAN_ENGINE=clamdscan
+		SCANNER_CMD=(clamdscan --multiscan --fdpass)
+		return
+	fi
+	SCAN_ENGINE=clamscan
+	SCANNER_CMD=(nice -n 19 ionice -c3 clamscan)
+	echo "clamd parado: usando clamscan (mais lento)" >>"$SCAN_LOG"
+}
+
+write_current() {
+	jq -n --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
+		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" \
+		'{$id, $type, $target, $engine, $started}' | write_atomic "$CURRENT_FILE"
+}
+
+# O clamdscan ignora --exclude-dir; as exclusões viram -prune no find e o
+# scanner recebe só a lista resultante (RNF3, docs/decisoes.md D2).
+build_file_list() { # build_file_list [--exclude <padrão>]...
+	local -a prune=(-path "$STATE_DIR")
+	while [[ $# -gt 0 ]]; do
+		prune+=(-o "$(exclusion_test "$2")" "$(exclusion_value "$2")")
+		shift 2
+	done
+	find "$SCAN_TARGET" \( "${prune[@]}" \) -prune -o -type f ! -name $'*\n*' -print >"$FILE_LIST" 2>>"$SCAN_LOG" || true
+	SCAN_FILES=$(wc -l <"$FILE_LIST")
+}
+
+# Sem "/" casa o nome em qualquer nível; com "/" é relativo à raiz da varredura.
+exclusion_test() {
+	[[ $1 == */* ]] && echo -path || echo -name
+}
+
+exclusion_value() {
+	[[ $1 == */* ]] && echo "$SCAN_TARGET/$1" || echo "$1"
+}
+
+run_scanner() {
+	local exit_code=0
+	if ((SCAN_FILES == 0)); then
+		finish_scan ok
+		return
+	fi
+	"${SCANNER_CMD[@]}" --infected --file-list="$FILE_LIST" >>"$SCAN_LOG" 2>&1 &
+	SCAN_PID=$!
+	wait "$SCAN_PID" || exit_code=$?
+	finish_scan "$(status_from_exit "$exit_code")"
+}
+
+# Códigos do ClamAV: 0 limpo, 1 vírus encontrado, demais erro.
+status_from_exit() {
+	case $1 in
+	0) echo ok ;;
+	1) echo infected ;;
+	*) echo error ;;
+	esac
+}
+
+finish_scan() { # finish_scan <status> [mensagem para o log]
+	if [[ -n ${2:-} ]]; then
+		printf '%s\n' "$2" >>"$SCAN_LOG"
+	fi
+	append_history "$1"
+	if [[ $1 == infected ]]; then
+		record_alert
+	fi
+	notify_result "$1"
+	rm -f "$CURRENT_FILE" "$FILE_LIST"
+}
+
+append_history() { # append_history <status>
+	ensure_trailing_newline "$HISTORY_FILE"
+	jq -cn --arg id "$SCAN_ID" --arg type "$SCAN_TYPE" --arg target "$SCAN_TARGET" \
+		--arg engine "$SCAN_ENGINE" --arg started "$SCAN_STARTED" --arg ended "$(date -Iseconds)" \
+		--argjson duration "$(elapsed_seconds)" --argjson files "$(files_for_status "$1")" \
+		--argjson infected "$(infected_count)" --arg status "$1" --arg log "$SCAN_LOG" \
+		'{$id, $type, $target, $engine, $started, $ended, $duration, $files, $infected, $status, $log}' \
+		>>"$HISTORY_FILE"
+}
+
+# Uma linha truncada (shell morto no meio da escrita) não pode grudar na próxima.
+ensure_trailing_newline() {
+	if [[ -s $1 && -n $(tail -c 1 "$1") ]]; then
+		echo >>"$1"
+	fi
+}
+
+# Só varreduras concluídas sabem quantos arquivos foram varridos.
+files_for_status() {
+	case $1 in
+	ok | infected) echo "$SCAN_FILES" ;;
+	*) echo null ;;
+	esac
+}
+
+infected_count() {
+	grep -c ' FOUND$' "$SCAN_LOG" || true
+}
+
+# Linhas "caminho: Assinatura FOUND" do log em [{path, signature}].
+found_entries() {
+	jq -Rn '[inputs | capture("^(?<path>.*): (?<signature>\\S+) FOUND$")]' \
+		< <(grep ' FOUND$' "$SCAN_LOG")
+}
+
+# O alerta acumula varreduras infectadas até o "Marcar como revisado"; uma
+# varredura limpa não o remove (RF8). Arquivo corrompido recomeça do zero.
+record_alert() {
+	local entry
+	entry=$(jq -n --arg id "$SCAN_ID" --arg at "$(date -Iseconds)" --arg log "$SCAN_LOG" \
+		--argjson infected "$(found_entries)" '{$id, $at, $log, $infected}')
+	{ jq --argjson entry "$entry" '.scans += [$entry]' "$ALERT_FILE" 2>/dev/null ||
+		jq -n --argjson entry "$entry" '{scans: [$entry]}'; } | write_atomic "$ALERT_FILE"
+}
+
+elapsed_seconds() {
+	echo $(($(date +%s) - SCAN_START_EPOCH))
+}
+
+notify_result() { # notify_result <status>
+	case $1 in
+	cancelled) notify "Varredura cancelada" "$SCAN_TARGET" ;;
+	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")$(engine_note)" ;;
+	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
+	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
+	esac
+}
+
+engine_note() {
+	if [[ $SCAN_ENGINE == clamscan ]]; then
+		echo " (clamd parado: usado clamscan)"
+	fi
+}
+
+format_duration() { # format_duration <segundos>
+	local seconds=$1
+	if ((seconds >= 3600)); then
+		printf '%dh %02dmin' $((seconds / 3600)) $((seconds % 3600 / 60))
+		return
+	fi
+	if ((seconds >= 60)); then
+		printf '%dmin %02ds' $((seconds / 60)) $((seconds % 60))
+		return
+	fi
+	printf '%ds' "$seconds"
+}
+
+cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
+	require_jq
+	acquire_lock
+	init_scan "$1" "$2"
+	trap finish_cancelled TERM INT
+	if [[ ! -d $SCAN_TARGET ]]; then
+		finish_scan error "alvo não encontrado: $SCAN_TARGET"
+		return
+	fi
+	shift 2
+	build_file_list "$@"
+	run_scanner
+}
+
+cmd_cancel() {
+	systemctl --user is-active --quiet "$UNIT_NAME" || fail 1 "nenhuma varredura em andamento"
+	systemctl --user stop "$UNIT_NAME"
+}
+
+# systemctl stop manda SIGTERM para a unidade; o registro sai daqui (RF7).
+finish_cancelled() {
+	trap - TERM INT
+	if [[ -n ${SCAN_PID:-} ]]; then
+		kill "$SCAN_PID" 2>/dev/null || true
+		wait "$SCAN_PID" 2>/dev/null || true
+	fi
+	finish_scan cancelled
+	exit 143
+}
+
+# "Marcar como revisado" (RF8).
+cmd_ack() {
+	rm -f "$ALERT_FILE"
+}
+
+main() {
+	local command=${1:-}
+	shift || true
+	case $command in
+	full) cmd_full "$@" ;;
+	folder) cmd_folder "$@" ;;
+	cancel) cmd_cancel ;;
+	ack) cmd_ack ;;
+	_run) cmd_run "$@" ;;
+	-h | --help) usage ;;
+	*)
+		usage >&2
+		exit 2
+		;;
+	esac
+}
+
+main "$@"
