@@ -46,3 +46,26 @@ O QML lê `current.json`, `scans.jsonl` e `alert.json` diretamente. Um comando `
 
 ### D11. Ambiente da unidade systemd
 A unidade criada por `systemd-run --user` não herda o ambiente do shell. O wrapper passa `XDG_STATE_HOME` com `--setenv` para que a unidade grave no mesmo diretório que o QML lê.
+
+## Fase 2 — pílula (28/12/2026)
+
+### D12. "Há X dias" conta só varreduras completas `ok` ou `infected`
+Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Era a proposta do plano; falta a confirmação do usuário.
+
+### D13. Dias de calendário, não blocos de 24 horas
+Uma varredura às 23h50 de ontem vira "há 1 dia" à meia-noite. Com blocos de 24 horas, a pílula diria "hoje" sobre a noite anterior. "Até 7" e "até 14" incluem o próprio limiar.
+
+### D14. "Nunca" usa `accent`
+O PRD não define a cor. Pede atenção sem começar em vermelho numa instalação nova.
+
+### D15. Ícones por estado
+A Nerd Font não tem "escudo com relógio" (RF4). Usados: escudo (em dia), escudo com seta de refazer (7+ dias e nunca), escudo com exclamação (14+), escudo com inseto (infecção), escudo com lupa (varrendo).
+
+### D16. Cor neutra é `bar.barForeground`
+O PRD cita `bar.foreground`. Os widgets nativos usam `barForeground`, que se ajusta à barra transparente; com `foreground` a pílula destoaria deles.
+
+### D17. A faixa de 7 a 14 dias continua em `accent`
+O PRD escolheu `accent` porque o tema não tinha papel de aviso. A 4.6 criou `Commons.Color.warning`, mas a 4.5 não o tem. Mantido o PRD.
+
+### D18. `exclusions` fica fora do manifest até a Fase 3
+Só o botão "Varredura completa" do painel usa as exclusões. Declarar antes seria uma configuração sem efeito.
