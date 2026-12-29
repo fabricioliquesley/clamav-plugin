@@ -32,6 +32,7 @@ readonly HISTORY_FILE="$STATE_DIR/scans.jsonl"
 readonly CURRENT_FILE="$STATE_DIR/current.json"
 readonly ALERT_FILE="$STATE_DIR/alert.json"
 readonly LOCK_FILE="$STATE_DIR/lock"
+readonly CANCEL_FILE="$STATE_DIR/cancel-requested"
 readonly MAX_CLIENTS=8
 readonly DEFAULT_EXCLUSIONS=(.cache .local/share/Trash .local/share/Steam node_modules)
 
@@ -122,6 +123,8 @@ init_scan() { # init_scan <tipo> <alvo>
 	SCAN_UNREAD=0
 	mkdir -p "$LOG_DIR"
 	: >"$SCAN_LOG"
+	# Um pedido que sobrou de outra varredura não vale para esta (D26).
+	rm -f "$CANCEL_FILE"
 	select_engine
 	write_current
 }
@@ -357,7 +360,7 @@ cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
 	require_jq
 	acquire_lock
 	init_scan "$1" "$2"
-	trap finish_cancelled TERM INT
+	trap finish_stopped TERM INT
 	if [[ ! -d $SCAN_TARGET ]]; then
 		finish_scan error "alvo não encontrado: $SCAN_TARGET"
 		return
@@ -367,21 +370,34 @@ cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
 	run_scanner
 }
 
+# A marca separa o cancelamento do usuário de um desligamento, que também
+# chega como SIGTERM (D26).
 cmd_cancel() {
 	systemctl --user is-active --quiet "$UNIT_NAME" || fail 1 "nenhuma varredura em andamento"
+	mkdir -p "$STATE_DIR"
+	: >"$CANCEL_FILE"
 	systemctl --user stop "$UNIT_NAME"
 }
 
-# systemctl stop manda SIGTERM para a unidade; o registro sai daqui (RF7).
-finish_cancelled() {
+# SIGTERM vem do "Cancelar" (RF7) ou do systemd ao desligar ou encerrar a
+# sessão; só o primeiro é "cancelada" (D26).
+finish_stopped() {
 	trap - TERM INT
-	if ((${#SCAN_PIDS[@]} > 0)); then
-		kill "${SCAN_PIDS[@]}" 2>/dev/null || true
-		wait "${SCAN_PIDS[@]}" 2>/dev/null || true
-		merge_client_logs
+	stop_scanners
+	if [[ -e $CANCEL_FILE ]]; then
+		rm -f "$CANCEL_FILE"
+		finish_scan cancelled
+		exit 143
 	fi
-	finish_scan cancelled
+	finish_scan error "varredura interrompida pelo sistema (desligamento ou fim da sessão)"
 	exit 143
+}
+
+stop_scanners() {
+	((${#SCAN_PIDS[@]} > 0)) || return 0
+	kill "${SCAN_PIDS[@]}" 2>/dev/null || true
+	wait "${SCAN_PIDS[@]}" 2>/dev/null || true
+	merge_client_logs
 }
 
 # "Marcar como revisado" (RF8).

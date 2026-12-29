@@ -71,6 +71,7 @@ Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
 - Arquivos com quebra de linha no nome não são varridos.
 - Arquivos que somem durante a varredura ou que você não pode ler são pulados: a notificação diz quantos e o log diz quais.
 - O número de arquivos é o total enviado ao scanner menos os não lidos; em varreduras canceladas ou com erro ele fica em branco.
+- Desligar o computador ou encerrar a sessão durante uma varredura a registra como erro, não como cancelada; o log diz que ela foi interrompida pelo sistema.
 
 ## Instalação
 

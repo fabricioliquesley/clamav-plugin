@@ -105,3 +105,6 @@ Confirmado no Omarchy real (Ryzen 7 5700X3D, 8 núcleos e 16 threads, portanto 8
 
 ### D25. Arquivo não lido não derruba a varredura
 O `clamdscan` sai com código 2 se um único arquivo da lista sumiu ou não pode ser lido, o que é quase certo numa varredura longa do `$HOME`. Antes, a varredura inteira virava `error` e a pílula não era atualizada. **Decisão:** se todos os erros de um cliente ("Total errors") são de arquivo não lido, ele conta como concluído; a notificação informa quantos e o log diz quais. Verificado matando o `clamd` no meio: as mensagens são outras, e o resultado continua `error`. Se nenhum arquivo foi lido, também é `error`.
+
+### D26. Desligamento grava `error`, não `cancelled` (complementa a D19)
+Num desligamento normal ou no fim da sessão, o systemd para a unidade com SIGTERM, o mesmo sinal do "Cancelar". O `trap` gravava `cancelled`, e o histórico dizia que o usuário cancelou uma varredura que ele não cancelou (visto no Omarchy real). A D19 só cobre a queda brusca, em que nenhum sinal chega. **Decisão:** `cancel` cria `cancel-requested` no diretório de estado antes do `systemctl stop`. Ao receber o sinal, a varredura grava `cancelled` se a marca existe e `error` se não existe, com o motivo no log. Cada varredura apaga a marca ao começar, para que uma marca antiga não valha para a seguinte.
