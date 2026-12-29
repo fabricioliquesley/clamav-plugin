@@ -18,10 +18,10 @@ Fora (MVP): agendamento (timer systemd), quarentena/remoção automática, porce
 - RF3: Registro de cada varredura em JSONL (início, fim, alvo, tipo, duração, arquivos varridos, infectados, status `ok`/`infected`/`error`/`cancelled`) e log bruto por varredura.
 - RF4: Pílula na barra com "há X dias", "nunca" ou "varrendo…". Cores (limiares configuráveis), sempre a partir dos papéis do tema, nunca de cores fixas:
   - até 7 dias: `bar.foreground` (neutra);
-  - de 7 a 14 dias: `Commons.Color.accent`;
+  - de 7 a 14 dias: `Commons.Color.warning` (Omarchy 4.6+, ver `docs/decisoes.md` D17);
   - acima de 14 dias: `bar.urgent`;
   - varrendo: `bar.foreground` com animação discreta (ver RNF-T7).
-  O tema do Omarchy não tem papel de "aviso"/amarelo; por isso a faixa intermediária usa `accent`. Além da cor, o estado deve ser distinguível pelo ícone (ex.: escudo normal / escudo com relógio / escudo com alerta).
+  "Nunca" usa `Commons.Color.accent` (D14). Além da cor, o estado deve ser distinguível pelo ícone (ex.: escudo normal / escudo com relógio / escudo com alerta).
 - RF5: Painel com botões "Varredura completa", "Varrer pasta…", "Cancelar" (só durante a varredura), estado (cronômetro e alvo, sem porcentagem) e os últimos 10 registros.
 - RF6: Apenas uma varredura por vez (lock); a segunda tentativa mostra aviso.
 - RF7: Cancelamento encerra a unidade e registra `cancelled`.
@@ -39,7 +39,7 @@ Fora (MVP): agendamento (timer systemd), quarentena/remoção automática, porce
 - RNF5: Sem porcentagem falsa de progresso.
 
 ### 5.1 Conformidade visual com o tema (RNF-T)
-- RNF-T1: Nenhuma cor fixa no QML: proibidos literais hex, cores nomeadas e `Qt.rgba` constante. Na barra usar `bar.foreground`, `bar.background`, `bar.urgent`; no painel usar `Commons.Color.popups.*`, `Commons.Color.accent`, `Commons.Color.urgent`.
+- RNF-T1: Nenhuma cor fixa no QML: proibidos literais hex, cores nomeadas e `Qt.rgba` constante. Na barra usar `bar.foreground`, `bar.background`, `bar.urgent`; no painel usar `Commons.Color.popups.*`, `Commons.Color.accent`, `Commons.Color.urgent`; na faixa de aviso da pílula, `Commons.Color.warning`.
 - RNF-T2: Import qualificado obrigatório: `import qs.Commons as Commons` e acesso via `Commons.Color.<token>` (o Qt 6.12 tem um tipo `Color` próprio que sobrepõe o do Omarchy; sem o prefixo o plugin quebra no Omarchy 4.5+).
 - RNF-T3: Usar componentes nativos de `qs.Ui`: `BarWidget` como base da pílula; `WidgetButton`/`BarIconButton` para o ícone (fonte, hover, tooltip, press e tamanho de ícone da barra); no painel, raiz `Panel {}` com `PopupCard`, `PanelHero` e bordas via `BorderSurface`/`Border.*`. Nomes exatos a confirmar com `omarchy plugin clone omarchy.clock --edit`.
 - RNF-T4: Tipografia: `bar.fontFamily` e a escala `Style.font.*` (`caption`, `bodySmall`, `body`, `subtitle`, `title`, `heading`). Nenhum tamanho de fonte em pixels fixos.
@@ -116,7 +116,7 @@ Configurações expostas pelo `schema`: limiares de cor (padrão 7 e 14 dias) e 
 - Notificação aparece ao final em todos os status.
 - O EICAR gera alerta persistente no painel e na pílula até ser revisado.
 - Segunda varredura simultânea é bloqueada; cancelar registra `cancelled`.
-- A pílula muda de cor nos limiares de 7 e 14 dias (`foreground` → `accent` → `urgent`).
+- A pílula muda de cor nos limiares de 7 e 14 dias (`foreground` → `warning` → `urgent`).
 - `omarchy plugin validate` e `qmllint` passam sem erros.
 - Busca nos QML por `#[0-9a-fA-F]{3,8}`, `Qt.rgba(` e cores nomeadas não retorna nada.
 - Widget e painel acompanham `omarchy theme set` sem recarregar, em pelo menos 3 temas (ao menos 1 claro).
@@ -127,7 +127,7 @@ Configurações expostas pelo `schema`: limiares de cor (padrão 7 e 14 dias) e 
 ## 11. Riscos e pontos em aberto
 - O schema do manifest pode exigir campos extras; confirmar na validação.
 - Nomes exatos de componentes e tokens (`Panel`, `PopupCard`, `WidgetButton`, `Commons.Color.popups.*`) devem ser confirmados no código de um plugin nativo da versão instalada; a API mudou entre 4.0 e 4.6.
-- Não há papel de cor "aviso" no tema; a faixa de 7 a 14 dias usa `accent`, que em alguns temas pode parecer apenas destaque e não alerta (mitigado pelo ícone).
+- `Commons.Color.warning` só existe a partir do Omarchy 4.6, que por isso é a versão mínima (D17).
 - `clamdscan` não fornece progresso em tempo real.
 - Parar o `clamdscan` pode não interromper imediatamente a varredura já em andamento no `clamd`.
 - Exclusões via `ExcludePath` afetam o `clamd` globalmente.

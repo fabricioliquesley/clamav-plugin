@@ -16,7 +16,10 @@ BarWidget {
   readonly property color urgentColor: bar ? bar.urgent : Commons.Color.urgent
   readonly property color stateColor: {
     if (pillState === "infected" || pillState === "overdue") return urgentColor
-    if (pillState === "stale" || pillState === "never") return Commons.Color.accent
+    // warning só existe a partir do Omarchy 4.6 (docs/decisoes.md D17); "nunca"
+    // fica em accent para não alarmar numa instalação nova (D14).
+    if (pillState === "stale") return Commons.Color.warning
+    if (pillState === "never") return Commons.Color.accent
     return neutralColor
   }
 

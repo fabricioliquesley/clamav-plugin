@@ -111,7 +111,8 @@ Formato: `<tipo>(<escopo opcional>): <descrição>`
 
 - Nenhuma cor fixa: proibidos hex, cores nomeadas e `Qt.rgba` constante. Barra:
   `bar.foreground`, `bar.background`, `bar.urgent`. Painel:
-  `Commons.Color.popups.*`, `Commons.Color.accent`, `Commons.Color.urgent`
+  `Commons.Color.popups.*`, `Commons.Color.accent`, `Commons.Color.urgent`;
+  faixa de aviso da pílula: `Commons.Color.warning` (Omarchy 4.6+, D17)
   (RNF-T1).
 - Import qualificado obrigatório: `import qs.Commons as Commons` e uso como
   `Commons.Color.<token>`. Sem o prefixo quebra no Omarchy 4.5+ (RNF-T2).

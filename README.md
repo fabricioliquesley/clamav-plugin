@@ -6,7 +6,7 @@ Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara va
 
 ## Recursos
 
-- Pílula na barra com "há X dias", "nunca" ou "varrendo…", nas cores do tema ativo: neutra, depois `accent` (7+ dias), depois `urgent` (14+ dias). Os limiares são configuráveis.
+- Pílula na barra com "há X dias", "nunca" ou "varrendo…", nas cores do tema ativo: neutra, depois `warning` (7+ dias), depois `urgent` (14+ dias). "Nunca" usa `accent`. Os limiares são configuráveis.
 - Painel com varredura completa do `$HOME`, varredura de pasta específica, cancelamento, cronômetro e as últimas 10 varreduras, com duração e número de arquivos.
 - Varreduras em uma unidade `systemd --user`: continuam mesmo se o shell recarregar, e só uma roda por vez.
 - Notificação ao final; se houver infecção, notificação crítica e alerta no painel até você marcar como revisado.
@@ -15,7 +15,7 @@ Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara va
 
 ## Requisitos
 
-- Omarchy 4.5 ou mais novo
+- Omarchy 4.6 ou mais novo
 - `clamav` com o `clamd` ativo e a base atualizada pelo `freshclam`
 - `jq`
 
@@ -58,7 +58,7 @@ Ficam na entrada do widget em `~/.config/omarchy/shell.json`:
 
 | Chave | Padrão | Efeito |
 |---|---|---|
-| `warnDays` | 7 | acima disso, a pílula usa a cor `accent` |
+| `warnDays` | 7 | acima disso, a pílula usa a cor `warning` |
 | `urgentDays` | 14 | acima disso, a pílula usa a cor `urgent` |
 | `exclusions` | `.cache, .local/share/Trash, .local/share/Steam, node_modules` | exclusões da varredura completa pelo painel, separadas por vírgula; vazio usa o padrão |
 

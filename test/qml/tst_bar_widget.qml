@@ -59,13 +59,13 @@ TestCase {
   function test_cor_por_faixa_data() {
     return [
       { tag: "neutra", days: 3, text: "há 3 dias", role: "foreground" },
-      { tag: "destaque", days: 10, text: "há 10 dias", role: "accent" },
+      { tag: "aviso", days: 10, text: "há 10 dias", role: "warning" },
       { tag: "urgente", days: 20, text: "há 20 dias", role: "urgent" }
     ]
   }
 
   function test_cor_por_faixa(row) {
-    var colors = { foreground: fakeBar.barForeground, accent: Commons.Color.accent, urgent: fakeBar.urgent }
+    var colors = { foreground: fakeBar.barForeground, warning: Commons.Color.warning, urgent: fakeBar.urgent }
     writeFullScan(row.days)
     var pill = createPill()
     compare(pill.button.labelText, row.text)
