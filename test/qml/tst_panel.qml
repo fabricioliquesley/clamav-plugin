@@ -189,14 +189,14 @@ TestCase {
     openPanel()
     verify(part("emptyHistory").visible)
     writeScans([
-      { type: "full", target: "/home/teste", status: "ok", started: "2026-12-28T10:03:00", duration: 125 },
+      { type: "full", target: "/home/teste", status: "ok", started: "2026-12-28T10:03:00", duration: 125, files: 48210 },
       { type: "folder", target: "/x", status: "infected", infected: 2, started: "2026-12-28T11:00:00", duration: 3 }
     ])
     var rows = parts("historyRow")
     compare(rows.length, 2)
     compare(findChild(rows[0], "status").text, "2 infectados")
     compare(findChild(rows[0], "status").color, Commons.Color.urgent)
-    compare(rows[1].details, "Completa · 28/12 10:03 · 2min 05s")
+    compare(rows[1].details, "Completa · 28/12 10:03 · 2min 05s · 48.210 arquivos")
     compare(findChild(rows[1], "status").color, Commons.Color.popups.text)
     verify(!part("emptyHistory").visible)
   }

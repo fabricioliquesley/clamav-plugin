@@ -7,7 +7,7 @@ Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara va
 ## Recursos
 
 - Pílula na barra com "há X dias", "nunca" ou "varrendo…", nas cores do tema ativo: neutra, depois `accent` (7+ dias), depois `urgent` (14+ dias). Os limiares são configuráveis.
-- Painel com varredura completa do `$HOME`, varredura de pasta específica, cancelamento, cronômetro e as últimas 10 varreduras.
+- Painel com varredura completa do `$HOME`, varredura de pasta específica, cancelamento, cronômetro e as últimas 10 varreduras, com duração e número de arquivos.
 - Varreduras em uma unidade `systemd --user`: continuam mesmo se o shell recarregar, e só uma roda por vez.
 - Notificação ao final; se houver infecção, notificação crítica e alerta no painel até você marcar como revisado.
 - Nenhum arquivo é removido ou movido: os infectados são apenas listados.
