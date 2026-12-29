@@ -2,7 +2,7 @@
 
 Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara varreduras do [ClamAV](https://www.clamav.net), roda tudo em segundo plano, guarda o histórico e mostra há quantos dias não é feita uma varredura completa.
 
-> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`), a pílula e o painel estão implementados; falta a revisão visual e a versão 1.0. O escopo está em [`PRD.md`](PRD.md), o andamento em [`PLAN.md`](PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
+> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`), a pílula e o painel estão implementados; falta a revisão visual e a versão 1.0. O escopo está em [`docs/PRD.md`](docs/PRD.md), o andamento em [`docs/PLAN.md`](docs/PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
 
 ## Recursos
 
