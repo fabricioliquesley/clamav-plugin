@@ -50,7 +50,7 @@ A unidade criada por `systemd-run --user` não herda o ambiente do shell. O wrap
 ## Fase 2 — pílula (28/12/2026)
 
 ### D12. "Há X dias" conta só varreduras completas `ok` ou `infected`
-Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Era a proposta do plano; falta a confirmação do usuário.
+Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Uma varredura de pasta não conta nem quando o alvo é o próprio `$HOME`. `infected` conta porque a varredura leu tudo até o fim; a ameaça aparece no alerta do painel (RF8), não no contador. Confirmada pelo usuário em 29/12/2026.
 
 ### D13. Dias de calendário, não blocos de 24 horas
 Uma varredura às 23h50 de ontem vira "há 1 dia" à meia-noite. Com blocos de 24 horas, a pílula diria "hoje" sobre a noite anterior. "Até 7" e "até 14" incluem o próprio limiar.
