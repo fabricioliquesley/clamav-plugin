@@ -50,7 +50,7 @@ A unidade criada por `systemd-run --user` não herda o ambiente do shell. O wrap
 ## Fase 2 — pílula (28/12/2026)
 
 ### D12. "Há X dias" conta só varreduras completas `ok` ou `infected`
-Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Era a proposta do plano; falta a confirmação do usuário.
+Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Uma varredura de pasta não conta nem quando o alvo é o próprio `$HOME`. `infected` conta porque a varredura leu tudo até o fim; a ameaça aparece no alerta do painel (RF8), não no contador. Confirmada pelo usuário em 29/12/2026.
 
 ### D13. Dias de calendário, não blocos de 24 horas
 Uma varredura às 23h50 de ontem vira "há 1 dia" à meia-noite. Com blocos de 24 horas, a pílula diria "hoje" sobre a noite anterior. "Até 7" e "até 14" incluem o próprio limiar.
@@ -100,6 +100,8 @@ Com `--file-list`, o `clamdscan` ignora `--multiscan` e varre um arquivo por vez
 | pasta direto com `--multiscan` | 3,0 s |
 
 Passar a pasta direto perderia as exclusões (D2). **Decisão:** dividir a lista entre metade dos núcleos, de 1 a 8 clientes. O `MaxThreads` do `clamd` continua sendo o teto. Cada cliente tem o próprio log, reunido no fim: no mesmo arquivo, linhas `FOUND` poderiam se misturar. O `clamscan` continua único, porque cada processo carrega a base inteira.
+
+Confirmado no Omarchy real (Ryzen 7 5700X3D, 8 núcleos e 16 threads, portanto 8 clientes; `$HOME` de cerca de 145 GB): 786.416 arquivos em 41min 18s, contra mais de 1h03 com um cliente. A CPU passou de 50% de uso, como esperado com 8 clientes em 16 threads, e o computador não ficou lento.
 
 ### D25. Arquivo não lido não derruba a varredura
 O `clamdscan` sai com código 2 se um único arquivo da lista sumiu ou não pode ser lido, o que é quase certo numa varredura longa do `$HOME`. Antes, a varredura inteira virava `error` e a pílula não era atualizada. **Decisão:** se todos os erros de um cliente ("Total errors") são de arquivo não lido, ele conta como concluído; a notificação informa quantos e o log diz quais. Verificado matando o `clamd` no meio: as mensagens são outras, e o resultado continua `error`. Se nenhum arquivo foi lido, também é `error`.

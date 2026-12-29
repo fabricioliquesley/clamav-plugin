@@ -1,6 +1,6 @@
 # Plano de implementação — ClamAV Scanner (Omarchy)
 
-Base: `PRD.md` (rascunho revisado, 26/12/2026). Cada fase termina com uma verificação objetiva; só avance quando ela passar.
+Base: `docs/PRD.md` (rascunho revisado, 26/12/2026). Cada fase termina com uma verificação objetiva; só avance quando ela passar.
 
 ## 0. Preparação
 

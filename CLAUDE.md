@@ -1,6 +1,21 @@
-Contexto e requisitos vêm do `PRD.md`. Leia-o antes de começar. Se houver
+Contexto e requisitos vêm do `docs/PRD.md`. Leia-o antes de começar. Se houver
 conflito com este arquivo, o PRD vence no O QUE construir; este arquivo vence
 no COMO.
+
+## Documentação
+
+Toda a documentação e o planejamento ficam em `docs/`. Na raiz ficam só o
+código do plugin, `README.md`, `LICENSE` e este arquivo.
+
+- `docs/PRD.md`: requisitos (RF, RNF, critérios de aceite). Fonte do O QUE.
+- `docs/PLAN.md`: fases, passos e verificações de cada fase.
+- `docs/decisoes.md`: decisões técnicas numeradas (D1, D2…). Registre ali
+  cada decisão nova e cite o número no código (`docs/decisoes.md D24`).
+- `docs/omarchy-api.md`: API do Omarchy conferida no código-fonte.
+- `docs/estado-da-sessao.md`: resumo para retomar o trabalho entre sessões.
+  Fica fora dos commits de propósito; atualize-o ao fim de cada sessão.
+
+Documento novo de projeto ou planejamento vai em `docs/`.
 
 ## Projeto
 
