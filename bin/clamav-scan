@@ -375,13 +375,16 @@ cmd_cancel() {
 # systemctl stop manda SIGTERM para a unidade; o registro sai daqui (RF7).
 finish_cancelled() {
 	trap - TERM INT
-	if ((${#SCAN_PIDS[@]} > 0)); then
-		kill "${SCAN_PIDS[@]}" 2>/dev/null || true
-		wait "${SCAN_PIDS[@]}" 2>/dev/null || true
-		merge_client_logs
-	fi
+	stop_scanners
 	finish_scan cancelled
 	exit 143
+}
+
+stop_scanners() {
+	((${#SCAN_PIDS[@]} > 0)) || return 0
+	kill "${SCAN_PIDS[@]}" 2>/dev/null || true
+	wait "${SCAN_PIDS[@]}" 2>/dev/null || true
+	merge_client_logs
 }
 
 # "Marcar como revisado" (RF8).
