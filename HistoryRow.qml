@@ -5,7 +5,7 @@ import qs.Commons
 import qs.Commons as Commons
 import "PanelModel.js" as PanelModel
 
-// Uma varredura do histórico: alvo, tipo, data, duração e status (RF5).
+// Uma varredura do histórico: alvo, tipo, data, duração, arquivos e status (RF5).
 RowLayout {
   id: root
 
@@ -19,7 +19,8 @@ RowLayout {
   readonly property string details: [
     scan.type === "full" ? "Completa" : "Pasta",
     Qt.formatDateTime(new Date(scan.started), "dd/MM HH:mm"),
-    PanelModel.formatDuration(scan.duration)
+    PanelModel.formatDuration(scan.duration),
+    PanelModel.formatFiles(scan.files)
   ].filter(function(part) { return part !== "" }).join(" · ")
 
   spacing: Style.spacing.rowGap

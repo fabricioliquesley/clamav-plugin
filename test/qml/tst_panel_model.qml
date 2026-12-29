@@ -36,6 +36,19 @@ TestCase {
     compare(PanelModel.formatDuration(row.seconds), row.expected)
   }
 
+  function test_arquivos_data() {
+    return [
+      { tag: "um", files: 1, expected: "1 arquivo" },
+      { tag: "milhares", files: 1234567, expected: "1.234.567 arquivos" },
+      { tag: "zero", files: 0, expected: "0 arquivos" },
+      { tag: "desconhecido", files: null, expected: "" }
+    ]
+  }
+
+  function test_arquivos(row) {
+    compare(PanelModel.formatFiles(row.files), row.expected)
+  }
+
   function test_cronometro() {
     var started = "2026-12-28T10:00:00"
     compare(PanelModel.elapsed(started, new Date(2026, 11, 28, 11, 2, 3)), "01:02:03")

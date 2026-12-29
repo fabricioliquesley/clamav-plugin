@@ -43,6 +43,13 @@ function formatDuration(seconds) {
   return seconds + "s"
 }
 
+// Separador de milhar fixo: toLocaleString depende do locale do sistema.
+function formatFiles(count) {
+  if (typeof count !== "number") return ""
+  var digits = String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+  return digits + (count === 1 ? " arquivo" : " arquivos")
+}
+
 function elapsed(started, now) {
   var seconds = Math.max(0, Math.floor((now - new Date(started)) / 1000)) || 0
   return [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60].map(pad).join(":")
