@@ -5,6 +5,7 @@ load test_helper
 # start_slow_scan <pasta>: inicia o modo interno em segundo plano com um
 # scanner que dorme e espera ele começar a varrer.
 start_slow_scan() {
+	rm -f "$FAKE_CALLS_DIR/clamdscan.pid"
 	FAKE_SCAN_SLEEP=30 "$SCAN_BIN" _run folder "$1" 3>&- &
 	SCAN_PID=$!
 	local tries=0
@@ -13,6 +14,14 @@ start_slow_scan() {
 		((++tries < 100)) || return 1
 		sleep 0.1
 	done
+}
+
+# cancel_slow_scan: pede o cancelamento como o painel e entrega o SIGTERM que
+# o systemctl stop mandaria (o fake não mata nada).
+cancel_slow_scan() {
+	FAKE_UNIT_ACTIVE=1 "$SCAN_BIN" cancel
+	kill -TERM "$SCAN_PID"
+	wait "$SCAN_PID" || true
 }
 
 @test "cancel para a unidade clamav-scan (RF7)" {
@@ -32,8 +41,7 @@ start_slow_scan() {
 	make_clean_tree "$HOME/docs"
 	start_slow_scan "$HOME/docs"
 	[ -f "$STATE/current.json" ]
-	kill -TERM "$SCAN_PID"
-	wait "$SCAN_PID" || true
+	cancel_slow_scan
 	[ "$(last_scan status)" = cancelled ]
 	[ "$(last_scan files)" = null ]
 	[ ! -e "$STATE/current.json" ]
@@ -54,7 +62,26 @@ start_slow_scan() {
 @test "cancelamento notifica (critério: notificação em todos os status)" {
 	make_clean_tree "$HOME/docs"
 	start_slow_scan "$HOME/docs"
+	cancel_slow_scan
+	[ "$(calls notify-send)" = "-a | ClamAV | Varredura cancelada | $HOME/docs" ]
+}
+
+@test "SIGTERM sem pedido de cancelamento grava error (desligamento, D26)" {
+	make_clean_tree "$HOME/docs"
+	start_slow_scan "$HOME/docs"
 	kill -TERM "$SCAN_PID"
 	wait "$SCAN_PID" || true
-	[ "$(calls notify-send)" = "-a | ClamAV | Varredura cancelada | $HOME/docs" ]
+	[ "$(last_scan status)" = error ]
+	[ ! -e "$STATE/current.json" ]
+	grep -q "interrompida pelo sistema" "$(last_scan log)"
+}
+
+@test "pedido de cancelamento antigo não vale para a próxima varredura (D26)" {
+	make_clean_tree "$HOME/docs"
+	start_slow_scan "$HOME/docs"
+	cancel_slow_scan
+	start_slow_scan "$HOME/docs"
+	kill -TERM "$SCAN_PID"
+	wait "$SCAN_PID" || true
+	[ "$(last_scan status)" = error ]
 }
