@@ -117,7 +117,7 @@ Desenvolvimento em TDD com `bats` (ver `CLAUDE.md`). Um comando roda tudo: `bats
 
 ### 2.3 Visual (RNF-T)
 - `import qs.Commons as Commons` e `import qs.Ui`.
-- Cor: `hasAlert || days > urgentDays` → `bar.urgent`; `days > warnDays` → `Commons.Color.accent`; senão `bar.foreground`. Sempre por binding.
+- Cor: `hasAlert || days > urgentDays` → `bar.urgent`; `days > warnDays` → `Commons.Color.warning` (D17); "nunca" → `Commons.Color.accent` (D14); senão `bar.foreground`. Sempre por binding.
 - Ícone via `BarIconButton`/`WidgetButton`: escudo normal, escudo + relógio (atrasado), escudo + alerta (infecção ou >14 dias), escudo girando/pulsando (varrendo, com `Style.duration`).
 - Texto: "há X dias" / "hoje" / "nunca" / "varrendo…". Com `bar.vertical`, só ícone + "Xd"; o texto completo vai para o tooltip (`bar.showTooltip`).
 - `fixedEdge` e `settings` por binding.

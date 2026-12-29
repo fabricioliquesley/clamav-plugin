@@ -56,7 +56,7 @@ Canceladas, com erro e de pasta não provam que o `$HOME` foi verificado. Uma va
 Uma varredura às 23h50 de ontem vira "há 1 dia" à meia-noite. Com blocos de 24 horas, a pílula diria "hoje" sobre a noite anterior. "Até 7" e "até 14" incluem o próprio limiar.
 
 ### D14. "Nunca" usa `accent`
-O PRD não define a cor. Pede atenção sem começar em vermelho numa instalação nova.
+O PRD não define a cor. Pede atenção sem começar em vermelho numa instalação nova. Confirmada pelo usuário em 29/12/2026; com a D17, "nunca" passa a ter cor própria, diferente da faixa de aviso.
 
 ### D15. Ícones por estado
 A Nerd Font não tem "escudo com relógio" (RF4). Usados: escudo (em dia), escudo com seta de refazer (7+ dias e nunca), escudo com exclamação (14+), escudo com inseto (infecção), escudo com lupa (varrendo).
@@ -64,8 +64,8 @@ A Nerd Font não tem "escudo com relógio" (RF4). Usados: escudo (em dia), escud
 ### D16. Cor neutra é `bar.barForeground`
 O PRD cita `bar.foreground`. Os widgets nativos usam `barForeground`, que se ajusta à barra transparente; com `foreground` a pílula destoaria deles.
 
-### D17. A faixa de 7 a 14 dias continua em `accent`
-O PRD escolheu `accent` porque o tema não tinha papel de aviso. A 4.6 criou `Commons.Color.warning`, mas a 4.5 não o tem. Mantido o PRD.
+### D17. A faixa de 7 a 14 dias usa `warning`; mínimo passa a ser o Omarchy 4.6
+O PRD escolheu `accent` porque o tema não tinha papel de aviso. A 4.6 criou `Commons.Color.warning` (amarelo do tema), mais claro como aviso do que `accent`, que em alguns temas parece só destaque. A 4.5 não tem `warning`. **Decisão do usuário (29/12/2026):** usar `warning` e exigir o Omarchy 4.6. O manifest não tem campo de versão mínima; ela fica no README. Até a 0.2.3 a faixa usava `accent` e o mínimo era a 4.5.
 
 ### D18. `exclusions` fica fora do manifest até a Fase 3
 Só o botão "Varredura completa" do painel usa as exclusões. Declarar antes seria uma configuração sem efeito.

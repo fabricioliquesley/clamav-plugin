@@ -2,7 +2,7 @@
 
 Conferida no código do Omarchy **v4.6.3** (`github.com/basecamp/omarchy`, pasta `shell/`), com comparação em v4.0.6, v4.5.0 e v4.6.0. Substitui a tarefa 0.5 do plano (`omarchy plugin clone omarchy.clock`).
 
-**Versão mínima: Omarchy 4.5.** `BarIconButton.labelText` não existe na 4.0.6.
+**Versão mínima: Omarchy 4.6**, por causa de `Commons.Color.warning` (`docs/decisoes.md` D17). Antes era a 4.5: `BarIconButton.labelText` não existe na 4.0.6.
 
 ## Barra
 
@@ -27,7 +27,7 @@ Modelo: `shell/plugins/panels/clock/`.
 
 `Commons.Color`: `foreground`, `background`, `accent`, `urgent`, `muted`, `popups.{background,text,border}`.
 
-`Commons.Color.warning` (amarelo do tema) existe na 4.6, mas não na 4.5.
+`Commons.Color.warning` (amarelo do tema) existe na 4.6, mas não na 4.5. A pílula o usa na faixa de aviso (D17).
 
 ## Manifest
 
