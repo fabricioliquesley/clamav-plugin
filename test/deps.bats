@@ -17,9 +17,10 @@ use_path_without_jq() {
 	use_path_without_jq
 	run "$SCAN_BIN" folder "$HOME/docs"
 	[ "$status" -eq 3 ]
-	[[ $output == *"jq não encontrado"* ]]
+	# Sem jq não há catálogo: o aviso fica em inglês (docs/decisoes.md D30).
+	[[ $output == *"jq not found"* ]]
 	[ -z "$(calls systemd-run)" ]
-	[[ $(calls notify-send) == "-a | ClamAV | -u | critical | ClamAV: jq não encontrado | "* ]]
+	[[ $(calls notify-send) == "-a | ClamAV | -u | critical | ClamAV: jq not found | "* ]]
 }
 
 @test "jq ausente no modo interno não grava histórico nem current.json (RNF4)" {

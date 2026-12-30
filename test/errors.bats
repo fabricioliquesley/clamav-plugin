@@ -21,7 +21,7 @@ load test_helper
 	[ "$(last_scan status)" = error ]
 	[ "$(last_scan target)" = "$HOME/sumiu" ]
 	[ -z "$(calls clamdscan | grep -v -- --ping)" ]
-	grep -q "alvo não encontrado: $HOME/sumiu" "$(last_scan log)"
+	grep -q "target not found: $HOME/sumiu" "$(last_scan log)"
 }
 
 @test "linha truncada no histórico não corrompe a próxima linha" {

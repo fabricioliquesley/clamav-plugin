@@ -15,7 +15,7 @@ load test_helper
 @test "arquivos não lidos aparecem na notificação e no log" {
 	make_clean_tree "$HOME/docs"
 	FAKE_SCAN_VANISHED=a.txt "$SCAN_BIN" folder "$HOME/docs"
-	[[ $(calls notify-send) == *"1 arquivos, 0 ameaças, "*"(1 não lidos)"* ]]
+	[[ $(calls notify-send) == *"Arquivos varridos: 1. "*"Arquivos que não puderam ser lidos: 1."* ]]
 	grep -q "Can't access file $HOME/docs/a.txt" "$(last_scan log)"
 }
 

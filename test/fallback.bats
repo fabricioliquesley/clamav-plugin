@@ -20,8 +20,8 @@ load test_helper
 @test "fallback é avisado no log e na notificação (RNF3)" {
 	make_clean_tree "$HOME/docs"
 	FAKE_CLAMD_DOWN=1 "$SCAN_BIN" folder "$HOME/docs"
-	grep -q "clamd parado" "$(last_scan log)"
-	[[ $(calls notify-send) == *"(clamd parado: usado clamscan)" ]]
+	grep -q "clamd is stopped" "$(last_scan log)"
+	[[ $(calls notify-send) == *"O clamd estava parado, então foi usado o clamscan." ]]
 }
 
 @test "current.json informa o motor em uso" {
