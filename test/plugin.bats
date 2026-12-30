@@ -31,3 +31,19 @@ setup() {
 	[ "$status" -eq 0 ]
 	[[ $output != *Warning:* ]]
 }
+
+# Linhas de texto visível no QML com literal que não é chave do catálogo nem
+# nome de estado ("pill.today", "infected").
+fixed_display_text() {
+	grep -nE '\b(text|placeholderText|tooltipText|labelText|title|meta):' ./*.qml |
+		grep -v 'i18n: ignore' |
+		perl -ne 'while (/"([^"]*)"/g) { my $s = $1; if ($s =~ /[[:alpha:]]/ && $s !~ /^[a-z]+(\.[A-Za-z]+)?$/) { print; last } }'
+}
+
+# Texto visível vem de i18n/ (docs/decisoes.md D27); marca e exceção
+# deliberada levam "// i18n: ignore", como no Omarchy.
+@test "nenhum texto visível fixo no QML" {
+	run fixed_display_text
+	echo "$output"
+	[ -z "$output" ]
+}
