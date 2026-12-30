@@ -50,6 +50,16 @@ function formatFiles(count) {
   return Model.message("history.files", [count], count)
 }
 
+// Data e hora curtas no formato do idioma. localeName é o formatLocale do
+// Commons.I18n: Qt.formatDateTime e Qt.locale() sem nome seguem o LANG com que
+// o shell iniciou, não a troca de idioma (docs/decisoes.md D33).
+var SHORT_FORMAT = 1 // Locale.ShortFormat, que não existe numa .pragma library
+
+function formatStarted(started, localeName) {
+  var date = new Date(started)
+  return isNaN(date.getTime()) ? "" : date.toLocaleString(Qt.locale(localeName), SHORT_FORMAT)
+}
+
 function elapsed(started, now) {
   var seconds = Math.max(0, Math.floor((now - new Date(started)) / 1000)) || 0
   return [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60), seconds % 60].map(pad).join(":")

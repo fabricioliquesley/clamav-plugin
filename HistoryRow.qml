@@ -20,7 +20,7 @@ RowLayout {
   readonly property bool failed: scan.status === "infected" || scan.status === "error"
   readonly property string details: [
     tr(Model.message(scan.type === "full" ? "history.full" : "history.folder")),
-    Qt.formatDateTime(new Date(scan.started), "dd/MM HH:mm"),
+    PanelModel.formatStarted(scan.started, Commons.I18n.formatLocale),
     tr(PanelModel.formatDuration(scan.duration)),
     tr(PanelModel.formatFiles(scan.files))
   ].filter(function(part) { return part !== "" }).join(" · ")
