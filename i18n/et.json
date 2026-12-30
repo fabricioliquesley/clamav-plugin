@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "skannimine…",
+  "pill.never": "mitte kunagi",
+  "pill.today": "täna",
+  "pill.daysAgo": {
+    "one": "%1 päev tagasi",
+    "other": "%1 päeva tagasi"
+  },
+  "hero.scanning": "Skannitakse: %1",
+  "hero.never": "Täielikku skannimist pole veel tehtud",
+  "hero.today": "Viimane täielik skannimine täna",
+  "hero.daysAgo": {
+    "one": "Viimane täielik skannimine %1 päev tagasi",
+    "other": "Viimane täielik skannimine %1 päeva tagasi"
+  },
+  "tooltip.alert": "ClamAV: leiti oht, vaata hoiatus üle",
+  "tooltip.alertScanning": "ClamAV: leiti oht, vaata hoiatus üle (skannimine…)",
+  "tooltip.scanning": "ClamAV: skannimine…",
+  "tooltip.never": "ClamAV: täielikku skannimist pole veel tehtud",
+  "tooltip.today": "ClamAV: viimane täielik skannimine täna",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: viimane täielik skannimine %1 päev tagasi",
+    "other": "ClamAV: viimane täielik skannimine %1 päeva tagasi"
+  },
+  "panel.fullScan": "Täielik skannimine",
+  "panel.scanFolder": "Skanni kausta…",
+  "panel.cancel": "Tühista",
+  "panel.folderPlaceholder": "Kausta tee, nt ~/Downloads",
+  "panel.recentScans": "Viimased skannimised",
+  "panel.noScans": "Skannimisi pole veel salvestatud.",
+  "panel.commandFailed": "Käsk ebaõnnestus (väljumiskood %1).",
+  "dependency.jq": "jq pole paigaldatud ja ilma selleta ei saa ükski skannimine käia. Paigalda see käsuga: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV pole paigaldatud. Paigalda see käsuga: sudo pacman -S clamav",
+  "dependency.clamd": "clamd on peatatud, seega kasutatakse palju aeglasemat clamscani. Luba see käsuga: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Leiti oht",
+  "alert.infectedFiles": {
+    "one": "%1 nakatunud fail",
+    "other": "%1 nakatunud faili"
+  },
+  "alert.more": "ja veel %1",
+  "alert.log": "Logi: %1",
+  "alert.markReviewed": "Märgi ülevaadatuks",
+  "history.full": "Täielik",
+  "history.folder": "Kaust",
+  "history.files": {
+    "one": "%1 fail",
+    "other": "%1 faili"
+  },
+  "status.ok": "puhas",
+  "status.infected": "nakatunud",
+  "status.infectedCount": {
+    "one": "%1 nakatunud",
+    "other": "%1 nakatunud"
+  },
+  "status.error": "viga",
+  "status.cancelled": "tühistatud",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Skannimine juba käib.",
+  "notify.cancelled": "Skannimine tühistati",
+  "notify.done": "Skannimine lõpetatud",
+  "notify.doneBody": "Skannitud faile: %1. Ohte ei leitud. Kestus: %2.",
+  "notify.unread": "Faile, mida ei saanud lugeda: %1.",
+  "notify.fallback": "clamd oli peatatud, seega kasutati clamscani.",
+  "notify.threat": "Leiti oht",
+  "notify.threatBody": "Nakatunud faile: %1. Logi: %2",
+  "notify.failed": "Skannimine ebaõnnestus",
+  "notify.failedBody": "Vaata logi: %1",
+  "error.alreadyRunning": "skannimine juba käib (üksus %1); oota või kasuta käsku 'clamav-scan cancel'",
+  "error.folderNotFound": "kausta ei leitud: '%1'; sisesta olemasolev kaust",
+  "error.lockHeld": "teine skannimine hoiab lukku %1; oota, kuni see lõpeb",
+  "error.noScan": "ükski skannimine ei käi"
+}

@@ -56,3 +56,12 @@ load test_helper
 	FAKE_CLAMD_DOWN=1 "$SCAN_BIN" folder "$HOME/docs"
 	grep -q "clamd is stopped: using clamscan" "$(last_scan log)"
 }
+
+# Variante regional sem catálogo próprio usa o idioma base, como o
+# Commons.Translations (pt-AO cai no pt.json, português europeu).
+@test "variante regional sem catálogo usa o idioma base" {
+	set_language pt-AO
+	make_clean_tree "$HOME/docs"
+	"$SCAN_BIN" folder "$HOME/docs"
+	[[ $(calls notify-send) == "-a | ClamAV | Análise concluída | Ficheiros analisados: 2. "* ]]
+}

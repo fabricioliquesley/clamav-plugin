@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "skeniranje…",
+  "pill.never": "nikad",
+  "pill.today": "danas",
+  "pill.daysAgo": {
+    "one": "prije %1 dan",
+    "few": "prije %1 dana",
+    "other": "prije %1 dana"
+  },
+  "hero.scanning": "Skeniranje %1",
+  "hero.never": "Još nema potpunog skeniranja",
+  "hero.today": "Posljednje potpuno skeniranje danas",
+  "hero.daysAgo": {
+    "one": "Posljednje potpuno skeniranje prije %1 dan",
+    "few": "Posljednje potpuno skeniranje prije %1 dana",
+    "other": "Posljednje potpuno skeniranje prije %1 dana"
+  },
+  "tooltip.alert": "ClamAV: otkrivena prijetnja, pregledajte upozorenje",
+  "tooltip.alertScanning": "ClamAV: otkrivena prijetnja, pregledajte upozorenje (skeniranje…)",
+  "tooltip.scanning": "ClamAV: skeniranje…",
+  "tooltip.never": "ClamAV: još nema potpunog skeniranja",
+  "tooltip.today": "ClamAV: posljednje potpuno skeniranje danas",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: posljednje potpuno skeniranje prije %1 dan",
+    "few": "ClamAV: posljednje potpuno skeniranje prije %1 dana",
+    "other": "ClamAV: posljednje potpuno skeniranje prije %1 dana"
+  },
+  "panel.fullScan": "Potpuno skeniranje",
+  "panel.scanFolder": "Skeniraj mapu…",
+  "panel.cancel": "Odustani",
+  "panel.folderPlaceholder": "Putanja mape, npr. ~/Downloads",
+  "panel.recentScans": "Nedavna skeniranja",
+  "panel.noScans": "Još nema zabilježenih skeniranja.",
+  "panel.commandFailed": "Naredba nije uspjela (izlazni kod %1).",
+  "dependency.jq": "jq nije instaliran, a bez njega se ne može pokrenuti nijedno skeniranje. Instalirajte ga: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV nije instaliran. Instalirajte ga: sudo pacman -S clamav",
+  "dependency.clamd": "clamd je zaustavljen pa će se koristiti mnogo sporiji clamscan. Uključite ga: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Otkrivena prijetnja",
+  "alert.infectedFiles": {
+    "one": "%1 zaražena datoteka",
+    "few": "%1 zaražene datoteke",
+    "other": "%1 zaraženih datoteka"
+  },
+  "alert.more": "i još %1",
+  "alert.log": "Zapisnik: %1",
+  "alert.markReviewed": "Označi kao pregledano",
+  "history.full": "Potpuno",
+  "history.folder": "Mapa",
+  "history.files": {
+    "one": "%1 datoteka",
+    "few": "%1 datoteke",
+    "other": "%1 datoteka"
+  },
+  "status.ok": "čisto",
+  "status.infected": "zaraženo",
+  "status.infectedCount": {
+    "one": "zaraženo: %1",
+    "few": "zaraženo: %1",
+    "other": "zaraženo: %1"
+  },
+  "status.error": "greška",
+  "status.cancelled": "otkazano",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Skeniranje je već u tijeku.",
+  "notify.cancelled": "Skeniranje otkazano",
+  "notify.done": "Skeniranje završeno",
+  "notify.doneBody": "Skenirane datoteke: %1. Nisu pronađene prijetnje. Trajanje: %2.",
+  "notify.unread": "Datoteke koje nije bilo moguće pročitati: %1.",
+  "notify.fallback": "clamd je bio zaustavljen pa je korišten clamscan.",
+  "notify.threat": "Otkrivena prijetnja",
+  "notify.threatBody": "Zaražene datoteke: %1. Zapisnik: %2",
+  "notify.failed": "Skeniranje nije uspjelo",
+  "notify.failedBody": "Pogledajte zapisnik: %1",
+  "error.alreadyRunning": "skeniranje je već u tijeku (jedinica %1); pričekajte ili upotrijebite 'clamav-scan cancel'",
+  "error.folderNotFound": "mapa nije pronađena: '%1'; navedite postojeću mapu",
+  "error.lockHeld": "drugo skeniranje drži zaključavanje %1; pričekajte da završi",
+  "error.noScan": "nijedno skeniranje nije u tijeku"
+}

@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "ஸ்கேன் செய்கிறது…",
+  "pill.never": "ஒருபோதும் இல்லை",
+  "pill.today": "இன்று",
+  "pill.daysAgo": {
+    "one": "%1 நாள் முன்பு",
+    "other": "%1 நாட்களுக்கு முன்பு"
+  },
+  "hero.scanning": "%1 ஸ்கேன் செய்யப்படுகிறது",
+  "hero.never": "இன்னும் முழு ஸ்கேன் இல்லை",
+  "hero.today": "கடைசி முழு ஸ்கேன் இன்று",
+  "hero.daysAgo": {
+    "one": "கடைசி முழு ஸ்கேன் %1 நாள் முன்பு",
+    "other": "கடைசி முழு ஸ்கேன் %1 நாட்களுக்கு முன்பு"
+  },
+  "tooltip.alert": "ClamAV: அச்சுறுத்தல் கண்டறியப்பட்டது, எச்சரிக்கையைப் பாருங்கள்",
+  "tooltip.alertScanning": "ClamAV: அச்சுறுத்தல் கண்டறியப்பட்டது, எச்சரிக்கையைப் பாருங்கள் (ஸ்கேன் செய்கிறது…)",
+  "tooltip.scanning": "ClamAV: ஸ்கேன் செய்கிறது…",
+  "tooltip.never": "ClamAV: இன்னும் முழு ஸ்கேன் இல்லை",
+  "tooltip.today": "ClamAV: கடைசி முழு ஸ்கேன் இன்று",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: கடைசி முழு ஸ்கேன் %1 நாள் முன்பு",
+    "other": "ClamAV: கடைசி முழு ஸ்கேன் %1 நாட்களுக்கு முன்பு"
+  },
+  "panel.fullScan": "முழு ஸ்கேன்",
+  "panel.scanFolder": "கோப்புறையை ஸ்கேன் செய்…",
+  "panel.cancel": "ரத்துசெய்",
+  "panel.folderPlaceholder": "கோப்புறை பாதை, எ.கா. ~/Downloads",
+  "panel.recentScans": "சமீபத்திய ஸ்கேன்கள்",
+  "panel.noScans": "இன்னும் ஸ்கேன் எதுவும் பதிவாகவில்லை.",
+  "panel.commandFailed": "கட்டளை தோல்வியடைந்தது (வெளியேறும் குறியீடு %1).",
+  "dependency.jq": "jq நிறுவப்படவில்லை, அது இல்லாமல் எந்த ஸ்கேனும் இயங்காது. இதன் மூலம் நிறுவுங்கள்: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV நிறுவப்படவில்லை. இதன் மூலம் நிறுவுங்கள்: sudo pacman -S clamav",
+  "dependency.clamd": "clamd நிறுத்தப்பட்டுள்ளது, எனவே மிக மெதுவான clamscan பயன்படுத்தப்படும். இதன் மூலம் இயக்குங்கள்: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "அச்சுறுத்தல் கண்டறியப்பட்டது",
+  "alert.infectedFiles": {
+    "one": "%1 பாதிக்கப்பட்ட கோப்பு",
+    "other": "%1 பாதிக்கப்பட்ட கோப்புகள்"
+  },
+  "alert.more": "மேலும் %1",
+  "alert.log": "பதிவு: %1",
+  "alert.markReviewed": "மதிப்பாய்வு செய்ததாகக் குறி",
+  "history.full": "முழு",
+  "history.folder": "கோப்புறை",
+  "history.files": {
+    "one": "%1 கோப்பு",
+    "other": "%1 கோப்புகள்"
+  },
+  "status.ok": "சுத்தம்",
+  "status.infected": "பாதிக்கப்பட்டது",
+  "status.infectedCount": {
+    "one": "%1 பாதிக்கப்பட்டது",
+    "other": "%1 பாதிக்கப்பட்டவை"
+  },
+  "status.error": "பிழை",
+  "status.cancelled": "ரத்துசெய்யப்பட்டது",
+  "duration.hours": "%1 ம %2 நி",
+  "duration.minutes": "%1 நி %2 வி",
+  "duration.seconds": "%1 வி",
+  "notify.alreadyRunning": "ஒரு ஸ்கேன் ஏற்கனவே இயங்குகிறது.",
+  "notify.cancelled": "ஸ்கேன் ரத்துசெய்யப்பட்டது",
+  "notify.done": "ஸ்கேன் முடிந்தது",
+  "notify.doneBody": "ஸ்கேன் செய்த கோப்புகள்: %1. அச்சுறுத்தல் எதுவும் இல்லை. கால அளவு: %2.",
+  "notify.unread": "படிக்க முடியாத கோப்புகள்: %1.",
+  "notify.fallback": "clamd நிறுத்தப்பட்டிருந்தது, எனவே clamscan பயன்படுத்தப்பட்டது.",
+  "notify.threat": "அச்சுறுத்தல் கண்டறியப்பட்டது",
+  "notify.threatBody": "பாதிக்கப்பட்ட கோப்புகள்: %1. பதிவு: %2",
+  "notify.failed": "ஸ்கேன் தோல்வியடைந்தது",
+  "notify.failedBody": "பதிவைப் பாருங்கள்: %1",
+  "error.alreadyRunning": "ஒரு ஸ்கேன் ஏற்கனவே இயங்குகிறது (யூனிட் %1); காத்திருங்கள் அல்லது 'clamav-scan cancel' பயன்படுத்துங்கள்",
+  "error.folderNotFound": "கோப்புறை கிடைக்கவில்லை: '%1'; இருக்கும் ஒரு கோப்புறையைக் கொடுங்கள்",
+  "error.lockHeld": "மற்றொரு ஸ்கேன் %1 பூட்டை வைத்துள்ளது; அது முடியும் வரை காத்திருங்கள்",
+  "error.noScan": "எந்த ஸ்கேனும் இயங்கவில்லை"
+}

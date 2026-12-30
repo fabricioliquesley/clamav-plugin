@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "vizsgálat…",
+  "pill.never": "soha",
+  "pill.today": "ma",
+  "pill.daysAgo": {
+    "one": "%1 napja",
+    "other": "%1 napja"
+  },
+  "hero.scanning": "%1 vizsgálata",
+  "hero.never": "Még nem volt teljes vizsgálat",
+  "hero.today": "Utolsó teljes vizsgálat: ma",
+  "hero.daysAgo": {
+    "one": "Utolsó teljes vizsgálat: %1 napja",
+    "other": "Utolsó teljes vizsgálat: %1 napja"
+  },
+  "tooltip.alert": "ClamAV: fenyegetés észlelve, nézze át a riasztást",
+  "tooltip.alertScanning": "ClamAV: fenyegetés észlelve, nézze át a riasztást (vizsgálat…)",
+  "tooltip.scanning": "ClamAV: vizsgálat…",
+  "tooltip.never": "ClamAV: még nem volt teljes vizsgálat",
+  "tooltip.today": "ClamAV: utolsó teljes vizsgálat: ma",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: utolsó teljes vizsgálat: %1 napja",
+    "other": "ClamAV: utolsó teljes vizsgálat: %1 napja"
+  },
+  "panel.fullScan": "Teljes vizsgálat",
+  "panel.scanFolder": "Mappa vizsgálata…",
+  "panel.cancel": "Mégse",
+  "panel.folderPlaceholder": "Mappa elérési útja, pl. ~/Downloads",
+  "panel.recentScans": "Legutóbbi vizsgálatok",
+  "panel.noScans": "Még nincs rögzített vizsgálat.",
+  "panel.commandFailed": "A parancs sikertelen (kilépési kód: %1).",
+  "dependency.jq": "A jq nincs telepítve, és nélküle egyetlen vizsgálat sem futhat. Telepítse ezzel: sudo pacman -S jq",
+  "dependency.clamav": "A ClamAV nincs telepítve. Telepítse ezzel: sudo pacman -S clamav",
+  "dependency.clamd": "A clamd le van állítva, ezért a sokkal lassabb clamscan fut. Engedélyezze ezzel: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Fenyegetés észlelve",
+  "alert.infectedFiles": {
+    "one": "%1 fertőzött fájl",
+    "other": "%1 fertőzött fájl"
+  },
+  "alert.more": "és még %1",
+  "alert.log": "Napló: %1",
+  "alert.markReviewed": "Megjelölés átnézettként",
+  "history.full": "Teljes",
+  "history.folder": "Mappa",
+  "history.files": {
+    "one": "%1 fájl",
+    "other": "%1 fájl"
+  },
+  "status.ok": "tiszta",
+  "status.infected": "fertőzött",
+  "status.infectedCount": {
+    "one": "%1 fertőzött",
+    "other": "%1 fertőzött"
+  },
+  "status.error": "hiba",
+  "status.cancelled": "megszakítva",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Már fut egy vizsgálat.",
+  "notify.cancelled": "Vizsgálat megszakítva",
+  "notify.done": "Vizsgálat kész",
+  "notify.doneBody": "Vizsgált fájlok: %1. Nem található fenyegetés. Időtartam: %2.",
+  "notify.unread": "Nem olvasható fájlok: %1.",
+  "notify.fallback": "A clamd le volt állítva, ezért a clamscan futott.",
+  "notify.threat": "Fenyegetés észlelve",
+  "notify.threatBody": "Fertőzött fájlok: %1. Napló: %2",
+  "notify.failed": "A vizsgálat sikertelen",
+  "notify.failedBody": "Lásd a naplót: %1",
+  "error.alreadyRunning": "már fut egy vizsgálat (%1 egység); várjon, vagy használja a 'clamav-scan cancel' parancsot",
+  "error.folderNotFound": "a mappa nem található: '%1'; adjon meg egy létező mappát",
+  "error.lockHeld": "egy másik vizsgálat tartja a(z) %1 zárolást; várja meg, amíg befejeződik",
+  "error.noScan": "nincs folyamatban vizsgálat"
+}

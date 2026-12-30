@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "tikrinama…",
+  "pill.never": "niekada",
+  "pill.today": "šiandien",
+  "pill.daysAgo": {
+    "one": "prieš %1 dieną",
+    "few": "prieš %1 dienas",
+    "other": "prieš %1 dienų"
+  },
+  "hero.scanning": "Tikrinama: %1",
+  "hero.never": "Dar nebuvo viso patikrinimo",
+  "hero.today": "Paskutinis visas patikrinimas šiandien",
+  "hero.daysAgo": {
+    "one": "Paskutinis visas patikrinimas prieš %1 dieną",
+    "few": "Paskutinis visas patikrinimas prieš %1 dienas",
+    "other": "Paskutinis visas patikrinimas prieš %1 dienų"
+  },
+  "tooltip.alert": "ClamAV: aptikta grėsmė, peržiūrėkite įspėjimą",
+  "tooltip.alertScanning": "ClamAV: aptikta grėsmė, peržiūrėkite įspėjimą (tikrinama…)",
+  "tooltip.scanning": "ClamAV: tikrinama…",
+  "tooltip.never": "ClamAV: dar nebuvo viso patikrinimo",
+  "tooltip.today": "ClamAV: paskutinis visas patikrinimas šiandien",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: paskutinis visas patikrinimas prieš %1 dieną",
+    "few": "ClamAV: paskutinis visas patikrinimas prieš %1 dienas",
+    "other": "ClamAV: paskutinis visas patikrinimas prieš %1 dienų"
+  },
+  "panel.fullScan": "Visas patikrinimas",
+  "panel.scanFolder": "Tikrinti aplanką…",
+  "panel.cancel": "Atšaukti",
+  "panel.folderPlaceholder": "Aplanko kelias, pvz., ~/Downloads",
+  "panel.recentScans": "Naujausi patikrinimai",
+  "panel.noScans": "Patikrinimų dar neužregistruota.",
+  "panel.commandFailed": "Komanda nepavyko (išėjimo kodas %1).",
+  "dependency.jq": "jq neįdiegtas, o be jo joks patikrinimas negali veikti. Įdiekite: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV neįdiegtas. Įdiekite: sudo pacman -S clamav",
+  "dependency.clamd": "clamd sustabdytas, todėl bus naudojamas daug lėtesnis clamscan. Įjunkite: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Aptikta grėsmė",
+  "alert.infectedFiles": {
+    "one": "%1 užkrėstas failas",
+    "few": "%1 užkrėsti failai",
+    "other": "%1 užkrėstų failų"
+  },
+  "alert.more": "ir dar %1",
+  "alert.log": "Žurnalas: %1",
+  "alert.markReviewed": "Pažymėti kaip peržiūrėtą",
+  "history.full": "Visas",
+  "history.folder": "Aplankas",
+  "history.files": {
+    "one": "%1 failas",
+    "few": "%1 failai",
+    "other": "%1 failų"
+  },
+  "status.ok": "švarus",
+  "status.infected": "užkrėstas",
+  "status.infectedCount": {
+    "one": "užkrėsta: %1",
+    "few": "užkrėsta: %1",
+    "other": "užkrėsta: %1"
+  },
+  "status.error": "klaida",
+  "status.cancelled": "atšauktas",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Patikrinimas jau vyksta.",
+  "notify.cancelled": "Patikrinimas atšauktas",
+  "notify.done": "Patikrinimas baigtas",
+  "notify.doneBody": "Patikrinta failų: %1. Grėsmių nerasta. Trukmė: %2.",
+  "notify.unread": "Failai, kurių nepavyko perskaityti: %1.",
+  "notify.fallback": "clamd buvo sustabdytas, todėl naudotas clamscan.",
+  "notify.threat": "Aptikta grėsmė",
+  "notify.threatBody": "Užkrėsti failai: %1. Žurnalas: %2",
+  "notify.failed": "Patikrinimas nepavyko",
+  "notify.failedBody": "Žr. žurnalą: %1",
+  "error.alreadyRunning": "patikrinimas jau vyksta (vienetas %1); palaukite arba naudokite 'clamav-scan cancel'",
+  "error.folderNotFound": "aplankas nerastas: '%1'; nurodykite esamą aplanką",
+  "error.lockHeld": "kitas patikrinimas laiko užraktą %1; palaukite, kol jis baigsis",
+  "error.noScan": "joks patikrinimas nevyksta"
+}

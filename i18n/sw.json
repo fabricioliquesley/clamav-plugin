@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "inachanganua…",
+  "pill.never": "kamwe",
+  "pill.today": "leo",
+  "pill.daysAgo": {
+    "one": "siku %1 iliyopita",
+    "other": "siku %1 zilizopita"
+  },
+  "hero.scanning": "Inachanganua %1",
+  "hero.never": "Bado hakuna uchanganuzi kamili",
+  "hero.today": "Uchanganuzi kamili wa mwisho leo",
+  "hero.daysAgo": {
+    "one": "Uchanganuzi kamili wa mwisho siku %1 iliyopita",
+    "other": "Uchanganuzi kamili wa mwisho siku %1 zilizopita"
+  },
+  "tooltip.alert": "ClamAV: tishio limegunduliwa, kagua tahadhari",
+  "tooltip.alertScanning": "ClamAV: tishio limegunduliwa, kagua tahadhari (inachanganua…)",
+  "tooltip.scanning": "ClamAV: inachanganua…",
+  "tooltip.never": "ClamAV: bado hakuna uchanganuzi kamili",
+  "tooltip.today": "ClamAV: uchanganuzi kamili wa mwisho leo",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: uchanganuzi kamili wa mwisho siku %1 iliyopita",
+    "other": "ClamAV: uchanganuzi kamili wa mwisho siku %1 zilizopita"
+  },
+  "panel.fullScan": "Uchanganuzi kamili",
+  "panel.scanFolder": "Changanua folda…",
+  "panel.cancel": "Ghairi",
+  "panel.folderPlaceholder": "Njia ya folda, k.m. ~/Downloads",
+  "panel.recentScans": "Uchanganuzi wa karibuni",
+  "panel.noScans": "Bado hakuna uchanganuzi uliorekodiwa.",
+  "panel.commandFailed": "Amri imeshindwa (msimbo wa kutoka %1).",
+  "dependency.jq": "jq haijasakinishwa, na bila hiyo hakuna uchanganuzi unaoweza kuendeshwa. Isakinishe kwa: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV haijasakinishwa. Isakinishe kwa: sudo pacman -S clamav",
+  "dependency.clamd": "clamd imesimamishwa, kwa hiyo clamscan, iliyo polepole zaidi, itatumika. Iwashe kwa: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Tishio limegunduliwa",
+  "alert.infectedFiles": {
+    "one": "faili %1 iliyoambukizwa",
+    "other": "faili %1 zilizoambukizwa"
+  },
+  "alert.more": "na %1 zaidi",
+  "alert.log": "Kumbukumbu: %1",
+  "alert.markReviewed": "Weka alama kuwa imekaguliwa",
+  "history.full": "Kamili",
+  "history.folder": "Folda",
+  "history.files": {
+    "one": "faili %1",
+    "other": "faili %1"
+  },
+  "status.ok": "safi",
+  "status.infected": "imeambukizwa",
+  "status.infectedCount": {
+    "one": "%1 imeambukizwa",
+    "other": "%1 zimeambukizwa"
+  },
+  "status.error": "hitilafu",
+  "status.cancelled": "imeghairiwa",
+  "duration.hours": "saa %1 dak %2",
+  "duration.minutes": "dak %1 sek %2",
+  "duration.seconds": "sek %1",
+  "notify.alreadyRunning": "Uchanganuzi tayari unaendelea.",
+  "notify.cancelled": "Uchanganuzi umeghairiwa",
+  "notify.done": "Uchanganuzi umekamilika",
+  "notify.doneBody": "Faili zilizochanganuliwa: %1. Hakuna tishio lililopatikana. Muda: %2.",
+  "notify.unread": "Faili ambazo hazikuweza kusomwa: %1.",
+  "notify.fallback": "clamd ilikuwa imesimamishwa, kwa hiyo clamscan ilitumika.",
+  "notify.threat": "Tishio limegunduliwa",
+  "notify.threatBody": "Faili zilizoambukizwa: %1. Kumbukumbu: %2",
+  "notify.failed": "Uchanganuzi umeshindwa",
+  "notify.failedBody": "Tazama kumbukumbu: %1",
+  "error.alreadyRunning": "uchanganuzi tayari unaendelea (kitengo %1); subiri au tumia 'clamav-scan cancel'",
+  "error.folderNotFound": "folda haikupatikana: '%1'; weka folda iliyopo",
+  "error.lockHeld": "uchanganuzi mwingine unashikilia kufuli %1; subiri umalize",
+  "error.noScan": "hakuna uchanganuzi unaoendelea"
+}

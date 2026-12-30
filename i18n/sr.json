@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "скенирање…",
+  "pill.never": "никад",
+  "pill.today": "данас",
+  "pill.daysAgo": {
+    "one": "пре %1 дан",
+    "few": "пре %1 дана",
+    "other": "пре %1 дана"
+  },
+  "hero.scanning": "Скенирање %1",
+  "hero.never": "Још нема потпуног скенирања",
+  "hero.today": "Последње потпуно скенирање данас",
+  "hero.daysAgo": {
+    "one": "Последње потпуно скенирање пре %1 дан",
+    "few": "Последње потпуно скенирање пре %1 дана",
+    "other": "Последње потпуно скенирање пре %1 дана"
+  },
+  "tooltip.alert": "ClamAV: откривена претња, прегледајте упозорење",
+  "tooltip.alertScanning": "ClamAV: откривена претња, прегледајте упозорење (скенирање…)",
+  "tooltip.scanning": "ClamAV: скенирање…",
+  "tooltip.never": "ClamAV: још нема потпуног скенирања",
+  "tooltip.today": "ClamAV: последње потпуно скенирање данас",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: последње потпуно скенирање пре %1 дан",
+    "few": "ClamAV: последње потпуно скенирање пре %1 дана",
+    "other": "ClamAV: последње потпуно скенирање пре %1 дана"
+  },
+  "panel.fullScan": "Потпуно скенирање",
+  "panel.scanFolder": "Скенирај фасциклу…",
+  "panel.cancel": "Откажи",
+  "panel.folderPlaceholder": "Путања фасцикле, нпр. ~/Downloads",
+  "panel.recentScans": "Недавна скенирања",
+  "panel.noScans": "Још нема забележених скенирања.",
+  "panel.commandFailed": "Наредба није успела (излазни код %1).",
+  "dependency.jq": "jq није инсталиран, а без њега ниједно скенирање не може да се покрене. Инсталирајте га: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV није инсталиран. Инсталирајте га: sudo pacman -S clamav",
+  "dependency.clamd": "clamd је заустављен, па ће се користити много спорији clamscan. Укључите га: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Откривена претња",
+  "alert.infectedFiles": {
+    "one": "%1 заражена датотека",
+    "few": "%1 заражене датотеке",
+    "other": "%1 заражених датотека"
+  },
+  "alert.more": "и још %1",
+  "alert.log": "Дневник: %1",
+  "alert.markReviewed": "Означи као прегледано",
+  "history.full": "Потпуно",
+  "history.folder": "Фасцикла",
+  "history.files": {
+    "one": "%1 датотека",
+    "few": "%1 датотеке",
+    "other": "%1 датотека"
+  },
+  "status.ok": "чисто",
+  "status.infected": "заражено",
+  "status.infectedCount": {
+    "one": "заражено: %1",
+    "few": "заражено: %1",
+    "other": "заражено: %1"
+  },
+  "status.error": "грешка",
+  "status.cancelled": "отказано",
+  "duration.hours": "%1 ч %2 мин",
+  "duration.minutes": "%1 мин %2 с",
+  "duration.seconds": "%1 с",
+  "notify.alreadyRunning": "Скенирање је већ у току.",
+  "notify.cancelled": "Скенирање је отказано",
+  "notify.done": "Скенирање је завршено",
+  "notify.doneBody": "Скениране датотеке: %1. Нису пронађене претње. Трајање: %2.",
+  "notify.unread": "Датотеке које није било могуће прочитати: %1.",
+  "notify.fallback": "clamd је био заустављен, па је коришћен clamscan.",
+  "notify.threat": "Откривена претња",
+  "notify.threatBody": "Заражене датотеке: %1. Дневник: %2",
+  "notify.failed": "Скенирање није успело",
+  "notify.failedBody": "Погледајте дневник: %1",
+  "error.alreadyRunning": "скенирање је већ у току (јединица %1); сачекајте или користите 'clamav-scan cancel'",
+  "error.folderNotFound": "фасцикла није пронађена: '%1'; наведите постојећу фасциклу",
+  "error.lockHeld": "друго скенирање држи закључавање %1; сачекајте да се заврши",
+  "error.noScan": "ниједно скенирање није у току"
+}

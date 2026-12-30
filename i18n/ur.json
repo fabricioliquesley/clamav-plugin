@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "اسکین جاری ہے…",
+  "pill.never": "کبھی نہیں",
+  "pill.today": "آج",
+  "pill.daysAgo": {
+    "one": "%1 دن پہلے",
+    "other": "%1 دن پہلے"
+  },
+  "hero.scanning": "%1 اسکین ہو رہا ہے",
+  "hero.never": "ابھی تک کوئی مکمل اسکین نہیں",
+  "hero.today": "آخری مکمل اسکین آج",
+  "hero.daysAgo": {
+    "one": "آخری مکمل اسکین %1 دن پہلے",
+    "other": "آخری مکمل اسکین %1 دن پہلے"
+  },
+  "tooltip.alert": "ClamAV: خطرہ ملا، انتباہ دیکھیں",
+  "tooltip.alertScanning": "ClamAV: خطرہ ملا، انتباہ دیکھیں (اسکین جاری ہے…)",
+  "tooltip.scanning": "ClamAV: اسکین جاری ہے…",
+  "tooltip.never": "ClamAV: ابھی تک کوئی مکمل اسکین نہیں",
+  "tooltip.today": "ClamAV: آخری مکمل اسکین آج",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: آخری مکمل اسکین %1 دن پہلے",
+    "other": "ClamAV: آخری مکمل اسکین %1 دن پہلے"
+  },
+  "panel.fullScan": "مکمل اسکین",
+  "panel.scanFolder": "فولڈر اسکین کریں…",
+  "panel.cancel": "منسوخ کریں",
+  "panel.folderPlaceholder": "فولڈر کا پاتھ، مثلاً ~/Downloads",
+  "panel.recentScans": "حالیہ اسکین",
+  "panel.noScans": "ابھی تک کوئی اسکین درج نہیں ہوا۔",
+  "panel.commandFailed": "کمانڈ ناکام ہو گئی (ایگزٹ کوڈ %1)۔",
+  "dependency.jq": "jq انسٹال نہیں ہے، اور اس کے بغیر کوئی اسکین نہیں چل سکتا۔ اسے انسٹال کریں: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV انسٹال نہیں ہے۔ اسے انسٹال کریں: sudo pacman -S clamav",
+  "dependency.clamd": "clamd رکا ہوا ہے، اس لیے کہیں سست clamscan استعمال ہوگا۔ اسے فعال کریں: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "خطرہ ملا",
+  "alert.infectedFiles": {
+    "one": "%1 متاثرہ فائل",
+    "other": "%1 متاثرہ فائلیں"
+  },
+  "alert.more": "اور %1 مزید",
+  "alert.log": "لاگ: %1",
+  "alert.markReviewed": "جائزہ شدہ کے طور پر نشان زد کریں",
+  "history.full": "مکمل",
+  "history.folder": "فولڈر",
+  "history.files": {
+    "one": "%1 فائل",
+    "other": "%1 فائلیں"
+  },
+  "status.ok": "صاف",
+  "status.infected": "متاثرہ",
+  "status.infectedCount": {
+    "one": "%1 متاثرہ",
+    "other": "%1 متاثرہ"
+  },
+  "status.error": "خرابی",
+  "status.cancelled": "منسوخ",
+  "duration.hours": "%1 گھنٹے %2 منٹ",
+  "duration.minutes": "%1 منٹ %2 سیکنڈ",
+  "duration.seconds": "%1 سیکنڈ",
+  "notify.alreadyRunning": "ایک اسکین پہلے سے جاری ہے۔",
+  "notify.cancelled": "اسکین منسوخ ہو گیا",
+  "notify.done": "اسکین مکمل ہو گیا",
+  "notify.doneBody": "اسکین شدہ فائلیں: %1۔ کوئی خطرہ نہیں ملا۔ دورانیہ: %2۔",
+  "notify.unread": "فائلیں جو پڑھی نہ جا سکیں: %1۔",
+  "notify.fallback": "clamd رکا ہوا تھا، اس لیے clamscan استعمال ہوا۔",
+  "notify.threat": "خطرہ ملا",
+  "notify.threatBody": "متاثرہ فائلیں: %1۔ لاگ: %2",
+  "notify.failed": "اسکین ناکام ہو گیا",
+  "notify.failedBody": "لاگ دیکھیں: %1",
+  "error.alreadyRunning": "ایک اسکین پہلے سے جاری ہے (یونٹ %1)؛ انتظار کریں یا 'clamav-scan cancel' استعمال کریں",
+  "error.folderNotFound": "فولڈر نہیں ملا: '%1'؛ کوئی موجود فولڈر دیں",
+  "error.lockHeld": "ایک اور اسکین لاک %1 تھامے ہوئے ہے؛ اس کے ختم ہونے کا انتظار کریں",
+  "error.noScan": "کوئی اسکین جاری نہیں"
+}

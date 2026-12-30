@@ -34,3 +34,7 @@ run_qml_test() { # run_qml_test <arquivo>
 @test "painel: ações, teclado, alerta, histórico e avisos (RF2, RF5, RF7, RF8, RNF4, RNF-T9)" {
 	run_qml_test tst_panel.qml
 }
+
+@test "catálogos: plurais com as categorias CLDR de cada idioma (D32)" {
+	run_qml_test tst_catalogs.qml
+}

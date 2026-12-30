@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "analizando…",
+  "pill.never": "nunca",
+  "pill.today": "hoy",
+  "pill.daysAgo": {
+    "one": "hace %1 día",
+    "many": "hace %1 días",
+    "other": "hace %1 días"
+  },
+  "hero.scanning": "Analizando %1",
+  "hero.never": "Aún no hay un análisis completo",
+  "hero.today": "Último análisis completo hoy",
+  "hero.daysAgo": {
+    "one": "Último análisis completo hace %1 día",
+    "many": "Último análisis completo hace %1 días",
+    "other": "Último análisis completo hace %1 días"
+  },
+  "tooltip.alert": "ClamAV: amenaza detectada, revisa la alerta",
+  "tooltip.alertScanning": "ClamAV: amenaza detectada, revisa la alerta (analizando…)",
+  "tooltip.scanning": "ClamAV: analizando…",
+  "tooltip.never": "ClamAV: aún no hay un análisis completo",
+  "tooltip.today": "ClamAV: último análisis completo hoy",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: último análisis completo hace %1 día",
+    "many": "ClamAV: último análisis completo hace %1 días",
+    "other": "ClamAV: último análisis completo hace %1 días"
+  },
+  "panel.fullScan": "Análisis completo",
+  "panel.scanFolder": "Analizar carpeta…",
+  "panel.cancel": "Cancelar",
+  "panel.folderPlaceholder": "Ruta de la carpeta, p. ej. ~/Downloads",
+  "panel.recentScans": "Análisis recientes",
+  "panel.noScans": "Aún no hay análisis registrados.",
+  "panel.commandFailed": "El comando falló (código de salida %1).",
+  "dependency.jq": "jq no está instalado y sin él no puede ejecutarse ningún análisis. Instálalo con: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV no está instalado. Instálalo con: sudo pacman -S clamav",
+  "dependency.clamd": "clamd está detenido, así que se usará clamscan, que es mucho más lento. Actívalo con: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Amenaza detectada",
+  "alert.infectedFiles": {
+    "one": "%1 archivo infectado",
+    "many": "%1 archivos infectados",
+    "other": "%1 archivos infectados"
+  },
+  "alert.more": "y %1 más",
+  "alert.log": "Registro: %1",
+  "alert.markReviewed": "Marcar como revisado",
+  "history.full": "Completo",
+  "history.folder": "Carpeta",
+  "history.files": {
+    "one": "%1 archivo",
+    "many": "%1 archivos",
+    "other": "%1 archivos"
+  },
+  "status.ok": "sin amenazas",
+  "status.infected": "infectado",
+  "status.infectedCount": {
+    "one": "%1 infectado",
+    "many": "%1 infectados",
+    "other": "%1 infectados"
+  },
+  "status.error": "error",
+  "status.cancelled": "cancelado",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Ya hay un análisis en curso.",
+  "notify.cancelled": "Análisis cancelado",
+  "notify.done": "Análisis terminado",
+  "notify.doneBody": "Archivos analizados: %1. No se encontraron amenazas. Duración: %2.",
+  "notify.unread": "Archivos que no se pudieron leer: %1.",
+  "notify.fallback": "clamd estaba detenido, así que se usó clamscan.",
+  "notify.threat": "Amenaza detectada",
+  "notify.threatBody": "Archivos infectados: %1. Registro: %2",
+  "notify.failed": "Falló el análisis",
+  "notify.failedBody": "Consulta el registro: %1",
+  "error.alreadyRunning": "ya hay un análisis en curso (unidad %1); espera o usa 'clamav-scan cancel'",
+  "error.folderNotFound": "no se encontró la carpeta: '%1'; indica una carpeta existente",
+  "error.lockHeld": "otro análisis tiene el bloqueo %1; espera a que termine",
+  "error.noScan": "no hay ningún análisis en curso"
+}

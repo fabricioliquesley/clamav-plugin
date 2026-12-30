@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "スキャン中…",
+  "pill.never": "未実施",
+  "pill.today": "今日",
+  "pill.daysAgo": {
+    "other": "%1日前"
+  },
+  "hero.scanning": "%1 をスキャン中",
+  "hero.never": "フルスキャンはまだありません",
+  "hero.today": "前回のフルスキャン：今日",
+  "hero.daysAgo": {
+    "other": "前回のフルスキャン：%1日前"
+  },
+  "tooltip.alert": "ClamAV：脅威を検出しました。アラートを確認してください",
+  "tooltip.alertScanning": "ClamAV：脅威を検出しました。アラートを確認してください（スキャン中…）",
+  "tooltip.scanning": "ClamAV：スキャン中…",
+  "tooltip.never": "ClamAV：フルスキャンはまだありません",
+  "tooltip.today": "ClamAV：前回のフルスキャンは今日",
+  "tooltip.daysAgo": {
+    "other": "ClamAV：前回のフルスキャンは%1日前"
+  },
+  "panel.fullScan": "フルスキャン",
+  "panel.scanFolder": "フォルダーをスキャン…",
+  "panel.cancel": "キャンセル",
+  "panel.folderPlaceholder": "フォルダーのパス（例：~/Downloads）",
+  "panel.recentScans": "最近のスキャン",
+  "panel.noScans": "スキャンの記録はまだありません。",
+  "panel.commandFailed": "コマンドが失敗しました（終了コード %1）。",
+  "dependency.jq": "jq がインストールされていないため、スキャンを実行できません。次のコマンドでインストールしてください：sudo pacman -S jq",
+  "dependency.clamav": "ClamAV がインストールされていません。次のコマンドでインストールしてください：sudo pacman -S clamav",
+  "dependency.clamd": "clamd が停止しているため、はるかに遅い clamscan を使用します。次のコマンドで有効にしてください：sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "脅威を検出しました",
+  "alert.infectedFiles": {
+    "other": "感染ファイル %1 件"
+  },
+  "alert.more": "ほか %1 件",
+  "alert.log": "ログ：%1",
+  "alert.markReviewed": "確認済みにする",
+  "history.full": "フル",
+  "history.folder": "フォルダー",
+  "history.files": {
+    "other": "%1 ファイル"
+  },
+  "status.ok": "問題なし",
+  "status.infected": "感染",
+  "status.infectedCount": {
+    "other": "%1 件感染"
+  },
+  "status.error": "エラー",
+  "status.cancelled": "キャンセル済み",
+  "duration.hours": "%1時間%2分",
+  "duration.minutes": "%1分%2秒",
+  "duration.seconds": "%1秒",
+  "notify.alreadyRunning": "スキャンはすでに実行中です。",
+  "notify.cancelled": "スキャンをキャンセルしました",
+  "notify.done": "スキャンが完了しました",
+  "notify.doneBody": "スキャンしたファイル：%1。脅威は見つかりませんでした。所要時間：%2。",
+  "notify.unread": "読み取れなかったファイル：%1。",
+  "notify.fallback": "clamd が停止していたため、clamscan を使用しました。",
+  "notify.threat": "脅威を検出しました",
+  "notify.threatBody": "感染ファイル：%1。ログ：%2",
+  "notify.failed": "スキャンに失敗しました",
+  "notify.failedBody": "ログを確認してください：%1",
+  "error.alreadyRunning": "スキャンはすでに実行中です（ユニット %1）。待つか 'clamav-scan cancel' を使ってください",
+  "error.folderNotFound": "フォルダーが見つかりません：'%1'。存在するフォルダーを指定してください",
+  "error.lockHeld": "別のスキャンがロック %1 を保持しています。終了するまで待ってください",
+  "error.noScan": "実行中のスキャンはありません"
+}

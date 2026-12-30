@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "prebieha kontrola…",
+  "pill.never": "nikdy",
+  "pill.today": "dnes",
+  "pill.daysAgo": {
+    "one": "pred %1 dňom",
+    "few": "pred %1 dňami",
+    "other": "pred %1 dňami"
+  },
+  "hero.scanning": "Kontrola %1",
+  "hero.never": "Zatiaľ žiadna úplná kontrola",
+  "hero.today": "Posledná úplná kontrola dnes",
+  "hero.daysAgo": {
+    "one": "Posledná úplná kontrola pred %1 dňom",
+    "few": "Posledná úplná kontrola pred %1 dňami",
+    "other": "Posledná úplná kontrola pred %1 dňami"
+  },
+  "tooltip.alert": "ClamAV: zistená hrozba, skontrolujte upozornenie",
+  "tooltip.alertScanning": "ClamAV: zistená hrozba, skontrolujte upozornenie (prebieha kontrola…)",
+  "tooltip.scanning": "ClamAV: prebieha kontrola…",
+  "tooltip.never": "ClamAV: zatiaľ žiadna úplná kontrola",
+  "tooltip.today": "ClamAV: posledná úplná kontrola dnes",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: posledná úplná kontrola pred %1 dňom",
+    "few": "ClamAV: posledná úplná kontrola pred %1 dňami",
+    "other": "ClamAV: posledná úplná kontrola pred %1 dňami"
+  },
+  "panel.fullScan": "Úplná kontrola",
+  "panel.scanFolder": "Skontrolovať priečinok…",
+  "panel.cancel": "Zrušiť",
+  "panel.folderPlaceholder": "Cesta k priečinku, napr. ~/Downloads",
+  "panel.recentScans": "Posledné kontroly",
+  "panel.noScans": "Zatiaľ nie sú zaznamenané žiadne kontroly.",
+  "panel.commandFailed": "Príkaz zlyhal (návratový kód %1).",
+  "dependency.jq": "jq nie je nainštalované a bez neho sa nedá spustiť žiadna kontrola. Nainštalujte ho: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV nie je nainštalovaný. Nainštalujte ho: sudo pacman -S clamav",
+  "dependency.clamd": "clamd je zastavený, preto sa použije oveľa pomalší clamscan. Zapnite ho: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Zistená hrozba",
+  "alert.infectedFiles": {
+    "one": "%1 infikovaný súbor",
+    "few": "%1 infikované súbory",
+    "other": "%1 infikovaných súborov"
+  },
+  "alert.more": "a ďalších %1",
+  "alert.log": "Záznam: %1",
+  "alert.markReviewed": "Označiť ako skontrolované",
+  "history.full": "Úplná",
+  "history.folder": "Priečinok",
+  "history.files": {
+    "one": "%1 súbor",
+    "few": "%1 súbory",
+    "other": "%1 súborov"
+  },
+  "status.ok": "čistá",
+  "status.infected": "infikovaná",
+  "status.infectedCount": {
+    "one": "infikované: %1",
+    "few": "infikované: %1",
+    "other": "infikované: %1"
+  },
+  "status.error": "chyba",
+  "status.cancelled": "zrušená",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Kontrola už prebieha.",
+  "notify.cancelled": "Kontrola zrušená",
+  "notify.done": "Kontrola dokončená",
+  "notify.doneBody": "Skontrolované súbory: %1. Nenašli sa žiadne hrozby. Trvanie: %2.",
+  "notify.unread": "Súbory, ktoré sa nedali prečítať: %1.",
+  "notify.fallback": "clamd bol zastavený, preto sa použil clamscan.",
+  "notify.threat": "Zistená hrozba",
+  "notify.threatBody": "Infikované súbory: %1. Záznam: %2",
+  "notify.failed": "Kontrola zlyhala",
+  "notify.failedBody": "Pozrite záznam: %1",
+  "error.alreadyRunning": "kontrola už prebieha (jednotka %1); počkajte alebo použite 'clamav-scan cancel'",
+  "error.folderNotFound": "priečinok sa nenašiel: '%1'; zadajte existujúci priečinok",
+  "error.lockHeld": "iná kontrola drží zámok %1; počkajte, kým skončí",
+  "error.noScan": "neprebieha žiadna kontrola"
+}

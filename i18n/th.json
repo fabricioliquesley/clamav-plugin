@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "กำลังสแกน…",
+  "pill.never": "ไม่เคย",
+  "pill.today": "วันนี้",
+  "pill.daysAgo": {
+    "other": "%1 วันที่แล้ว"
+  },
+  "hero.scanning": "กำลังสแกน %1",
+  "hero.never": "ยังไม่เคยสแกนทั้งหมด",
+  "hero.today": "สแกนทั้งหมดล่าสุด: วันนี้",
+  "hero.daysAgo": {
+    "other": "สแกนทั้งหมดล่าสุด: %1 วันที่แล้ว"
+  },
+  "tooltip.alert": "ClamAV: พบภัยคุกคาม โปรดตรวจสอบการแจ้งเตือน",
+  "tooltip.alertScanning": "ClamAV: พบภัยคุกคาม โปรดตรวจสอบการแจ้งเตือน (กำลังสแกน…)",
+  "tooltip.scanning": "ClamAV: กำลังสแกน…",
+  "tooltip.never": "ClamAV: ยังไม่เคยสแกนทั้งหมด",
+  "tooltip.today": "ClamAV: สแกนทั้งหมดล่าสุดวันนี้",
+  "tooltip.daysAgo": {
+    "other": "ClamAV: สแกนทั้งหมดล่าสุด %1 วันที่แล้ว"
+  },
+  "panel.fullScan": "สแกนทั้งหมด",
+  "panel.scanFolder": "สแกนโฟลเดอร์…",
+  "panel.cancel": "ยกเลิก",
+  "panel.folderPlaceholder": "พาธของโฟลเดอร์ เช่น ~/Downloads",
+  "panel.recentScans": "การสแกนล่าสุด",
+  "panel.noScans": "ยังไม่มีการสแกนที่บันทึกไว้",
+  "panel.commandFailed": "คำสั่งล้มเหลว (รหัสออก %1)",
+  "dependency.jq": "ไม่ได้ติดตั้ง jq และหากไม่มี jq จะสแกนไม่ได้ ติดตั้งด้วย: sudo pacman -S jq",
+  "dependency.clamav": "ไม่ได้ติดตั้ง ClamAV ติดตั้งด้วย: sudo pacman -S clamav",
+  "dependency.clamd": "clamd หยุดทำงานอยู่ จึงจะใช้ clamscan ซึ่งช้ากว่ามาก เปิดใช้ด้วย: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "พบภัยคุกคาม",
+  "alert.infectedFiles": {
+    "other": "ไฟล์ติดเชื้อ %1 ไฟล์"
+  },
+  "alert.more": "และอีก %1 รายการ",
+  "alert.log": "บันทึก: %1",
+  "alert.markReviewed": "ทำเครื่องหมายว่าตรวจสอบแล้ว",
+  "history.full": "ทั้งหมด",
+  "history.folder": "โฟลเดอร์",
+  "history.files": {
+    "other": "%1 ไฟล์"
+  },
+  "status.ok": "ปลอดภัย",
+  "status.infected": "ติดเชื้อ",
+  "status.infectedCount": {
+    "other": "ติดเชื้อ %1"
+  },
+  "status.error": "ข้อผิดพลาด",
+  "status.cancelled": "ยกเลิกแล้ว",
+  "duration.hours": "%1 ชม. %2 นาที",
+  "duration.minutes": "%1 นาที %2 วินาที",
+  "duration.seconds": "%1 วินาที",
+  "notify.alreadyRunning": "มีการสแกนกำลังทำงานอยู่แล้ว",
+  "notify.cancelled": "ยกเลิกการสแกนแล้ว",
+  "notify.done": "สแกนเสร็จแล้ว",
+  "notify.doneBody": "ไฟล์ที่สแกน: %1 ไม่พบภัยคุกคาม ระยะเวลา: %2",
+  "notify.unread": "ไฟล์ที่อ่านไม่ได้: %1",
+  "notify.fallback": "clamd หยุดทำงานอยู่ จึงใช้ clamscan แทน",
+  "notify.threat": "พบภัยคุกคาม",
+  "notify.threatBody": "ไฟล์ติดเชื้อ: %1 บันทึก: %2",
+  "notify.failed": "การสแกนล้มเหลว",
+  "notify.failedBody": "ดูบันทึก: %1",
+  "error.alreadyRunning": "มีการสแกนกำลังทำงานอยู่แล้ว (ยูนิต %1) โปรดรอหรือใช้ 'clamav-scan cancel'",
+  "error.folderNotFound": "ไม่พบโฟลเดอร์: '%1' โปรดระบุโฟลเดอร์ที่มีอยู่",
+  "error.lockHeld": "การสแกนอื่นถือล็อก %1 อยู่ โปรดรอจนกว่าจะเสร็จ",
+  "error.noScan": "ไม่มีการสแกนที่กำลังทำงาน"
+}

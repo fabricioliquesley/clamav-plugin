@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "pārbauda…",
+  "pill.never": "nekad",
+  "pill.today": "šodien",
+  "pill.daysAgo": {
+    "zero": "pirms %1 dienām",
+    "one": "pirms %1 dienas",
+    "other": "pirms %1 dienām"
+  },
+  "hero.scanning": "Pārbauda %1",
+  "hero.never": "Pilnas pārbaudes vēl nav bijis",
+  "hero.today": "Pēdējā pilnā pārbaude šodien",
+  "hero.daysAgo": {
+    "zero": "Pēdējā pilnā pārbaude pirms %1 dienām",
+    "one": "Pēdējā pilnā pārbaude pirms %1 dienas",
+    "other": "Pēdējā pilnā pārbaude pirms %1 dienām"
+  },
+  "tooltip.alert": "ClamAV: atrasts drauds, pārskatiet brīdinājumu",
+  "tooltip.alertScanning": "ClamAV: atrasts drauds, pārskatiet brīdinājumu (pārbauda…)",
+  "tooltip.scanning": "ClamAV: pārbauda…",
+  "tooltip.never": "ClamAV: pilnas pārbaudes vēl nav bijis",
+  "tooltip.today": "ClamAV: pēdējā pilnā pārbaude šodien",
+  "tooltip.daysAgo": {
+    "zero": "ClamAV: pēdējā pilnā pārbaude pirms %1 dienām",
+    "one": "ClamAV: pēdējā pilnā pārbaude pirms %1 dienas",
+    "other": "ClamAV: pēdējā pilnā pārbaude pirms %1 dienām"
+  },
+  "panel.fullScan": "Pilna pārbaude",
+  "panel.scanFolder": "Pārbaudīt mapi…",
+  "panel.cancel": "Atcelt",
+  "panel.folderPlaceholder": "Mapes ceļš, piem., ~/Downloads",
+  "panel.recentScans": "Nesenās pārbaudes",
+  "panel.noScans": "Pārbaudes vēl nav reģistrētas.",
+  "panel.commandFailed": "Komanda neizdevās (izejas kods %1).",
+  "dependency.jq": "jq nav instalēts, un bez tā neviena pārbaude nevar notikt. Instalējiet to ar: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV nav instalēts. Instalējiet to ar: sudo pacman -S clamav",
+  "dependency.clamd": "clamd ir apturēts, tāpēc tiks izmantots daudz lēnākais clamscan. Ieslēdziet to ar: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Atrasts drauds",
+  "alert.infectedFiles": {
+    "zero": "%1 inficētu failu",
+    "one": "%1 inficēts fails",
+    "other": "%1 inficēti faili"
+  },
+  "alert.more": "un vēl %1",
+  "alert.log": "Žurnāls: %1",
+  "alert.markReviewed": "Atzīmēt kā pārskatītu",
+  "history.full": "Pilna",
+  "history.folder": "Mape",
+  "history.files": {
+    "zero": "%1 failu",
+    "one": "%1 fails",
+    "other": "%1 faili"
+  },
+  "status.ok": "tīra",
+  "status.infected": "inficēta",
+  "status.infectedCount": {
+    "zero": "inficēti: %1",
+    "one": "inficēti: %1",
+    "other": "inficēti: %1"
+  },
+  "status.error": "kļūda",
+  "status.cancelled": "atcelta",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Pārbaude jau notiek.",
+  "notify.cancelled": "Pārbaude atcelta",
+  "notify.done": "Pārbaude pabeigta",
+  "notify.doneBody": "Pārbaudītie faili: %1. Draudi netika atrasti. Ilgums: %2.",
+  "notify.unread": "Faili, kurus neizdevās nolasīt: %1.",
+  "notify.fallback": "clamd bija apturēts, tāpēc tika izmantots clamscan.",
+  "notify.threat": "Atrasts drauds",
+  "notify.threatBody": "Inficētie faili: %1. Žurnāls: %2",
+  "notify.failed": "Pārbaude neizdevās",
+  "notify.failedBody": "Skatiet žurnālu: %1",
+  "error.alreadyRunning": "pārbaude jau notiek (vienība %1); uzgaidiet vai izmantojiet 'clamav-scan cancel'",
+  "error.folderNotFound": "mape nav atrasta: '%1'; norādiet esošu mapi",
+  "error.lockHeld": "cita pārbaude tur slēdzeni %1; uzgaidiet, līdz tā beidzas",
+  "error.noScan": "nenotiek neviena pārbaude"
+}

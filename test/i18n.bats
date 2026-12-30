@@ -80,3 +80,19 @@ catalog_keys() { # catalog_keys <arquivo>
 	echo "$output"
 	[ -z "$output" ]
 }
+
+# test/languages.txt: os 50 códigos de default/i18n/locales.json do Omarchy 4.6.
+@test "há um catálogo para cada idioma do Omarchy e nenhum a mais" {
+	run diff <(sort test/languages.txt) <(ls i18n | sed 's/\.json$//' | sort)
+	echo "$output"
+	[ "$status" -eq 0 ]
+}
+
+# Tradução automática revisada por teste: nenhum idioma fica parcial (D32).
+@test "todo catálogo traduz todas as chaves do en.json" {
+	for catalog in i18n/*.json; do
+		run comm -3 <(catalog_keys "$catalog") <(catalog_keys i18n/en.json)
+		echo "$catalog: $output"
+		[ -z "$output" ]
+	done
+}

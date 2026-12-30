@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "skanner…",
+  "pill.never": "aldri",
+  "pill.today": "i dag",
+  "pill.daysAgo": {
+    "one": "for %1 dag siden",
+    "other": "for %1 dager siden"
+  },
+  "hero.scanning": "Skanner %1",
+  "hero.never": "Ingen full skanning ennå",
+  "hero.today": "Siste fulle skanning i dag",
+  "hero.daysAgo": {
+    "one": "Siste fulle skanning for %1 dag siden",
+    "other": "Siste fulle skanning for %1 dager siden"
+  },
+  "tooltip.alert": "ClamAV: trussel funnet, se gjennom varselet",
+  "tooltip.alertScanning": "ClamAV: trussel funnet, se gjennom varselet (skanner…)",
+  "tooltip.scanning": "ClamAV: skanner…",
+  "tooltip.never": "ClamAV: ingen full skanning ennå",
+  "tooltip.today": "ClamAV: siste fulle skanning i dag",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: siste fulle skanning for %1 dag siden",
+    "other": "ClamAV: siste fulle skanning for %1 dager siden"
+  },
+  "panel.fullScan": "Full skanning",
+  "panel.scanFolder": "Skann mappe…",
+  "panel.cancel": "Avbryt",
+  "panel.folderPlaceholder": "Mappesti, f.eks. ~/Downloads",
+  "panel.recentScans": "Siste skanninger",
+  "panel.noScans": "Ingen skanninger registrert ennå.",
+  "panel.commandFailed": "Kommandoen mislyktes (avslutningskode %1).",
+  "dependency.jq": "jq er ikke installert, og ingen skanning kan kjøre uten det. Installer med: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV er ikke installert. Installer med: sudo pacman -S clamav",
+  "dependency.clamd": "clamd er stoppet, så det mye tregere clamscan brukes. Aktiver med: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Trussel funnet",
+  "alert.infectedFiles": {
+    "one": "%1 infisert fil",
+    "other": "%1 infiserte filer"
+  },
+  "alert.more": "og %1 til",
+  "alert.log": "Logg: %1",
+  "alert.markReviewed": "Merk som gjennomgått",
+  "history.full": "Full",
+  "history.folder": "Mappe",
+  "history.files": {
+    "one": "%1 fil",
+    "other": "%1 filer"
+  },
+  "status.ok": "ren",
+  "status.infected": "infisert",
+  "status.infectedCount": {
+    "one": "%1 infisert",
+    "other": "%1 infiserte"
+  },
+  "status.error": "feil",
+  "status.cancelled": "avbrutt",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "En skanning kjører allerede.",
+  "notify.cancelled": "Skanning avbrutt",
+  "notify.done": "Skanning fullført",
+  "notify.doneBody": "Skannede filer: %1. Ingen trusler funnet. Varighet: %2.",
+  "notify.unread": "Filer som ikke kunne leses: %1.",
+  "notify.fallback": "clamd var stoppet, så clamscan ble brukt.",
+  "notify.threat": "Trussel funnet",
+  "notify.threatBody": "Infiserte filer: %1. Logg: %2",
+  "notify.failed": "Skanningen mislyktes",
+  "notify.failedBody": "Se loggen: %1",
+  "error.alreadyRunning": "en skanning kjører allerede (enhet %1); vent eller bruk 'clamav-scan cancel'",
+  "error.folderNotFound": "fant ikke mappen: '%1'; oppgi en eksisterende mappe",
+  "error.lockHeld": "en annen skanning holder låsen %1; vent til den er ferdig",
+  "error.noScan": "ingen skanning pågår"
+}

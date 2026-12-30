@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "ස්කෑන් කරමින්…",
+  "pill.never": "කිසි විටෙක නැත",
+  "pill.today": "අද",
+  "pill.daysAgo": {
+    "one": "දින %1කට පෙර",
+    "other": "දින %1කට පෙර"
+  },
+  "hero.scanning": "%1 ස්කෑන් කරමින්",
+  "hero.never": "තවමත් සම්පූර්ණ ස්කෑන් එකක් නැත",
+  "hero.today": "අවසාන සම්පූර්ණ ස්කෑන් එක අද",
+  "hero.daysAgo": {
+    "one": "අවසාන සම්පූර්ණ ස්කෑන් එක දින %1කට පෙර",
+    "other": "අවසාන සම්පූර්ණ ස්කෑන් එක දින %1කට පෙර"
+  },
+  "tooltip.alert": "ClamAV: තර්ජනයක් හමු විය, ඇඟවීම සමාලෝචනය කරන්න",
+  "tooltip.alertScanning": "ClamAV: තර්ජනයක් හමු විය, ඇඟවීම සමාලෝචනය කරන්න (ස්කෑන් කරමින්…)",
+  "tooltip.scanning": "ClamAV: ස්කෑන් කරමින්…",
+  "tooltip.never": "ClamAV: තවමත් සම්පූර්ණ ස්කෑන් එකක් නැත",
+  "tooltip.today": "ClamAV: අවසාන සම්පූර්ණ ස්කෑන් එක අද",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: අවසාන සම්පූර්ණ ස්කෑන් එක දින %1කට පෙර",
+    "other": "ClamAV: අවසාන සම්පූර්ණ ස්කෑන් එක දින %1කට පෙර"
+  },
+  "panel.fullScan": "සම්පූර්ණ ස්කෑන්",
+  "panel.scanFolder": "ෆෝල්ඩරය ස්කෑන් කරන්න…",
+  "panel.cancel": "අවලංගු කරන්න",
+  "panel.folderPlaceholder": "ෆෝල්ඩර මාර්ගය, උදා. ~/Downloads",
+  "panel.recentScans": "මෑත ස්කෑන්",
+  "panel.noScans": "තවමත් ස්කෑන් කිසිවක් වාර්තා වී නැත.",
+  "panel.commandFailed": "විධානය අසාර්ථක විය (පිටවීමේ කේතය %1).",
+  "dependency.jq": "jq ස්ථාපනය කර නැති අතර එය නොමැතිව කිසිදු ස්කෑන් එකක් ධාවනය කළ නොහැක. මෙයින් ස්ථාපනය කරන්න: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV ස්ථාපනය කර නැත. මෙයින් ස්ථාපනය කරන්න: sudo pacman -S clamav",
+  "dependency.clamd": "clamd නවතා ඇති බැවින් ඉතා සෙමින් ක්‍රියා කරන clamscan භාවිත වේ. මෙයින් සක්‍රිය කරන්න: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "තර්ජනයක් හමු විය",
+  "alert.infectedFiles": {
+    "one": "ආසාදිත ගොනු %1",
+    "other": "ආසාදිත ගොනු %1"
+  },
+  "alert.more": "සහ තවත් %1ක්",
+  "alert.log": "ලොගය: %1",
+  "alert.markReviewed": "සමාලෝචනය කළ ලෙස සලකුණු කරන්න",
+  "history.full": "සම්පූර්ණ",
+  "history.folder": "ෆෝල්ඩරය",
+  "history.files": {
+    "one": "ගොනු %1",
+    "other": "ගොනු %1"
+  },
+  "status.ok": "පිරිසිදු",
+  "status.infected": "ආසාදිත",
+  "status.infectedCount": {
+    "one": "ආසාදිත %1",
+    "other": "ආසාදිත %1"
+  },
+  "status.error": "දෝෂය",
+  "status.cancelled": "අවලංගු කළා",
+  "duration.hours": "පැය %1 මි %2",
+  "duration.minutes": "මි %1 තත් %2",
+  "duration.seconds": "තත් %1",
+  "notify.alreadyRunning": "ස්කෑන් එකක් දැනටමත් ධාවනය වේ.",
+  "notify.cancelled": "ස්කෑන් එක අවලංගු කළා",
+  "notify.done": "ස්කෑන් එක අවසන්",
+  "notify.doneBody": "ස්කෑන් කළ ගොනු: %1. තර්ජන හමු නොවීය. කාලය: %2.",
+  "notify.unread": "කියවිය නොහැකි වූ ගොනු: %1.",
+  "notify.fallback": "clamd නවතා තිබූ බැවින් clamscan භාවිත විය.",
+  "notify.threat": "තර්ජනයක් හමු විය",
+  "notify.threatBody": "ආසාදිත ගොනු: %1. ලොගය: %2",
+  "notify.failed": "ස්කෑන් එක අසාර්ථක විය",
+  "notify.failedBody": "ලොගය බලන්න: %1",
+  "error.alreadyRunning": "ස්කෑන් එකක් දැනටමත් ධාවනය වේ (ඒකකය %1); රැඳී සිටින්න හෝ 'clamav-scan cancel' භාවිත කරන්න",
+  "error.folderNotFound": "ෆෝල්ඩරය හමු නොවීය: '%1'; පවතින ෆෝල්ඩරයක් ලබා දෙන්න",
+  "error.lockHeld": "වෙනත් ස්කෑන් එකක් අගුල %1 රඳවා ගෙන ඇත; එය අවසන් වන තෙක් රැඳී සිටින්න",
+  "error.noScan": "කිසිදු ස්කෑන් එකක් ධාවනය නොවේ"
+}

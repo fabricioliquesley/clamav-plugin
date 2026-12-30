@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "σάρωση…",
+  "pill.never": "ποτέ",
+  "pill.today": "σήμερα",
+  "pill.daysAgo": {
+    "one": "πριν από %1 ημέρα",
+    "other": "πριν από %1 ημέρες"
+  },
+  "hero.scanning": "Σάρωση %1",
+  "hero.never": "Καμία πλήρης σάρωση ακόμη",
+  "hero.today": "Τελευταία πλήρης σάρωση σήμερα",
+  "hero.daysAgo": {
+    "one": "Τελευταία πλήρης σάρωση πριν από %1 ημέρα",
+    "other": "Τελευταία πλήρης σάρωση πριν από %1 ημέρες"
+  },
+  "tooltip.alert": "ClamAV: εντοπίστηκε απειλή, ελέγξτε την ειδοποίηση",
+  "tooltip.alertScanning": "ClamAV: εντοπίστηκε απειλή, ελέγξτε την ειδοποίηση (σάρωση…)",
+  "tooltip.scanning": "ClamAV: σάρωση…",
+  "tooltip.never": "ClamAV: καμία πλήρης σάρωση ακόμη",
+  "tooltip.today": "ClamAV: τελευταία πλήρης σάρωση σήμερα",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: τελευταία πλήρης σάρωση πριν από %1 ημέρα",
+    "other": "ClamAV: τελευταία πλήρης σάρωση πριν από %1 ημέρες"
+  },
+  "panel.fullScan": "Πλήρης σάρωση",
+  "panel.scanFolder": "Σάρωση φακέλου…",
+  "panel.cancel": "Ακύρωση",
+  "panel.folderPlaceholder": "Διαδρομή φακέλου, π.χ. ~/Downloads",
+  "panel.recentScans": "Πρόσφατες σαρώσεις",
+  "panel.noScans": "Δεν έχουν καταγραφεί σαρώσεις ακόμη.",
+  "panel.commandFailed": "Η εντολή απέτυχε (κωδικός εξόδου %1).",
+  "dependency.jq": "Το jq δεν είναι εγκατεστημένο και χωρίς αυτό δεν μπορεί να εκτελεστεί καμία σάρωση. Εγκαταστήστε το με: sudo pacman -S jq",
+  "dependency.clamav": "Το ClamAV δεν είναι εγκατεστημένο. Εγκαταστήστε το με: sudo pacman -S clamav",
+  "dependency.clamd": "Το clamd είναι σταματημένο, οπότε θα χρησιμοποιηθεί το πολύ πιο αργό clamscan. Ενεργοποιήστε το με: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Εντοπίστηκε απειλή",
+  "alert.infectedFiles": {
+    "one": "%1 μολυσμένο αρχείο",
+    "other": "%1 μολυσμένα αρχεία"
+  },
+  "alert.more": "και %1 ακόμη",
+  "alert.log": "Αρχείο καταγραφής: %1",
+  "alert.markReviewed": "Σήμανση ως ελεγμένο",
+  "history.full": "Πλήρης",
+  "history.folder": "Φάκελος",
+  "history.files": {
+    "one": "%1 αρχείο",
+    "other": "%1 αρχεία"
+  },
+  "status.ok": "καθαρή",
+  "status.infected": "μολυσμένη",
+  "status.infectedCount": {
+    "one": "%1 μολυσμένο",
+    "other": "%1 μολυσμένα"
+  },
+  "status.error": "σφάλμα",
+  "status.cancelled": "ακυρώθηκε",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Μια σάρωση εκτελείται ήδη.",
+  "notify.cancelled": "Η σάρωση ακυρώθηκε",
+  "notify.done": "Η σάρωση ολοκληρώθηκε",
+  "notify.doneBody": "Αρχεία που σαρώθηκαν: %1. Δεν βρέθηκαν απειλές. Διάρκεια: %2.",
+  "notify.unread": "Αρχεία που δεν ήταν δυνατό να διαβαστούν: %1.",
+  "notify.fallback": "Το clamd ήταν σταματημένο, οπότε χρησιμοποιήθηκε το clamscan.",
+  "notify.threat": "Εντοπίστηκε απειλή",
+  "notify.threatBody": "Μολυσμένα αρχεία: %1. Αρχείο καταγραφής: %2",
+  "notify.failed": "Η σάρωση απέτυχε",
+  "notify.failedBody": "Δείτε το αρχείο καταγραφής: %1",
+  "error.alreadyRunning": "μια σάρωση εκτελείται ήδη (μονάδα %1)· περιμένετε ή χρησιμοποιήστε 'clamav-scan cancel'",
+  "error.folderNotFound": "ο φάκελος δεν βρέθηκε: '%1'· δώστε έναν υπάρχοντα φάκελο",
+  "error.lockHeld": "άλλη σάρωση κρατά το κλείδωμα %1· περιμένετε να τελειώσει",
+  "error.noScan": "καμία σάρωση σε εξέλιξη"
+}

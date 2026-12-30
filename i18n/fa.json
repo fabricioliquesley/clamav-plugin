@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "در حال اسکن…",
+  "pill.never": "هرگز",
+  "pill.today": "امروز",
+  "pill.daysAgo": {
+    "one": "%1 روز پیش",
+    "other": "%1 روز پیش"
+  },
+  "hero.scanning": "در حال اسکن %1",
+  "hero.never": "هنوز اسکن کاملی انجام نشده",
+  "hero.today": "آخرین اسکن کامل: امروز",
+  "hero.daysAgo": {
+    "one": "آخرین اسکن کامل: %1 روز پیش",
+    "other": "آخرین اسکن کامل: %1 روز پیش"
+  },
+  "tooltip.alert": "ClamAV: تهدید شناسایی شد، هشدار را بررسی کنید",
+  "tooltip.alertScanning": "ClamAV: تهدید شناسایی شد، هشدار را بررسی کنید (در حال اسکن…)",
+  "tooltip.scanning": "ClamAV: در حال اسکن…",
+  "tooltip.never": "ClamAV: هنوز اسکن کاملی انجام نشده",
+  "tooltip.today": "ClamAV: آخرین اسکن کامل: امروز",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: آخرین اسکن کامل: %1 روز پیش",
+    "other": "ClamAV: آخرین اسکن کامل: %1 روز پیش"
+  },
+  "panel.fullScan": "اسکن کامل",
+  "panel.scanFolder": "اسکن پوشه…",
+  "panel.cancel": "لغو",
+  "panel.folderPlaceholder": "مسیر پوشه، مثلاً ~/Downloads",
+  "panel.recentScans": "اسکن‌های اخیر",
+  "panel.noScans": "هنوز هیچ اسکنی ثبت نشده است.",
+  "panel.commandFailed": "فرمان ناموفق بود (کد خروج %1).",
+  "dependency.jq": "jq نصب نیست و بدون آن هیچ اسکنی اجرا نمی‌شود. با این فرمان نصبش کنید: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV نصب نیست. با این فرمان نصبش کنید: sudo pacman -S clamav",
+  "dependency.clamd": "clamd متوقف است، پس از clamscan که بسیار کندتر است استفاده می‌شود. با این فرمان فعالش کنید: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "تهدید شناسایی شد",
+  "alert.infectedFiles": {
+    "one": "%1 فایل آلوده",
+    "other": "%1 فایل آلوده"
+  },
+  "alert.more": "و %1 مورد دیگر",
+  "alert.log": "گزارش: %1",
+  "alert.markReviewed": "علامت‌گذاری به‌عنوان بررسی‌شده",
+  "history.full": "کامل",
+  "history.folder": "پوشه",
+  "history.files": {
+    "one": "%1 فایل",
+    "other": "%1 فایل"
+  },
+  "status.ok": "سالم",
+  "status.infected": "آلوده",
+  "status.infectedCount": {
+    "one": "%1 آلوده",
+    "other": "%1 آلوده"
+  },
+  "status.error": "خطا",
+  "status.cancelled": "لغوشده",
+  "duration.hours": "%1 ساعت %2 دقیقه",
+  "duration.minutes": "%1 دقیقه %2 ثانیه",
+  "duration.seconds": "%1 ثانیه",
+  "notify.alreadyRunning": "یک اسکن در حال اجراست.",
+  "notify.cancelled": "اسکن لغو شد",
+  "notify.done": "اسکن تمام شد",
+  "notify.doneBody": "فایل‌های اسکن‌شده: %1. هیچ تهدیدی پیدا نشد. مدت: %2.",
+  "notify.unread": "فایل‌هایی که خوانده نشدند: %1.",
+  "notify.fallback": "clamd متوقف بود، پس از clamscan استفاده شد.",
+  "notify.threat": "تهدید شناسایی شد",
+  "notify.threatBody": "فایل‌های آلوده: %1. گزارش: %2",
+  "notify.failed": "اسکن ناموفق بود",
+  "notify.failedBody": "گزارش را ببینید: %1",
+  "error.alreadyRunning": "یک اسکن در حال اجراست (واحد %1)؛ صبر کنید یا از 'clamav-scan cancel' استفاده کنید",
+  "error.folderNotFound": "پوشه پیدا نشد: '%1'؛ یک پوشهٔ موجود وارد کنید",
+  "error.lockHeld": "اسکن دیگری قفل %1 را نگه داشته است؛ صبر کنید تا تمام شود",
+  "error.noScan": "هیچ اسکنی در حال اجرا نیست"
+}

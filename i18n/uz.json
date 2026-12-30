@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "tekshirilmoqda…",
+  "pill.never": "hech qachon",
+  "pill.today": "bugun",
+  "pill.daysAgo": {
+    "one": "%1 kun oldin",
+    "other": "%1 kun oldin"
+  },
+  "hero.scanning": "%1 tekshirilmoqda",
+  "hero.never": "Hali toʻliq tekshiruv boʻlmagan",
+  "hero.today": "Oxirgi toʻliq tekshiruv bugun",
+  "hero.daysAgo": {
+    "one": "Oxirgi toʻliq tekshiruv %1 kun oldin",
+    "other": "Oxirgi toʻliq tekshiruv %1 kun oldin"
+  },
+  "tooltip.alert": "ClamAV: tahdid aniqlandi, ogohlantirishni koʻrib chiqing",
+  "tooltip.alertScanning": "ClamAV: tahdid aniqlandi, ogohlantirishni koʻrib chiqing (tekshirilmoqda…)",
+  "tooltip.scanning": "ClamAV: tekshirilmoqda…",
+  "tooltip.never": "ClamAV: hali toʻliq tekshiruv boʻlmagan",
+  "tooltip.today": "ClamAV: oxirgi toʻliq tekshiruv bugun",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: oxirgi toʻliq tekshiruv %1 kun oldin",
+    "other": "ClamAV: oxirgi toʻliq tekshiruv %1 kun oldin"
+  },
+  "panel.fullScan": "Toʻliq tekshiruv",
+  "panel.scanFolder": "Jildni tekshirish…",
+  "panel.cancel": "Bekor qilish",
+  "panel.folderPlaceholder": "Jild yoʻli, masalan ~/Downloads",
+  "panel.recentScans": "Oxirgi tekshiruvlar",
+  "panel.noScans": "Hali tekshiruvlar qayd etilmagan.",
+  "panel.commandFailed": "Buyruq bajarilmadi (chiqish kodi %1).",
+  "dependency.jq": "jq oʻrnatilmagan va usiz hech qanday tekshiruv ishlamaydi. Uni oʻrnating: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV oʻrnatilmagan. Uni oʻrnating: sudo pacman -S clamav",
+  "dependency.clamd": "clamd toʻxtatilgan, shuning uchun ancha sekin clamscan ishlatiladi. Uni yoqing: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Tahdid aniqlandi",
+  "alert.infectedFiles": {
+    "one": "%1 ta zararlangan fayl",
+    "other": "%1 ta zararlangan fayl"
+  },
+  "alert.more": "va yana %1 ta",
+  "alert.log": "Jurnal: %1",
+  "alert.markReviewed": "Koʻrib chiqilgan deb belgilash",
+  "history.full": "Toʻliq",
+  "history.folder": "Jild",
+  "history.files": {
+    "one": "%1 ta fayl",
+    "other": "%1 ta fayl"
+  },
+  "status.ok": "toza",
+  "status.infected": "zararlangan",
+  "status.infectedCount": {
+    "one": "%1 ta zararlangan",
+    "other": "%1 ta zararlangan"
+  },
+  "status.error": "xato",
+  "status.cancelled": "bekor qilindi",
+  "duration.hours": "%1 soat %2 daq",
+  "duration.minutes": "%1 daq %2 son",
+  "duration.seconds": "%1 son",
+  "notify.alreadyRunning": "Tekshiruv allaqachon ishlamoqda.",
+  "notify.cancelled": "Tekshiruv bekor qilindi",
+  "notify.done": "Tekshiruv tugadi",
+  "notify.doneBody": "Tekshirilgan fayllar: %1. Tahdid topilmadi. Davomiyligi: %2.",
+  "notify.unread": "Oʻqib boʻlmagan fayllar: %1.",
+  "notify.fallback": "clamd toʻxtatilgan edi, shuning uchun clamscan ishlatildi.",
+  "notify.threat": "Tahdid aniqlandi",
+  "notify.threatBody": "Zararlangan fayllar: %1. Jurnal: %2",
+  "notify.failed": "Tekshiruv muvaffaqiyatsiz tugadi",
+  "notify.failedBody": "Jurnalni koʻring: %1",
+  "error.alreadyRunning": "tekshiruv allaqachon ishlamoqda (%1 birligi); kuting yoki 'clamav-scan cancel' buyrugʻidan foydalaning",
+  "error.folderNotFound": "jild topilmadi: '%1'; mavjud jildni kiriting",
+  "error.lockHeld": "boshqa tekshiruv %1 qulfini ushlab turibdi; tugashini kuting",
+  "error.noScan": "hech qanday tekshiruv ishlamayapti"
+}

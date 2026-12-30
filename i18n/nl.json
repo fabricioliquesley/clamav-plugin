@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "scannen…",
+  "pill.never": "nooit",
+  "pill.today": "vandaag",
+  "pill.daysAgo": {
+    "one": "%1 dag geleden",
+    "other": "%1 dagen geleden"
+  },
+  "hero.scanning": "%1 scannen",
+  "hero.never": "Nog geen volledige scan",
+  "hero.today": "Laatste volledige scan vandaag",
+  "hero.daysAgo": {
+    "one": "Laatste volledige scan %1 dag geleden",
+    "other": "Laatste volledige scan %1 dagen geleden"
+  },
+  "tooltip.alert": "ClamAV: bedreiging gevonden, bekijk de melding",
+  "tooltip.alertScanning": "ClamAV: bedreiging gevonden, bekijk de melding (scannen…)",
+  "tooltip.scanning": "ClamAV: scannen…",
+  "tooltip.never": "ClamAV: nog geen volledige scan",
+  "tooltip.today": "ClamAV: laatste volledige scan vandaag",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: laatste volledige scan %1 dag geleden",
+    "other": "ClamAV: laatste volledige scan %1 dagen geleden"
+  },
+  "panel.fullScan": "Volledige scan",
+  "panel.scanFolder": "Map scannen…",
+  "panel.cancel": "Annuleren",
+  "panel.folderPlaceholder": "Pad van de map, bijv. ~/Downloads",
+  "panel.recentScans": "Recente scans",
+  "panel.noScans": "Nog geen scans vastgelegd.",
+  "panel.commandFailed": "Het commando is mislukt (afsluitcode %1).",
+  "dependency.jq": "jq is niet geïnstalleerd, en zonder jq kan geen scan draaien. Installeer het met: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV is niet geïnstalleerd. Installeer het met: sudo pacman -S clamav",
+  "dependency.clamd": "clamd is gestopt, dus wordt het veel tragere clamscan gebruikt. Schakel het in met: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Bedreiging gevonden",
+  "alert.infectedFiles": {
+    "one": "%1 geïnfecteerd bestand",
+    "other": "%1 geïnfecteerde bestanden"
+  },
+  "alert.more": "en nog %1",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Markeren als bekeken",
+  "history.full": "Volledig",
+  "history.folder": "Map",
+  "history.files": {
+    "one": "%1 bestand",
+    "other": "%1 bestanden"
+  },
+  "status.ok": "schoon",
+  "status.infected": "geïnfecteerd",
+  "status.infectedCount": {
+    "one": "%1 geïnfecteerd",
+    "other": "%1 geïnfecteerd"
+  },
+  "status.error": "fout",
+  "status.cancelled": "geannuleerd",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Er loopt al een scan.",
+  "notify.cancelled": "Scan geannuleerd",
+  "notify.done": "Scan voltooid",
+  "notify.doneBody": "Gescande bestanden: %1. Geen bedreigingen gevonden. Duur: %2.",
+  "notify.unread": "Bestanden die niet gelezen konden worden: %1.",
+  "notify.fallback": "clamd was gestopt, dus is clamscan gebruikt.",
+  "notify.threat": "Bedreiging gevonden",
+  "notify.threatBody": "Geïnfecteerde bestanden: %1. Log: %2",
+  "notify.failed": "Scan mislukt",
+  "notify.failedBody": "Bekijk het log: %1",
+  "error.alreadyRunning": "er loopt al een scan (unit %1); wacht of gebruik 'clamav-scan cancel'",
+  "error.folderNotFound": "map niet gevonden: '%1'; geef een bestaande map op",
+  "error.lockHeld": "een andere scan houdt het slot %1 vast; wacht tot die klaar is",
+  "error.noScan": "geen scan bezig"
+}

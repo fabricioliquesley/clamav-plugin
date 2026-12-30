@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "taranıyor…",
+  "pill.never": "hiç",
+  "pill.today": "bugün",
+  "pill.daysAgo": {
+    "one": "%1 gün önce",
+    "other": "%1 gün önce"
+  },
+  "hero.scanning": "%1 taranıyor",
+  "hero.never": "Henüz tam tarama yok",
+  "hero.today": "Son tam tarama bugün",
+  "hero.daysAgo": {
+    "one": "Son tam tarama %1 gün önce",
+    "other": "Son tam tarama %1 gün önce"
+  },
+  "tooltip.alert": "ClamAV: tehdit algılandı, uyarıyı inceleyin",
+  "tooltip.alertScanning": "ClamAV: tehdit algılandı, uyarıyı inceleyin (taranıyor…)",
+  "tooltip.scanning": "ClamAV: taranıyor…",
+  "tooltip.never": "ClamAV: henüz tam tarama yok",
+  "tooltip.today": "ClamAV: son tam tarama bugün",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: son tam tarama %1 gün önce",
+    "other": "ClamAV: son tam tarama %1 gün önce"
+  },
+  "panel.fullScan": "Tam tarama",
+  "panel.scanFolder": "Klasör tara…",
+  "panel.cancel": "İptal",
+  "panel.folderPlaceholder": "Klasör yolu, örn. ~/Downloads",
+  "panel.recentScans": "Son taramalar",
+  "panel.noScans": "Henüz kayıtlı tarama yok.",
+  "panel.commandFailed": "Komut başarısız oldu (çıkış kodu %1).",
+  "dependency.jq": "jq yüklü değil ve o olmadan hiçbir tarama çalışamaz. Şununla yükleyin: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV yüklü değil. Şununla yükleyin: sudo pacman -S clamav",
+  "dependency.clamd": "clamd durdurulmuş, bu yüzden çok daha yavaş olan clamscan kullanılacak. Şununla etkinleştirin: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Tehdit algılandı",
+  "alert.infectedFiles": {
+    "one": "%1 virüslü dosya",
+    "other": "%1 virüslü dosya"
+  },
+  "alert.more": "ve %1 tane daha",
+  "alert.log": "Günlük: %1",
+  "alert.markReviewed": "İncelendi olarak işaretle",
+  "history.full": "Tam",
+  "history.folder": "Klasör",
+  "history.files": {
+    "one": "%1 dosya",
+    "other": "%1 dosya"
+  },
+  "status.ok": "temiz",
+  "status.infected": "virüslü",
+  "status.infectedCount": {
+    "one": "%1 virüslü",
+    "other": "%1 virüslü"
+  },
+  "status.error": "hata",
+  "status.cancelled": "iptal edildi",
+  "duration.hours": "%1 sa %2 dk",
+  "duration.minutes": "%1 dk %2 sn",
+  "duration.seconds": "%1 sn",
+  "notify.alreadyRunning": "Zaten bir tarama çalışıyor.",
+  "notify.cancelled": "Tarama iptal edildi",
+  "notify.done": "Tarama tamamlandı",
+  "notify.doneBody": "Taranan dosyalar: %1. Tehdit bulunamadı. Süre: %2.",
+  "notify.unread": "Okunamayan dosyalar: %1.",
+  "notify.fallback": "clamd durdurulmuştu, bu yüzden clamscan kullanıldı.",
+  "notify.threat": "Tehdit algılandı",
+  "notify.threatBody": "Virüslü dosyalar: %1. Günlük: %2",
+  "notify.failed": "Tarama başarısız oldu",
+  "notify.failedBody": "Günlüğe bakın: %1",
+  "error.alreadyRunning": "zaten bir tarama çalışıyor (%1 birimi); bekleyin veya 'clamav-scan cancel' kullanın",
+  "error.folderNotFound": "klasör bulunamadı: '%1'; var olan bir klasör girin",
+  "error.lockHeld": "başka bir tarama %1 kilidini tutuyor; bitmesini bekleyin",
+  "error.noScan": "devam eden tarama yok"
+}

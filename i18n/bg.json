@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "сканиране…",
+  "pill.never": "никога",
+  "pill.today": "днес",
+  "pill.daysAgo": {
+    "one": "преди %1 ден",
+    "other": "преди %1 дни"
+  },
+  "hero.scanning": "Сканиране на %1",
+  "hero.never": "Все още няма пълно сканиране",
+  "hero.today": "Последно пълно сканиране днес",
+  "hero.daysAgo": {
+    "one": "Последно пълно сканиране преди %1 ден",
+    "other": "Последно пълно сканиране преди %1 дни"
+  },
+  "tooltip.alert": "ClamAV: открита е заплаха, прегледайте предупреждението",
+  "tooltip.alertScanning": "ClamAV: открита е заплаха, прегледайте предупреждението (сканиране…)",
+  "tooltip.scanning": "ClamAV: сканиране…",
+  "tooltip.never": "ClamAV: все още няма пълно сканиране",
+  "tooltip.today": "ClamAV: последно пълно сканиране днес",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: последно пълно сканиране преди %1 ден",
+    "other": "ClamAV: последно пълно сканиране преди %1 дни"
+  },
+  "panel.fullScan": "Пълно сканиране",
+  "panel.scanFolder": "Сканиране на папка…",
+  "panel.cancel": "Отказ",
+  "panel.folderPlaceholder": "Път до папката, напр. ~/Downloads",
+  "panel.recentScans": "Последни сканирания",
+  "panel.noScans": "Все още няма записани сканирания.",
+  "panel.commandFailed": "Командата е неуспешна (код на изход %1).",
+  "dependency.jq": "jq не е инсталиран и без него не може да се изпълни сканиране. Инсталирайте го с: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV не е инсталиран. Инсталирайте го с: sudo pacman -S clamav",
+  "dependency.clamd": "clamd е спрян, затова ще се използва много по-бавният clamscan. Включете го с: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Открита е заплаха",
+  "alert.infectedFiles": {
+    "one": "%1 заразен файл",
+    "other": "%1 заразени файла"
+  },
+  "alert.more": "и още %1",
+  "alert.log": "Журнал: %1",
+  "alert.markReviewed": "Отбележи като прегледано",
+  "history.full": "Пълно",
+  "history.folder": "Папка",
+  "history.files": {
+    "one": "%1 файл",
+    "other": "%1 файла"
+  },
+  "status.ok": "чисто",
+  "status.infected": "заразено",
+  "status.infectedCount": {
+    "one": "%1 заразен",
+    "other": "%1 заразени"
+  },
+  "status.error": "грешка",
+  "status.cancelled": "отказано",
+  "duration.hours": "%1 ч %2 мин",
+  "duration.minutes": "%1 мин %2 с",
+  "duration.seconds": "%1 с",
+  "notify.alreadyRunning": "Вече тече сканиране.",
+  "notify.cancelled": "Сканирането е отказано",
+  "notify.done": "Сканирането завърши",
+  "notify.doneBody": "Сканирани файлове: %1. Не са открити заплахи. Продължителност: %2.",
+  "notify.unread": "Файлове, които не можаха да бъдат прочетени: %1.",
+  "notify.fallback": "clamd беше спрян, затова се използва clamscan.",
+  "notify.threat": "Открита е заплаха",
+  "notify.threatBody": "Заразени файлове: %1. Журнал: %2",
+  "notify.failed": "Сканирането е неуспешно",
+  "notify.failedBody": "Вижте журнала: %1",
+  "error.alreadyRunning": "вече тече сканиране (единица %1); изчакайте или използвайте 'clamav-scan cancel'",
+  "error.folderNotFound": "папката не е намерена: '%1'; посочете съществуваща папка",
+  "error.lockHeld": "друго сканиране държи заключването %1; изчакайте да приключи",
+  "error.noScan": "няма текущо сканиране"
+}
