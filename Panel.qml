@@ -33,7 +33,8 @@ Panel {
   property date now: new Date()
   property bool choosingFolder: false
   property var warnings: []
-  property string actionError: ""
+  // Mensagem de PanelModel.errorMessage(), ou null sem erro.
+  property var actionError: null
 
   // Alvos do teclado, na ordem da tela; "folder:<caminho>" é uma pasta recente.
   property string cursor: ""
@@ -42,13 +43,17 @@ Panel {
     .concat(choosingFolder && !scanning ? folders.map(function(folder) { return "folder:" + folder }) : [])
 
   function tr(message) {
-    return strings ? Model.translate(message, strings, Commons.I18n) : ""
+    return Model.translate(message, strings, Commons.I18n)
+  }
+
+  function t(key) {
+    return tr(Model.message(key))
   }
 
   function open() {
     now = new Date()
     cursor = ""
-    actionError = ""
+    actionError = null
     dependencies.start(["check"])
     controller.show()
   }
@@ -59,7 +64,7 @@ Panel {
   }
 
   function runAction(args) {
-    actionError = ""
+    actionError = null
     action.start(args)
   }
 
@@ -165,6 +170,7 @@ Panel {
             width: parent.width
             summary: PanelModel.alertSummary(root.scanState ? root.scanState.alert.text : "")
             home: root.home
+            strings: root.strings
             fontFamily: root.fontFamily
             hasCursor: root.cursor === "ack"
             onHovered: root.cursor = "ack"
@@ -176,9 +182,9 @@ Panel {
             foreground: root.foreground
             fontFamily: root.fontFamily
             title: root.scanning
-              ? "Varrendo " + PanelModel.shortPath(root.currentScan ? root.currentScan.target : "", root.home)
+              ? root.tr(Model.message("hero.scanning", [PanelModel.shortPath(root.currentScan ? root.currentScan.target : "", root.home)]))
               : root.tr(Model.heroTitle(root.scanState ? root.scanState.daysSinceFull : -1))
-            meta: root.scanning ? PanelModel.elapsed(root.currentScan ? root.currentScan.started : "", root.now) : "ClamAV"
+            meta: root.scanning ? PanelModel.elapsed(root.currentScan ? root.currentScan.started : "", root.now) : "ClamAV" // i18n: ignore
             iconComponent: Text {
               textFormat: Text.PlainText
               text: Model.pillIcon(root.scanning ? "scanning" : "fresh")
@@ -192,9 +198,9 @@ Panel {
             model: root.warnings
 
             Message {
-              required property string modelData
+              required property var modelData
               objectName: "warning"
-              text: modelData
+              text: root.tr(modelData)
               opacity: 0.8
             }
           }
@@ -202,15 +208,15 @@ Panel {
           Row {
             spacing: Style.spacing.controlGap
 
-            ActionButton { target: "full"; text: "Varredura completa"; visible: !root.scanning }
-            ActionButton { target: "choose"; text: "Varrer pasta…"; visible: !root.scanning; selected: root.choosingFolder }
-            ActionButton { target: "cancel"; text: "Cancelar"; visible: root.scanning }
+            ActionButton { target: "full"; text: root.t("panel.fullScan"); visible: !root.scanning }
+            ActionButton { target: "choose"; text: root.t("panel.scanFolder"); visible: !root.scanning; selected: root.choosingFolder }
+            ActionButton { target: "cancel"; text: root.t("panel.cancel"); visible: root.scanning }
           }
 
           Message {
             objectName: "actionError"
-            visible: root.actionError !== ""
-            text: root.actionError
+            visible: root.actionError !== null
+            text: root.tr(root.actionError)
             color: root.urgent
           }
 
@@ -220,6 +226,7 @@ Panel {
             width: parent.width
             folders: root.folders
             home: root.home
+            strings: root.strings
             foreground: root.foreground
             fontFamily: root.fontFamily
             cursorFolder: root.cursor.indexOf("folder:") === 0 ? root.cursor.slice(7) : ""
@@ -235,7 +242,7 @@ Panel {
           PanelSeparator { foreground: root.foreground }
 
           PanelSectionHeader {
-            text: "Últimas varreduras"
+            text: root.t("panel.recentScans")
             foreground: root.foreground
             fontFamily: root.fontFamily
           }
@@ -243,7 +250,7 @@ Panel {
           Message {
             objectName: "emptyHistory"
             visible: root.scans.length === 0
-            text: "Nenhuma varredura registrada."
+            text: root.t("panel.noScans")
             opacity: 0.6
           }
 
@@ -260,6 +267,7 @@ Panel {
                 scan: modelData
                 width: parent.width
                 home: root.home
+                strings: root.strings
                 fontFamily: root.fontFamily
               }
             }

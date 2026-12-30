@@ -3,6 +3,7 @@ import QtQuick
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
+import "Model.js" as Model
 import "PanelModel.js" as PanelModel
 
 // Alerta de infecção: fica até o "Marcar como revisado" (RF8). Só lista os
@@ -12,6 +13,7 @@ BorderSurface {
 
   property var summary: ({ paths: [], logs: [] })
   property string home: ""
+  property Commons.Translations strings: null
   property color foreground: Commons.Color.popups.text
   property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
@@ -19,6 +21,10 @@ BorderSurface {
 
   readonly property int maxPaths: 5
   readonly property int hiddenPaths: Math.max(0, summary.paths.length - maxPaths)
+
+  function tr(message) {
+    return Model.translate(message, strings, Commons.I18n)
+  }
 
   signal acknowledged()
   signal hovered()
@@ -45,7 +51,7 @@ BorderSurface {
 
     Line {
       objectName: "alertTitle"
-      text: PanelModel.statusIcon("infected") + "  " + PanelModel.alertTitle(root.summary.paths.length)
+      text: PanelModel.statusIcon("infected") + "  " + root.tr(PanelModel.alertTitle(root.summary.paths.length))
       color: root.urgent
       font.pixelSize: Style.font.title
       font.bold: true
@@ -63,18 +69,18 @@ BorderSurface {
     Line {
       objectName: "alertHidden"
       visible: root.hiddenPaths > 0
-      text: "e mais " + root.hiddenPaths
+      text: root.tr(Model.message("alert.more", [root.hiddenPaths]))
     }
 
     Line {
       visible: root.summary.logs.length > 0
-      text: "Log: " + PanelModel.shortPath(root.summary.logs[root.summary.logs.length - 1], root.home)
+      text: root.tr(Model.message("alert.log", [PanelModel.shortPath(root.summary.logs[root.summary.logs.length - 1], root.home)]))
       opacity: 0.6
     }
 
     Button {
       objectName: "ack"
-      text: "Marcar como revisado"
+      text: root.tr(Model.message("alert.markReviewed"))
       bordered: true
       foreground: root.foreground
       fontFamily: root.fontFamily

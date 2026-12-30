@@ -103,9 +103,11 @@ function tooltip(days, running, hasAlert) {
 
 // strings é um Commons.Translations; numbers, o Commons.I18n, para números
 // no idioma do Omarchy. Uma passada só: um %1 dentro de um caminho fica intacto.
+// Vazio enquanto o painel ainda não recebeu os catálogos do BarWidget.
 function translate(msg, strings, numbers) {
   if (!msg) return ""
   if (msg.text !== undefined) return msg.text
+  if (!strings) return ""
   var text = msg.count === undefined ? strings.t(msg.key) : strings.tn(msg.key, msg.count)
   return text.replace(/%([1-9])/g, function(hole, index) {
     var arg = msg.args[index - 1]

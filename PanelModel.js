@@ -6,17 +6,18 @@
 var HISTORY_ROWS = 10  // RF5
 var RECENT_FOLDERS = 5
 
+// Os textos são chaves de i18n/; o QML traduz com Model.translate() (D29).
 var STATUS = {
-  ok: { icon: "\u{f0565}", label: "sem ameaças" },     // md-shield_check
-  infected: { icon: "\u{f13da}", label: "infectado" }, // md-shield_bug
-  error: { icon: "\u{f0ecc}", label: "erro" },         // md-shield_alert
-  cancelled: { icon: "\u{f099e}", label: "cancelada" } // md-shield_off
+  ok: { icon: "\u{f0565}", label: "status.ok" },             // md-shield_check
+  infected: { icon: "\u{f13da}", label: "status.infected" }, // md-shield_bug
+  error: { icon: "\u{f0ecc}", label: "status.error" },       // md-shield_alert
+  cancelled: { icon: "\u{f099e}", label: "status.cancelled" } // md-shield_off
 }
 
 var DEPENDENCIES = {
-  jq: "O jq não está instalado, e sem ele nenhuma varredura roda. Instale com: sudo pacman -S jq",
-  clamav: "O ClamAV não está instalado. Instale com: sudo pacman -S clamav",
-  clamd: "O clamd está parado: será usado o clamscan, bem mais lento. Ative com: sudo systemctl enable --now clamav-daemon"
+  jq: "dependency.jq",
+  clamav: "dependency.clamav",
+  clamd: "dependency.clamd"
 }
 
 function recentScans(scans) {
@@ -35,19 +36,18 @@ function pad(number) {
   return (number < 10 ? "0" : "") + number
 }
 
-// Mesmo formato da notificação do wrapper.
+// Mesmo formato da notificação do wrapper. Sem zero à esquerda: os números
+// passam pelo formatNumber do idioma, que não preenche (docs/decisoes.md D35).
 function formatDuration(seconds) {
-  if (typeof seconds !== "number") return ""
-  if (seconds >= 3600) return Math.floor(seconds / 3600) + "h " + pad(Math.floor(seconds % 3600 / 60)) + "min"
-  if (seconds >= 60) return Math.floor(seconds / 60) + "min " + pad(seconds % 60) + "s"
-  return seconds + "s"
+  if (typeof seconds !== "number") return null
+  if (seconds >= 3600) return Model.message("duration.hours", [Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60)])
+  if (seconds >= 60) return Model.message("duration.minutes", [Math.floor(seconds / 60), seconds % 60])
+  return Model.message("duration.seconds", [seconds])
 }
 
-// Separador de milhar fixo: toLocaleString depende do locale do sistema.
 function formatFiles(count) {
-  if (typeof count !== "number") return ""
-  var digits = String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-  return digits + (count === 1 ? " arquivo" : " arquivos")
+  if (typeof count !== "number") return null
+  return Model.message("history.files", [count], count)
 }
 
 function elapsed(started, now) {
@@ -90,19 +90,20 @@ function alertSummary(text) {
 }
 
 function alertTitle(count) {
-  if (count === 0) return "Ameaça detectada"
-  return count === 1 ? "1 arquivo infectado" : count + " arquivos infectados"
+  if (count === 0) return Model.message("alert.threat")
+  return Model.message("alert.infectedFiles", [count], count)
 }
 
 function dependencyWarnings(output) {
   return String(output || "").split("\n")
     .filter(function(name) { return DEPENDENCIES[name] !== undefined })
-    .map(function(name) { return DEPENDENCIES[name] })
+    .map(function(name) { return Model.message(DEPENDENCIES[name]) })
 }
 
+// O wrapper já escreve o erro no idioma do usuário (docs/decisoes.md D31).
 function errorMessage(stderr, exitCode) {
   var text = String(stderr || "").trim().replace(/^clamav-scan: /, "")
-  return text !== "" ? text : "O comando falhou (código " + exitCode + ")."
+  return text !== "" ? { text: text } : Model.message("panel.commandFailed", [exitCode])
 }
 
 function statusIcon(status) {
@@ -110,8 +111,8 @@ function statusIcon(status) {
 }
 
 function statusLabel(status, infected) {
-  if (status === "infected" && infected > 0) return infected + (infected === 1 ? " infectado" : " infectados")
-  return (STATUS[status] || STATUS.error).label
+  if (status === "infected" && infected > 0) return Model.message("status.infectedCount", [infected], infected)
+  return Model.message((STATUS[status] || STATUS.error).label)
 }
 
 function moveCursor(targets, current, step) {
