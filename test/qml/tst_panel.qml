@@ -202,7 +202,7 @@ TestCase {
     compare(rows.length, 2)
     compare(findChild(rows[0], "status").text, "2 infectados")
     compare(findChild(rows[0], "status").color, Commons.Color.urgent)
-    compare(rows[1].details, "Completa · 28/12 10:03 · 2min 5s · 48210 arquivos")
+    compare(rows[1].details, "Completa · 28/12/2026 10:03 · 2min 5s · 48210 arquivos")
     compare(findChild(rows[1], "status").color, Commons.Color.popups.text)
     verify(!part("emptyHistory").visible)
   }
@@ -227,7 +227,7 @@ TestCase {
     compare(findChild(row, "status").text, "2 infectados")
     Commons.I18n.language = "en"
     compare(findChild(row, "status").text, "2 infected")
-    compare(row.details, "Full · 28/12 10:03 · 3s · 1 file")
+    verify(/^Full · 12\/28\/26 10:03\sAM · 3s · 1 file$/.test(row.details))
     compare(part("cancel").text, "Cancel")
   }
 

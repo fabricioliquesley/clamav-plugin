@@ -64,6 +64,16 @@ TestCase {
     compare(tr(PanelModel.formatFiles(row.files)), row.expected)
   }
 
+  // Formato curto do idioma do Omarchy, não o do LANG do shell (docs/decisoes.md D33).
+  function test_data_no_formato_do_idioma() {
+    compare(PanelModel.formatStarted("2026-12-28T10:03:00", "pt-BR"), "28/12/2026 10:03")
+    // O espaço antes de "AM" muda com a versão do CLDR no Qt (U+202F hoje).
+    verify(/^12\/28\/26 10:03\sAM$/.test(PanelModel.formatStarted("2026-12-28T10:03:00", "en-US")))
+    compare(PanelModel.formatStarted("2026-12-28T10:03:00", "fa-IR"), "۲۰۲۶/۱۲/۲۸ ۱۰:۰۳")
+    compare(PanelModel.formatStarted("ontem", "pt-BR"), "")
+    compare(PanelModel.formatStarted(undefined, "pt-BR"), "")
+  }
+
   function test_cronometro() {
     var started = "2026-12-28T10:00:00"
     compare(PanelModel.elapsed(started, new Date(2026, 11, 28, 11, 2, 3)), "01:02:03")
