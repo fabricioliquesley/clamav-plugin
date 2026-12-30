@@ -7,13 +7,16 @@ setup() {
 	cd "$BATS_TEST_DIRNAME/.."
 }
 
-# Prefixos das chaves do plugin, para achá-las no código.
-readonly KEY_PATTERN='"(pill|hero|tooltip|panel|dependency|alert|history|status|duration|notify|error)\.[A-Za-z]+"'
+# Prefixos das chaves do plugin, para achá-las no código: entre aspas no QML
+# e no JS, depois de "msg " no wrapper.
+readonly KEY_NAME='(pill|hero|tooltip|panel|dependency|alert|history|status|duration|notify|error)\.[A-Za-z]+'
 
 used_keys() {
-	# "alert.json" é o arquivo de estado, não uma chave.
-	grep -ohE "$KEY_PATTERN" ./*.qml ./*.js bin/clamav-scan bin/lib/*.sh 2>/dev/null |
-		tr -d '"' | grep -vE '\.(json|jsonl|log)$' | sort -u
+	{
+		# "alert.json" é o arquivo de estado, não uma chave.
+		grep -ohE "\"$KEY_NAME\"" ./*.qml ./*.js | tr -d '"' | grep -vx 'alert.json'
+		grep -ohE "msg $KEY_NAME" bin/clamav-scan bin/lib/*.sh | sed 's/^msg //'
+	} | sort -u
 }
 
 catalog_keys() { # catalog_keys <arquivo>
@@ -68,6 +71,12 @@ catalog_keys() { # catalog_keys <arquivo>
 
 @test "toda chave usada no código existe no en.json" {
 	run comm -23 <(used_keys) <(catalog_keys i18n/en.json)
+	echo "$output"
+	[ -z "$output" ]
+}
+
+@test "toda chave do en.json é usada no código" {
+	run comm -13 <(used_keys) <(catalog_keys i18n/en.json)
 	echo "$output"
 	[ -z "$output" ]
 }
