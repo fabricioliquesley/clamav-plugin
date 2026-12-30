@@ -2,26 +2,26 @@
   "schemaVersion": 1,
   "id": "fls.clamav",
   "name": "ClamAV Scanner",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "fabricioliquesley",
-  "description": "Varreduras do ClamAV pela barra, com histórico e alerta de infecção",
+  "description": "ClamAV scans from the bar, with history and infection alerts",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
     "displayName": "ClamAV",
-    "description": "Há quantos dias não há varredura completa do ClamAV",
+    "description": "Days since the last full ClamAV scan",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right",
     "defaults": { "warnDays": 7, "urgentDays": 14, "exclusions": ".cache, .local/share/Trash, .local/share/Steam, node_modules" },
     "schema": [
-      { "key": "warnDays", "type": "integer", "label": "Dias até destacar", "min": 0, "max": 365, "step": 1, "defaultValue": 7 },
-      { "key": "urgentDays", "type": "integer", "label": "Dias até alertar", "min": 0, "max": 365, "step": 1, "defaultValue": 14 },
+      { "key": "warnDays", "type": "integer", "label": "Days until highlighted", "min": 0, "max": 365, "step": 1, "defaultValue": 7 },
+      { "key": "urgentDays", "type": "integer", "label": "Days until alert", "min": 0, "max": 365, "step": 1, "defaultValue": 14 },
       {
         "key": "exclusions",
         "type": "string",
-        "label": "Exclusões da varredura completa",
-        "description": "Separadas por vírgula. Sem / casam o nome em qualquer nível; com / são relativas ao $HOME. Vazio usa o padrão.",
+        "label": "Full scan exclusions",
+        "description": "Comma-separated. Without / they match the name at any depth; with / they are relative to $HOME. Empty uses the defaults.",
         "defaultValue": ".cache, .local/share/Trash, .local/share/Steam, node_modules"
       }
     ]
