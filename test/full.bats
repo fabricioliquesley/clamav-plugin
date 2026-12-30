@@ -50,14 +50,14 @@ setup_home_tree() {
 @test "--exclude sem padrão sai com código 2" {
 	run "$SCAN_BIN" full --exclude
 	[ "$status" -eq 2 ]
-	[[ $output == *"argumento inválido: '--exclude'"* ]]
+	[[ $output == *"invalid argument: '--exclude'"* ]]
 	[ -z "$(calls systemd-run)" ]
 }
 
 @test "argumento desconhecido em full sai com código 2" {
 	run "$SCAN_BIN" full --rapido
 	[ "$status" -eq 2 ]
-	[[ $output == *"argumento inválido: '--rapido'"* ]]
+	[[ $output == *"invalid argument: '--rapido'"* ]]
 }
 
 @test "exclusões não se aplicam à varredura de pasta" {

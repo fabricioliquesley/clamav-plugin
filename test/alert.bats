@@ -24,7 +24,7 @@ load test_helper
 @test "infecção notifica com urgência crítica e caminho do log (RNF2)" {
 	make_infected_tree "$HOME/docs"
 	"$SCAN_BIN" folder "$HOME/docs"
-	[ "$(calls notify-send)" = "-a | ClamAV | -u | critical | Ameaça detectada | 1 arquivo(s) infectado(s). Log: $(last_scan log)" ]
+	[ "$(calls notify-send)" = "-a | ClamAV | -u | critical | Ameaça detectada | Arquivos infectados: 1. Log: $(last_scan log)" ]
 }
 
 @test "varredura limpa posterior não remove o alerta (RF8)" {

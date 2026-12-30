@@ -47,7 +47,7 @@ load test_helper
 @test "varredura limpa notifica o resumo sem urgência crítica (RNF2)" {
 	make_clean_tree "$HOME/docs"
 	"$SCAN_BIN" folder "$HOME/docs"
-	[[ $(calls notify-send) == "-a | ClamAV | Varredura concluída | 2 arquivos, 0 ameaças, "* ]]
+	[[ $(calls notify-send) == "-a | ClamAV | Varredura concluída | Arquivos varridos: 2. Nenhuma ameaça encontrada. Duração: "* ]]
 }
 
 @test "duas varreduras geram duas linhas no histórico" {

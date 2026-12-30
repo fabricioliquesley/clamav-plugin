@@ -2,27 +2,34 @@
 #
 # clamav-scan: dispara e registra varreduras do ClamAV para o widget fls.clamav.
 #
-# Uso:
-#   clamav-scan full [--exclude <padrão>]...   varre o $HOME
-#   clamav-scan folder <caminho>               varre uma pasta
-#   clamav-scan cancel                         cancela a varredura em andamento
-#   clamav-scan ack                            marca o alerta de infecção como revisado
-#   clamav-scan recover                        encerra o registro de uma varredura interrompida
-#   clamav-scan check                          lista dependências ausentes (jq, clamav, clamd)
+# O bloco "Usage" abaixo é o --help e fica em inglês, como a saída de
+# diagnóstico (docs/decisoes.md D31).
 #
-# Exemplos:
+# Usage:
+#   clamav-scan full [--exclude <pattern>]...   scan $HOME
+#   clamav-scan folder <path>                   scan a folder
+#   clamav-scan cancel                          cancel the running scan
+#   clamav-scan ack                             mark the infection alert as reviewed
+#   clamav-scan recover                         close the record of an interrupted scan
+#   clamav-scan check                           list missing dependencies (jq, clamav, clamd)
+#
+# Examples:
 #   clamav-scan full
 #   clamav-scan full --exclude .cache --exclude .local/share/Steam
 #   clamav-scan folder ~/Downloads
 #   clamav-scan cancel
 #   clamav-scan ack
 #
-# Padrões de exclusão sem "/" casam o nome em qualquer nível (node_modules);
-# com "/" são relativos ao $HOME (.local/share/Steam). Sem --exclude, valem
-# .cache, .local/share/Trash, .local/share/Steam e node_modules.
+# Exclusion patterns without "/" match the name at any depth (node_modules);
+# with "/" they are relative to $HOME (.local/share/Steam). Without --exclude,
+# .cache, .local/share/Trash, .local/share/Steam and node_modules are excluded.
 #
 # O modo interno "_run" só deve rodar dentro da unidade systemd (RNF1).
+# Textos para o usuário vêm de i18n/ pela função msg (bin/lib/i18n.sh).
 set -euo pipefail
+
+# shellcheck source=bin/lib/i18n.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/lib/i18n.sh"
 
 readonly UNIT_NAME="clamav-scan"
 readonly STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
@@ -53,33 +60,35 @@ write_atomic() {
 }
 
 # Sem jq não há como gravar JSON; só resta avisar (RNF4, docs/decisoes.md D8).
+# Também não há catálogo, então o aviso fica em inglês (D30).
 require_jq() {
 	command -v jq >/dev/null && return
-	notify -u critical "ClamAV: jq não encontrado" "Instale com: sudo pacman -S jq"
-	fail 3 "jq não encontrado no PATH; instale com 'sudo pacman -S jq'"
+	notify -u critical "ClamAV: jq not found" "Install it with: sudo pacman -S jq"
+	fail 3 "jq not found in PATH; install it with 'sudo pacman -S jq'"
 }
 
 usage() {
-	sed -n '/^# Uso:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+	sed -n '/^# Usage:/,/^# \.cache/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 # A unidade systemd não herda o ambiente do shell; XDG_STATE_HOME garante que
-# ela grave onde o QML lê (RNF1).
+# ela grave onde o QML lê (RNF1), e XDG_CONFIG_HOME, que ache o idioma (D30).
 start_scan() { # start_scan <tipo> <alvo> [--exclude <padrão>]...
 	require_jq
 	# Uma varredura por vez (RF6).
 	if systemctl --user is-active --quiet "$UNIT_NAME"; then
-		notify "ClamAV" "Já existe uma varredura em andamento."
-		fail 1 "já existe uma varredura em andamento (unidade $UNIT_NAME); aguarde ou use 'clamav-scan cancel'"
+		notify "ClamAV" "$(msg notify.alreadyRunning)"
+		fail 1 "$(msg error.alreadyRunning "$UNIT_NAME")"
 	fi
 	systemd-run --user --unit="$UNIT_NAME" --collect --quiet \
 		--setenv=XDG_STATE_HOME="$STATE_HOME" \
+		--setenv=XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}" \
 		-- "$(readlink -f "${BASH_SOURCE[0]}")" _run "$@"
 }
 
 cmd_folder() {
-	[[ $# -eq 1 ]] || fail 2 "uso: clamav-scan folder <caminho>"
-	[[ -d $1 ]] || fail 2 "pasta não encontrada: '$1'; informe um diretório existente"
+	[[ $# -eq 1 ]] || fail 2 "usage: clamav-scan folder <path>"
+	[[ -d $1 ]] || fail 2 "$(msg error.folderNotFound "$1")"
 	start_scan folder "$(realpath "$1")"
 }
 
@@ -87,13 +96,13 @@ cmd_folder() {
 acquire_lock() {
 	mkdir -p "$STATE_DIR"
 	exec 9>"$LOCK_FILE"
-	flock -n 9 || fail 1 "outra varredura segura o lock $LOCK_FILE; aguarde ela terminar"
+	flock -n 9 || fail 1 "$(msg error.lockHeld "$LOCK_FILE")"
 }
 
 cmd_full() { # cmd_full [--exclude <padrão>]...
 	local -a exclusion_args=()
 	while [[ $# -gt 0 ]]; do
-		[[ $1 == --exclude && $# -ge 2 ]] || fail 2 "argumento inválido: '$1'; uso: clamav-scan full [--exclude <padrão>]..."
+		[[ $1 == --exclude && $# -ge 2 ]] || fail 2 "invalid argument: '$1'; usage: clamav-scan full [--exclude <pattern>]..."
 		exclusion_args+=(--exclude "$2")
 		shift 2
 	done
@@ -143,7 +152,7 @@ select_engine() {
 	SCANNER_CMD=(nice -n 19 ionice -c3 clamscan)
 	# Cada clamscan carrega a base inteira na memória.
 	SCAN_CLIENTS=1
-	echo "clamd parado: usando clamscan (mais lento)" >>"$SCAN_LOG"
+	echo "clamd is stopped: using clamscan (slower)" >>"$SCAN_LOG"
 }
 
 # Com --file-list o clamdscan ignora --multiscan e varre um arquivo por vez; o
@@ -324,36 +333,37 @@ elapsed_seconds() {
 
 notify_result() { # notify_result <status>
 	case $1 in
-	cancelled) notify "Varredura cancelada" "$SCAN_TARGET" ;;
-	ok) notify "Varredura concluída" "$SCAN_FILES arquivos, 0 ameaças, $(format_duration "$(elapsed_seconds)")$(unread_note)$(engine_note)" ;;
-	infected) notify -u critical "Ameaça detectada" "$(infected_count) arquivo(s) infectado(s). Log: $SCAN_LOG" ;;
-	*) notify "Falha na varredura" "Veja o log: $SCAN_LOG" ;;
+	cancelled) notify "$(msg notify.cancelled)" "$SCAN_TARGET" ;;
+	ok) notify "$(msg notify.done)" "$(done_body)" ;;
+	infected) notify -u critical "$(msg notify.threat)" "$(msg notify.threatBody "$(infected_count)" "$SCAN_LOG")" ;;
+	*) notify "$(msg notify.failed)" "$(msg notify.failedBody "$SCAN_LOG")" ;;
 	esac
 }
 
-unread_note() {
+# Frases inteiras, uma por linha: colar pedaços traduzidos quebra em idiomas
+# com outra ordem de palavras (D30).
+done_body() {
+	msg notify.doneBody "$SCAN_FILES" "$(format_duration "$(elapsed_seconds)")"
 	if ((SCAN_UNREAD > 0)); then
-		echo " ($SCAN_UNREAD não lidos)"
+		msg notify.unread "$SCAN_UNREAD"
 	fi
-}
-
-engine_note() {
 	if [[ $SCAN_ENGINE == clamscan ]]; then
-		echo " (clamd parado: usado clamscan)"
+		msg notify.fallback
 	fi
 }
 
+# Mesmo formato do histórico no painel, sem zero à esquerda (D35).
 format_duration() { # format_duration <segundos>
 	local seconds=$1
 	if ((seconds >= 3600)); then
-		printf '%dh %02dmin' $((seconds / 3600)) $((seconds % 3600 / 60))
+		msg duration.hours $((seconds / 3600)) $((seconds % 3600 / 60))
 		return
 	fi
 	if ((seconds >= 60)); then
-		printf '%dmin %02ds' $((seconds / 60)) $((seconds % 60))
+		msg duration.minutes $((seconds / 60)) $((seconds % 60))
 		return
 	fi
-	printf '%ds' "$seconds"
+	msg duration.seconds "$seconds"
 }
 
 cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
@@ -362,7 +372,7 @@ cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
 	init_scan "$1" "$2"
 	trap finish_stopped TERM INT
 	if [[ ! -d $SCAN_TARGET ]]; then
-		finish_scan error "alvo não encontrado: $SCAN_TARGET"
+		finish_scan error "target not found: $SCAN_TARGET"
 		return
 	fi
 	shift 2
@@ -373,7 +383,7 @@ cmd_run() { # cmd_run <tipo> <alvo> [--exclude <padrão>]...
 # A marca separa o cancelamento do usuário de um desligamento, que também
 # chega como SIGTERM (D26).
 cmd_cancel() {
-	systemctl --user is-active --quiet "$UNIT_NAME" || fail 1 "nenhuma varredura em andamento"
+	systemctl --user is-active --quiet "$UNIT_NAME" || fail 1 "$(msg error.noScan)"
 	mkdir -p "$STATE_DIR"
 	: >"$CANCEL_FILE"
 	systemctl --user stop "$UNIT_NAME"
@@ -389,7 +399,7 @@ finish_stopped() {
 		finish_scan cancelled
 		exit 143
 	fi
-	finish_scan error "varredura interrompida pelo sistema (desligamento ou fim da sessão)"
+	finish_scan error "scan interrupted by the system (shutdown or end of session)"
 	exit 143
 }
 
@@ -414,7 +424,7 @@ cmd_recover() {
 	flock -n 9 || return 0
 	# A varredura pode ter terminado entre o teste e o lock.
 	[[ -e $CURRENT_FILE ]] || return 0
-	command -v jq >/dev/null || fail 3 "jq não encontrado no PATH; instale com 'sudo pacman -S jq'"
+	command -v jq >/dev/null || fail 3 "jq not found in PATH; install it with 'sudo pacman -S jq'"
 	record_interrupted
 	rm -f "$CURRENT_FILE" "$STATE_DIR"/*.files*
 }

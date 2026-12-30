@@ -8,10 +8,20 @@ EICAR='X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
 setup() {
 	export HOME="$BATS_TEST_TMPDIR/home"
 	export XDG_STATE_HOME="$BATS_TEST_TMPDIR/state"
+	export XDG_CONFIG_HOME="$BATS_TEST_TMPDIR/config"
 	export FAKE_CALLS_DIR="$BATS_TEST_TMPDIR/calls"
 	export PATH="$REPO_ROOT/test/fakes:$PATH"
 	STATE="$XDG_STATE_HOME/clamav-widget"
 	mkdir -p "$HOME"
+	# Os testes de comportamento conferem os textos em pt-BR; test/language.bats
+	# cobre os outros idiomas.
+	set_language pt-BR
+}
+
+# set_language <código>: idioma escolhido no Omarchy (Setup > Region > Language).
+set_language() {
+	mkdir -p "$XDG_CONFIG_HOME/omarchy"
+	printf '%s\n' "$1" >"$XDG_CONFIG_HOME/omarchy/language"
 }
 
 # calls <fake>: todas as chamadas registradas de um fake.

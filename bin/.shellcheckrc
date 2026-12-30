@@ -1,0 +1,2 @@
+# O clamav-scan carrega lib/i18n.sh; sem isto o shellcheck não o segue.
+external-sources=true

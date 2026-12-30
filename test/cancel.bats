@@ -73,7 +73,7 @@ cancel_slow_scan() {
 	wait "$SCAN_PID" || true
 	[ "$(last_scan status)" = error ]
 	[ ! -e "$STATE/current.json" ]
-	grep -q "interrompida pelo sistema" "$(last_scan log)"
+	grep -q "interrupted by the system" "$(last_scan log)"
 }
 
 @test "pedido de cancelamento antigo não vale para a próxima varredura (D26)" {
