@@ -197,4 +197,4 @@ Corrigir e repetir até passar.
 | 5 | `README.md`, tag | 0,5 dia |
 
 ## Decisões pendentes
-- Se "há X dias" deve considerar só varreduras completas `ok`/`infected` (proposta deste plano) ou também as canceladas.
+Nenhuma. A regra do "há X dias" foi confirmada pelo usuário (`docs/decisoes.md` D12).

@@ -16,3 +16,6 @@ test/tmp/
 
 # Claude Code
 .claude/settings.local.json
+
+# Resumo de sessão: fica fora dos commits (CLAUDE.md)
+docs/estado-da-sessao.md

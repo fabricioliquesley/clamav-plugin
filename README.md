@@ -2,7 +2,9 @@
 
 Widget de barra para o [Omarchy](https://omarchy.org) 4 (Quattro) que dispara varreduras do [ClamAV](https://www.clamav.net), roda tudo em segundo plano, guarda o histórico e mostra há quantos dias não é feita uma varredura completa.
 
-> **Status: em desenvolvimento.** O wrapper de linha de comando (`bin/clamav-scan`), a pílula e o painel estão implementados; falta a revisão visual e a versão 1.0. O escopo está em [`docs/PRD.md`](docs/PRD.md), o andamento em [`docs/PLAN.md`](docs/PLAN.md) e as decisões técnicas em [`docs/decisoes.md`](docs/decisoes.md).
+| Tema escuro | Tema claro |
+|---|---|
+| ![Pílula e painel num tema escuro](docs/img/painel-escuro.png) | ![Pílula e painel num tema claro](docs/img/painel-claro.png) |
 
 ## Recursos
 
@@ -25,13 +27,52 @@ sudo freshclam
 sudo systemctl enable --now clamav-freshclam clamav-daemon
 ```
 
-Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo. O plugin varre com metade dos núcleos do processador, no máximo 8 arquivos por vez; um `MaxThreads` menor que isso reduz a carga.
+Sem o `clamd` ativo, o plugin usa o `clamscan`, que é bem mais lento, e o painel avisa. Com o `clamd`, a carga da varredura é controlada por `MaxThreads` em `/etc/clamav/clamd.conf`, não pela prioridade do processo. O plugin varre com metade dos núcleos do processador, no máximo 8 arquivos por vez; um `MaxThreads` menor que isso reduz a carga.
+
+O `clamav-freshclam` atualiza a base de assinaturas sozinho. Confira com `systemctl status clamav-freshclam`.
+
+## Instalação
+
+```bash
+omarchy plugin add https://github.com/fabricioliquesley/clamav-plugin --enable
+```
+
+Plugins de terceiros entram desabilitados; o `--enable` já os habilita. Sem ele, rode `omarchy plugin enable fls.clamav`.
+
+Para atualizar, reinicie também o shell; sem isso, ele pode continuar rodando a versão anterior do plugin:
+
+```bash
+omarchy plugin update fls.clamav
+omarchy restart shell
+```
+
+Uma varredura em andamento não é interrompida pelo reinício.
 
 ## Painel
 
 Clique na pílula para abrir. Pelo teclado: setas escolhem, Enter aciona, Tab passa ao painel vizinho e Escape fecha.
 
 "Varrer pasta…" aceita caminhos com `~` e lista as últimas 5 pastas varridas.
+
+## Logs e alertas
+
+Cada varredura grava uma linha no histórico e um log bruto do ClamAV em `~/.local/state/clamav-widget/logs/`, com o nome do momento em que começou. A notificação de infecção traz o caminho do log.
+
+Para listar os arquivos infectados de todas as varreduras:
+
+```bash
+grep -h ' FOUND$' ~/.local/state/clamav-widget/logs/*.log
+```
+
+Cada linha traz o caminho do arquivo e o nome da assinatura. O plugin não remove nem move nada: avalie cada arquivo e apague-o você mesmo se for o caso. Depois, clique em "Marcar como revisado" no painel. Uma varredura limpa não apaga o alerta.
+
+O histórico é JSONL, uma varredura por linha:
+
+```bash
+jq . ~/.local/state/clamav-widget/scans.jsonl | less
+```
+
+Os status são `ok`, `infected`, `error` e `cancelled`. Em `error`, o fim do log diz o motivo.
 
 ## Uso pelo terminal
 
@@ -73,22 +114,12 @@ Exemplo: `omarchy bar set fls.clamav warnDays 5 --json`.
 - O número de arquivos é o total enviado ao scanner menos os não lidos; em varreduras canceladas ou com erro ele fica em branco.
 - Desligar o computador ou encerrar a sessão durante uma varredura a registra como erro, não como cancelada; o log diz que ela foi interrompida pelo sistema.
 
-## Instalação
-
-Quando houver uma versão estável:
+## Desinstalação
 
 ```bash
-omarchy plugin add https://github.com/fabricioliquesley/clamav-plugin --enable
+omarchy plugin remove fls.clamav
+rm -r ~/.local/state/clamav-widget   # opcional: histórico e logs
 ```
-
-Para atualizar, reinicie também o shell; sem isso, ele pode continuar rodando a versão anterior do plugin:
-
-```bash
-omarchy plugin update fls.clamav
-omarchy restart shell
-```
-
-Uma varredura em andamento não é interrompida pelo reinício.
 
 ## Desenvolvimento
 
