@@ -136,3 +136,6 @@ Datas com `Qt.locale(Commons.I18n.formatLocale)`, não `Qt.formatDateTime` nem `
 
 ### D34. O manifest fica em inglês
 O Omarchy ainda não traduz nome, descrição nem rótulos do `schema` de plugins. Inglês é o idioma mais neutro para quem instala.
+
+### D35. Durações sem zero à esquerda
+As durações do histórico e da notificação passam de "2min 05s" para "2min 5s". Cada número vai para o catálogo como argumento e sai com os dígitos do idioma (`formatNumber`), que não preenche com zero. O formato fica no catálogo (`duration.*`), e cada idioma pode reordenar ou trocar as abreviações. O cronômetro do painel ("00:02:05") continua com dígitos latinos: é um relógio, não uma frase, e preencher com dígitos de outro sistema exigiria código próprio só para o persa.
