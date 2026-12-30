@@ -48,3 +48,17 @@ Modelo: `shell/plugins/panels/clock/`.
 
 - Só vigia um arquivo ausente se a pasta dele já existir quando o caminho é definido; por isso `ScanState.qml` cria a pasta antes.
 - `reload()` pode se juntar a uma leitura em andamento e devolver conteúdo de um arquivo já apagado. A 4.6 tem `Commons.WatchedFile` para isso; `StateFile.qml` repete o padrão para funcionar na 4.5.
+
+## Idiomas (versão 1.1)
+
+Conferido no código da v4.6.3; `Translations.qml`, `I18n.qml` e `Plural.js` são idênticos desde a v4.6.0 (D27). Guia oficial: `docs/i18n.md` e a seção "Translations" de `default/agents/skills/omarchy-make-plugin/SKILL.md` no repositório do Omarchy.
+
+- **Idioma escolhido:** um código (`pt-BR`, `da`, `ar`…) em `~/.config/omarchy/language`, gravado por `omarchy-language`. Ausente ou fora de `^[a-z]{2,3}(-[A-Za-z]{2})?$` vale inglês. A lista dos 50 está em `$OMARCHY_PATH/default/i18n/locales.json` (cópia dos códigos em `test/languages.txt`).
+- **`Commons.Translations`** (tipo, não singleton), para plugins de terceiros: `Commons.Translations { directory: Qt.resolvedUrl("i18n") }` lê `i18n/<código>.json` (JSON plano). Fallback por chave: idioma, idioma base (`pt-BR` → `pt`), `en.json`, a própria chave. `t(chave)` e `tn(chave, contagem)`; os arquivos são vigiados, e bindings que chamam `t()` se atualizam na troca de idioma.
+- **Plural:** valor objeto com categorias CLDR (`zero`, `one`, `two`, `few`, `many`, `other`); `other` é obrigatório e leva todos os placeholders. As categorias de cada idioma vêm de `Plural.categories(código)` em `shell/Commons/Plural.js` (o pt-BR usa `one` para 0 e 1 e `many` para milhões exatos).
+- **`Commons.I18n`** (singleton): `language`, `formatLocale` (ex.: `pt-BR`, `fa-IR`), `rightToLeft`, `formatNumber(valor, casas)` (separador decimal e dígitos do idioma, sem agrupar milhares). O `t()` dele é o catálogo do próprio Omarchy: não usar para textos do plugin.
+- **Datas:** `Qt.locale(Commons.I18n.formatLocale)`. `Qt.formatDateTime` e `Qt.locale()` sem nome seguem o `LANG` com que o shell iniciou, não a troca de idioma. Em `.pragma library` não existe o enum `Locale`: `Locale.ShortFormat` é `1`.
+- **Direita para a esquerda:** árabe, hebraico, persa e urdu. `KeyboardPanel` e `PopupCard` já espelham o layout; posições por `x` explícito precisam seguir `LayoutMirroring.enabled`.
+- **Bash:** `omarchy-i18n` só lê o `cli.json` do próprio Omarchy; não serve para o catálogo do plugin. Por isso o wrapper tem a própria `msg` (D30).
+- **Manifest:** nome, descrição e `schema` de plugins não são traduzidos pelo Omarchy (D34).
+- Para consultar um arquivo do Omarchy numa versão sem clonar o repositório: `gh api "repos/basecamp/omarchy/contents/<caminho>?ref=v4.6.0" --jq .sha` (ou `.content`, em base64).

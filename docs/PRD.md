@@ -51,6 +51,12 @@ Fora (MVP): agendamento (timer systemd), quarentena/remoção automática, porce
 - RNF-T10: Barra vertical (`bar.vertical`, 28 px): forma compacta só com ícone (ou ícone + "12d"); texto completo no tooltip via `bar.showTooltip`. Respeitar `fixedEdge` por binding.
 - RNF-T11: Funcionar em temas claros e escuros (`mode` no `colors.toml`), mantendo contraste legível.
 
+### 5.2 Idiomas (RNF-I, versão 1.1)
+- RNF-I1: Pílula, tooltip, painel, notificações e erros mostrados no painel seguem o idioma escolhido no Omarchy (Setup > Region > Language), nos 50 idiomas que ele oferece, com fallback para o inglês (`docs/decisoes.md` D27 a D35).
+- RNF-I2: A troca de idioma atualiza a pílula e o painel aberto sem reiniciar o shell, como a troca de tema (RNF-T8).
+- RNF-I3: Datas e números no formato do idioma do Omarchy, não do `LANG` com que o shell iniciou.
+- RNF-I4: Ficam em inglês: log bruto, `--help` e erros de uso do wrapper, aviso de `jq` ausente e o manifest (o Omarchy não traduz manifests).
+
 ## 6. Requisitos de conformidade com o Omarchy
 - Plugin de terceiros em repositório git no GitHub com `manifest.json` na raiz.
 - Manifest: `schemaVersion: 1`, `id`, `name`, `version`, `kinds: ["bar-widget"]`, `entryPoints.barWidget: "BarWidget.qml"`, bloco `barWidget` (`displayName`, `category`, `allowMultiple: false`, `defaults`, `schema`).
@@ -123,6 +129,8 @@ Configurações expostas pelo `schema`: limiares de cor (padrão 7 e 14 dias) e 
 - O widget funciona nas posições `top`, `bottom`, `left` e `right`, com forma compacta na vertical.
 - O painel fecha com Escape e não fica aberto junto com outro popout.
 - Instalação limpa via `omarchy plugin add <url do GitHub> --enable` funciona em uma máquina sem o link local.
+- (1.1) Com o idioma trocado em Setup > Region > Language, pílula e painel aberto mudam na hora; a notificação seguinte sai no novo idioma.
+- (1.1) Há um catálogo completo em `i18n/` para cada idioma do Omarchy, com os plurais certos (testes em `test/i18n.bats` e `test/qml/tst_catalogs.qml`).
 
 ## 11. Riscos e pontos em aberto
 - O schema do manifest pode exigir campos extras; confirmar na validação.

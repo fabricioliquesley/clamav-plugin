@@ -181,6 +181,23 @@ Corrigir e repetir até passar.
 
 ---
 
+## Versão 1.1 — idiomas (30/12/2026)
+
+Suporte aos 50 idiomas do Omarchy (PRD §5.2). Decisões D27 a D35 em `docs/decisoes.md`. Mesclada na `main` pelos PRs #10 a #15, uma etapa por PR:
+
+| Etapa | PR | Entrega |
+|---|---|---|
+| 1 | #10 | `i18n/en.json` (origem) e `i18n/pt-BR.json`; testes de estrutura dos catálogos |
+| 2 | #11 | Modelos JS devolvem mensagens; `Commons.Translations` no `BarWidget`, repassado ao painel; troca de idioma ao vivo |
+| 3 | #12 | Data do histórico com `Qt.locale(Commons.I18n.formatLocale)` |
+| 4 | #13 | Wrapper traduz notificações e erros por `bin/lib/i18n.sh` (`msg`), com `jq` |
+| 5 | #14 | Os outros 48 catálogos, por tradução automática; plurais CLDR conferidos |
+| 6 | #15 | Manifest e README em inglês; versão 1.1.0 |
+
+Verificação pendente no Omarchy real (checklist no PR #15 e em `docs/estado-da-sessao.md`): `omarchy plugin validate`, revisão visual em `en`, `pt-BR`, `ru`, `ja` e `ar` (direita para a esquerda), 3 temas e 4 posições da barra, troca de idioma com o painel aberto. Depois, tag `v1.1.0`.
+
+---
+
 ## Fase 6 (pós-MVP)
 - Timer systemd semanal chamando `clamav-scan full` (unidade `.timer` instalada por `clamav-scan install-timer`), com opção no `schema`.
 - Revisar o PRD com o que foi aprendido.

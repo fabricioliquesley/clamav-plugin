@@ -27,7 +27,10 @@ plano, registra o histórico e mostra há quantos dias não há varredura comple
 - `Panel.qml`: painel com botões, estado, histórico e banner de alerta.
 - `bin/clamav-scan`: wrapper em bash (`full | folder <caminho> | cancel`; `_run`
   é interno). Toda a lógica de varredura, lock, registro e notificação mora
-  aqui, nunca no QML.
+  aqui, nunca no QML. `bin/lib/i18n.sh` (carregado com `source`) traduz os
+  textos do wrapper.
+- `i18n/<código>.json`: textos visíveis nos 50 idiomas do Omarchy; `en.json`
+  é a origem (versão 1.1, ver "Idiomas" abaixo).
 - `manifest.json`: `schemaVersion: 1`, `id: fls.clamav`, `kinds: ["bar-widget"]`,
   `entryPoints.barWidget`, bloco `barWidget` com `defaults` e `schema`.
 - O QML só apresenta estado e dispara o wrapper. Sem regra de negócio no QML.
@@ -51,8 +54,13 @@ plano, registra o histórico e mostra há quantos dias não há varredura comple
 - Nunca ignore, desabilite ou apague um teste que falha para ficar verde.
 - Mantenha o estado funcional em todo commit. Trabalhe em branch e abra PRs
   pequenos.
-- Antes de encerrar, rode `shellcheck bin/clamav-scan`, `shfmt -d bin/clamav-scan`,
-  `bats test/`, `qmllint *.qml` e `omarchy plugin validate .`, e mostre a saída.
+- Antes de encerrar, rode `shellcheck bin/clamav-scan bin/lib/i18n.sh`,
+  `shfmt -d bin/clamav-scan bin/lib/i18n.sh`, `bats test/`,
+  `qmllint -I test/fakes/qml *.qml` e `omarchy plugin validate .`, e mostre a
+  saída. No sandbox, `qmllint` e `qmltestrunner` ficam em `/usr/lib/qt6/bin`, e
+  o `omarchy` não existe: a validação e a revisão visual ficam com o usuário.
+- Mudança grande (nova versão, recurso novo): discuta a abordagem com o usuário
+  e registre as decisões em `docs/decisoes.md` antes de implementar.
 
 ## Commits (Conventional Commits)
 
@@ -61,7 +69,7 @@ Formato: `<tipo>(<escopo opcional>): <descrição>`
 - Tipos: `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`,
   `perf`, `style`, `revert`.
 - Escopos sugeridos: `wrapper`, `lock`, `cancel`, `exclusions`, `notify`,
-  `history`, `manifest`, `widget`, `panel`, `theme`, `alert`, `docs`.
+  `history`, `manifest`, `widget`, `panel`, `theme`, `alert`, `i18n`, `docs`.
 - Descrição no imperativo, minúscula, sem ponto final, até 72 caracteres, dizendo
   o PORQUÊ quando não for óbvio.
 - Mudança incompatível: `!` após o escopo e rodapé `BREAKING CHANGE: ...`.
@@ -106,6 +114,33 @@ Formato: `<tipo>(<escopo opcional>): <descrição>`
   `current.json`, `alert.json`). Configuração só pela entrada do widget em
   `shell.json` (`barWidget.defaults`/`schema`): limiares de cor (7 e 14 dias) e
   exclusões.
+
+## Idiomas (versão 1.1, D27 a D35)
+
+- Nenhum texto visível fixo no QML, no JS nem nas notificações: tudo vem de
+  `i18n/`. Texto novo entra primeiro no `en.json`, com prefixo existente
+  (`pill.`, `hero.`, `tooltip.`, `panel.`, `dependency.`, `alert.`, `history.`,
+  `status.`, `duration.`, `notify.`, `error.`), depois nos outros 49 catálogos.
+  Os testes listam os catálogos que ficaram sem a chave.
+- Escreva a chave por extenso no código (`"panel.cancel"`, `msg notify.done`),
+  nunca montada por concatenação: os testes acham as chaves usadas por busca.
+- Frase inteira por chave, com `%1`, `%2`; nunca cole pedaços traduzidos.
+  Contagem é plural (objeto com categorias CLDR); o `en.json` tem só `one` e
+  `other`, e os outros idiomas, as categorias do `Plural.js` do Omarchy.
+- QML: os modelos JS devolvem mensagens (`Model.message(chave, args, contagem)`)
+  e o QML as resolve com `Model.translate(msg, strings, Commons.I18n)` dentro de
+  bindings. O `Commons.Translations` é criado uma vez no `BarWidget` e repassado
+  ao painel e aos filhos pela propriedade `strings`.
+- Números por `Commons.I18n.formatNumber` (sem separador de milhar); datas por
+  `Qt.locale(Commons.I18n.formatLocale)`, nunca `Qt.formatDateTime`.
+- Wrapper: `msg <chave> [args]` (`bin/lib/i18n.sh`) para notificações e erros
+  que o painel mostra. Ficam em inglês o log bruto, o `--help` e erros de uso, e
+  o aviso de `jq` ausente. Notificações sem plural ("Arquivos varridos: %1").
+- Exceção deliberada no QML (marca, como `"ClamAV"`): comentário
+  `// i18n: ignore` na linha.
+- Só `en` e `pt-BR` foram revisados por pessoa; os outros catálogos são
+  tradução automática que segue o "Translator brief" de `docs/i18n.md` do
+  Omarchy (`pt` é português europeu).
 
 ## Tema do Omarchy (QML)
 
@@ -174,6 +209,10 @@ Formato: `<tipo>(<escopo opcional>): <descrição>`
   (comando para rodá-lo).
 - Caminhos de falha também têm teste: `clamd` parado, `jq` ausente, segunda
   varredura simultânea, cancelamento, alvo inexistente, JSONL corrompido.
+- Os testes do wrapper rodam em pt-BR (`set_language` em `test/test_helper.bash`);
+  outros idiomas ficam em `test/language.bats`. Os testes de QML escolhem o
+  idioma em `Commons.I18n.language` (fake em `test/fakes/qml/qs/Commons/`, com o
+  `Plural.js` e o `Numbers.js` reais do Omarchy).
 - Os critérios de aceite do PRD §10 são a definição de pronto; mapeie cada um a
   um teste ou a um passo manual documentado (revisão visual, temas, posições da
   barra).
