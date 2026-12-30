@@ -40,6 +40,7 @@ TestCase {
   function init() {
     FakeDisk.reset()
     Quickshell.environment = { HOME: "/home/teste" }
+    Commons.I18n.language = "pt-BR"
   }
 
   function openPanel(settings) {
@@ -80,6 +81,11 @@ TestCase {
   function startScan() {
     FakeDisk.write(stateDir + "/current.json",
       JSON.stringify({ target: "/home/teste/Fotos", started: new Date(Date.now() - 65000).toISOString() }))
+  }
+
+  function test_titulo_sem_varredura_completa() {
+    openPanel()
+    compare(part("hero").title, "Nenhuma varredura completa")
   }
 
   function test_clicar_de_novo_na_pilula_fecha() {

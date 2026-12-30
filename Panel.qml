@@ -17,6 +17,7 @@ Panel {
   // A barra conhece o widget, não este painel (docs/omarchy-api.md).
   property var hostWidget: null
   property ScanState scanState: null
+  property Commons.Translations strings: null
 
   readonly property string home: Quickshell.env("HOME")
   readonly property bool scanning: scanState ? scanState.running : false
@@ -39,6 +40,10 @@ Panel {
   readonly property var targets: (hasAlert ? ["ack"] : [])
     .concat(scanning ? ["cancel"] : ["full", "choose"])
     .concat(choosingFolder && !scanning ? folders.map(function(folder) { return "folder:" + folder }) : [])
+
+  function tr(message) {
+    return strings ? Model.translate(message, strings, Commons.I18n) : ""
+  }
 
   function open() {
     now = new Date()
@@ -172,7 +177,7 @@ Panel {
             fontFamily: root.fontFamily
             title: root.scanning
               ? "Varrendo " + PanelModel.shortPath(root.currentScan ? root.currentScan.target : "", root.home)
-              : Model.heroTitle(root.scanState ? root.scanState.daysSinceFull : -1)
+              : root.tr(Model.heroTitle(root.scanState ? root.scanState.daysSinceFull : -1))
             meta: root.scanning ? PanelModel.elapsed(root.currentScan ? root.currentScan.started : "", root.now) : "ClamAV"
             iconComponent: Text {
               textFormat: Text.PlainText
