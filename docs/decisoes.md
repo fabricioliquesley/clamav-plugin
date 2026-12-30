@@ -108,3 +108,31 @@ O `clamdscan` sai com código 2 se um único arquivo da lista sumiu ou não pode
 
 ### D26. Desligamento grava `error`, não `cancelled` (complementa a D19)
 Num desligamento normal ou no fim da sessão, o systemd para a unidade com SIGTERM, o mesmo sinal do "Cancelar". O `trap` gravava `cancelled`, e o histórico dizia que o usuário cancelou uma varredura que ele não cancelou (visto no Omarchy real). A D19 só cobre a queda brusca, em que nenhum sinal chega. **Decisão:** `cancel` cria `cancel-requested` no diretório de estado antes do `systemctl stop`. Ao receber o sinal, a varredura grava `cancelled` se a marca existe e `error` se não existe, com o motivo no log. Cada varredura apaga a marca ao começar, para que uma marca antiga não valha para a seguinte.
+
+## Versão 1.1 — idiomas (30/12/2026)
+
+Decisões combinadas com o usuário em 30/12/2026, antes da implementação.
+
+### D27. Traduções pelo `Commons.Translations` do Omarchy
+O Omarchy oferece aos plugins de terceiros `Commons.Translations` (`shell/Commons/Translations.qml`): catálogos JSON planos em `i18n/<código>.json`, fallback `pt-BR` → `pt` → `en` → chave, troca de idioma sem reiniciar e plurais CLDR com `tn()`. **Decisão:** usar esse mecanismo, sem solução própria no QML. Conferido no repositório do Omarchy: `Translations.qml`, `I18n.qml` e `Plural.js` são idênticos do 4.6.0 ao 4.6.3, então a versão mínima continua 4.6 (D17).
+
+### D28. O inglês é o idioma de origem
+O `en.json` é o último fallback do mecanismo, então precisa ser o catálogo completo e correto. O português atual vira `pt-BR.json`.
+
+### D29. Os modelos JS devolvem chave e argumentos; o QML traduz
+`Model.js` e `PanelModel.js` deixam de montar texto (`"há 3 dias"`, `" arquivos"`) e devolvem chave mais argumentos. Os modelos continuam puros e testáveis sem catálogo, e a tradução fica na apresentação. Preferido ao padrão interno do Omarchy de passar uma função `tr` aos modelos.
+
+### D30. O wrapper traduz as notificações com o mesmo catálogo, via `jq`
+O `omarchy-i18n` só lê o catálogo do Omarchy. O wrapper lê `~/.config/omarchy/language` e busca a chave em `i18n/<código>.json`, com o mesmo fallback do QML, usando o `jq`, que já é dependência (RNF4). O aviso de `jq` ausente fica em inglês fixo, porque sem `jq` não há catálogo. Notificações evitam plural: frases como "Arquivos varridos: %1" em vez de depender do `plural.jq` interno do Omarchy.
+
+### D31. Log bruto e mensagens de uso ficam em inglês
+Segue a orientação do Omarchy para plugins ("leave log and diagnostic output in English"). O que o usuário vê na barra, no painel e nas notificações é traduzido. Os erros do wrapper também, porque o painel mostra o stderr da ação (D21): pasta não encontrada, varredura em andamento, lock ocupado. Ficam em inglês o log bruto, o uso (`usage: ...`) e o aviso de `jq` ausente (D30).
+
+### D32. Os 50 idiomas do Omarchy, com tradução automática
+`en` e `pt-BR` são revisados à mão. Os outros 48 catálogos são gerados por tradução automática seguindo o "Translator brief" do Omarchy (marcas, comandos, caminhos e placeholders intactos; `pt` é português europeu). Testes conferem chaves, placeholders e formas de plural. O README avisa que essas traduções são automáticas e aceitam correções.
+
+### D33. Datas e números pelo idioma do Omarchy
+Datas com `Qt.locale(Commons.I18n.formatLocale)`, não `Qt.formatDateTime` nem `Qt.locale()` sem argumento, que seguem o `LANG` de quando o shell iniciou. Números com `Commons.I18n.formatNumber`, sem agrupamento de milhar (padrão do Omarchy), substituindo o separador `.` fixo de `PanelModel.formatFiles`.
+
+### D34. O manifest fica em inglês
+O Omarchy ainda não traduz nome, descrição nem rótulos do `schema` de plugins. Inglês é o idioma mais neutro para quem instala.

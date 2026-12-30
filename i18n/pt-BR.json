@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "varrendo…",
+  "pill.never": "nunca",
+  "pill.today": "hoje",
+  "pill.daysAgo": {
+    "one": "há %1 dia",
+    "many": "há %1 dias",
+    "other": "há %1 dias"
+  },
+  "hero.scanning": "Varrendo %1",
+  "hero.never": "Nenhuma varredura completa",
+  "hero.today": "Última varredura completa hoje",
+  "hero.daysAgo": {
+    "one": "Última varredura completa há %1 dia",
+    "many": "Última varredura completa há %1 dias",
+    "other": "Última varredura completa há %1 dias"
+  },
+  "tooltip.alert": "ClamAV: ameaça detectada, revise o alerta",
+  "tooltip.alertScanning": "ClamAV: ameaça detectada, revise o alerta (varrendo…)",
+  "tooltip.scanning": "ClamAV: varrendo…",
+  "tooltip.never": "ClamAV: nenhuma varredura completa",
+  "tooltip.today": "ClamAV: última varredura completa hoje",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: última varredura completa há %1 dia",
+    "many": "ClamAV: última varredura completa há %1 dias",
+    "other": "ClamAV: última varredura completa há %1 dias"
+  },
+  "panel.fullScan": "Varredura completa",
+  "panel.scanFolder": "Varrer pasta…",
+  "panel.cancel": "Cancelar",
+  "panel.folderPlaceholder": "Caminho da pasta, ex.: ~/Downloads",
+  "panel.recentScans": "Últimas varreduras",
+  "panel.noScans": "Nenhuma varredura registrada.",
+  "panel.commandFailed": "O comando falhou (código %1).",
+  "dependency.jq": "O jq não está instalado, e sem ele nenhuma varredura roda. Instale com: sudo pacman -S jq",
+  "dependency.clamav": "O ClamAV não está instalado. Instale com: sudo pacman -S clamav",
+  "dependency.clamd": "O clamd está parado: será usado o clamscan, bem mais lento. Ative com: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Ameaça detectada",
+  "alert.infectedFiles": {
+    "one": "%1 arquivo infectado",
+    "many": "%1 arquivos infectados",
+    "other": "%1 arquivos infectados"
+  },
+  "alert.more": "e mais %1",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Marcar como revisado",
+  "history.full": "Completa",
+  "history.folder": "Pasta",
+  "history.files": {
+    "one": "%1 arquivo",
+    "many": "%1 arquivos",
+    "other": "%1 arquivos"
+  },
+  "status.ok": "sem ameaças",
+  "status.infected": "infectado",
+  "status.infectedCount": {
+    "one": "%1 infectado",
+    "many": "%1 infectados",
+    "other": "%1 infectados"
+  },
+  "status.error": "erro",
+  "status.cancelled": "cancelada",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Já existe uma varredura em andamento.",
+  "notify.cancelled": "Varredura cancelada",
+  "notify.done": "Varredura concluída",
+  "notify.doneBody": "Arquivos varridos: %1. Nenhuma ameaça encontrada. Duração: %2.",
+  "notify.unread": "Arquivos que não puderam ser lidos: %1.",
+  "notify.fallback": "O clamd estava parado, então foi usado o clamscan.",
+  "notify.threat": "Ameaça detectada",
+  "notify.threatBody": "Arquivos infectados: %1. Log: %2",
+  "notify.failed": "Falha na varredura",
+  "notify.failedBody": "Veja o log: %1",
+  "error.alreadyRunning": "já existe uma varredura em andamento (unidade %1); aguarde ou use 'clamav-scan cancel'",
+  "error.folderNotFound": "pasta não encontrada: '%1'; informe um diretório existente",
+  "error.lockHeld": "outra varredura segura o lock %1; aguarde ela terminar",
+  "error.noScan": "nenhuma varredura em andamento"
+}
