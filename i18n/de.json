@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "scannt…",
+  "pill.never": "nie",
+  "pill.today": "heute",
+  "pill.daysAgo": {
+    "one": "vor %1 Tag",
+    "other": "vor %1 Tagen"
+  },
+  "hero.scanning": "Scanne %1",
+  "hero.never": "Noch kein vollständiger Scan",
+  "hero.today": "Letzter vollständiger Scan heute",
+  "hero.daysAgo": {
+    "one": "Letzter vollständiger Scan vor %1 Tag",
+    "other": "Letzter vollständiger Scan vor %1 Tagen"
+  },
+  "tooltip.alert": "ClamAV: Bedrohung gefunden, Warnung prüfen",
+  "tooltip.alertScanning": "ClamAV: Bedrohung gefunden, Warnung prüfen (scannt…)",
+  "tooltip.scanning": "ClamAV: scannt…",
+  "tooltip.never": "ClamAV: noch kein vollständiger Scan",
+  "tooltip.today": "ClamAV: letzter vollständiger Scan heute",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: letzter vollständiger Scan vor %1 Tag",
+    "other": "ClamAV: letzter vollständiger Scan vor %1 Tagen"
+  },
+  "panel.fullScan": "Vollständiger Scan",
+  "panel.scanFolder": "Ordner scannen…",
+  "panel.cancel": "Abbrechen",
+  "panel.folderPlaceholder": "Ordnerpfad, z. B. ~/Downloads",
+  "panel.recentScans": "Letzte Scans",
+  "panel.noScans": "Noch keine Scans aufgezeichnet.",
+  "panel.commandFailed": "Der Befehl ist fehlgeschlagen (Exit-Code %1).",
+  "dependency.jq": "jq ist nicht installiert, und ohne jq kann kein Scan laufen. Installieren mit: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV ist nicht installiert. Installieren mit: sudo pacman -S clamav",
+  "dependency.clamd": "clamd ist gestoppt, daher wird das viel langsamere clamscan verwendet. Aktivieren mit: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Bedrohung gefunden",
+  "alert.infectedFiles": {
+    "one": "%1 infizierte Datei",
+    "other": "%1 infizierte Dateien"
+  },
+  "alert.more": "und %1 weitere",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Als geprüft markieren",
+  "history.full": "Vollständig",
+  "history.folder": "Ordner",
+  "history.files": {
+    "one": "%1 Datei",
+    "other": "%1 Dateien"
+  },
+  "status.ok": "sauber",
+  "status.infected": "infiziert",
+  "status.infectedCount": {
+    "one": "%1 infiziert",
+    "other": "%1 infiziert"
+  },
+  "status.error": "Fehler",
+  "status.cancelled": "abgebrochen",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Es läuft bereits ein Scan.",
+  "notify.cancelled": "Scan abgebrochen",
+  "notify.done": "Scan abgeschlossen",
+  "notify.doneBody": "Gescannte Dateien: %1. Keine Bedrohungen gefunden. Dauer: %2.",
+  "notify.unread": "Dateien, die nicht gelesen werden konnten: %1.",
+  "notify.fallback": "clamd war gestoppt, daher wurde clamscan verwendet.",
+  "notify.threat": "Bedrohung gefunden",
+  "notify.threatBody": "Infizierte Dateien: %1. Log: %2",
+  "notify.failed": "Scan fehlgeschlagen",
+  "notify.failedBody": "Siehe Log: %1",
+  "error.alreadyRunning": "es läuft bereits ein Scan (Unit %1); warten oder 'clamav-scan cancel' verwenden",
+  "error.folderNotFound": "Ordner nicht gefunden: '%1'; einen vorhandenen Ordner angeben",
+  "error.lockHeld": "ein anderer Scan hält die Sperre %1; warten, bis er fertig ist",
+  "error.noScan": "kein Scan aktiv"
+}

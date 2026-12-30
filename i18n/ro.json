@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "scanare…",
+  "pill.never": "niciodată",
+  "pill.today": "azi",
+  "pill.daysAgo": {
+    "one": "acum %1 zi",
+    "few": "acum %1 zile",
+    "other": "acum %1 de zile"
+  },
+  "hero.scanning": "Se scanează %1",
+  "hero.never": "Nicio scanare completă încă",
+  "hero.today": "Ultima scanare completă: azi",
+  "hero.daysAgo": {
+    "one": "Ultima scanare completă: acum %1 zi",
+    "few": "Ultima scanare completă: acum %1 zile",
+    "other": "Ultima scanare completă: acum %1 de zile"
+  },
+  "tooltip.alert": "ClamAV: amenințare detectată, verificați alerta",
+  "tooltip.alertScanning": "ClamAV: amenințare detectată, verificați alerta (scanare…)",
+  "tooltip.scanning": "ClamAV: scanare…",
+  "tooltip.never": "ClamAV: nicio scanare completă încă",
+  "tooltip.today": "ClamAV: ultima scanare completă azi",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: ultima scanare completă acum %1 zi",
+    "few": "ClamAV: ultima scanare completă acum %1 zile",
+    "other": "ClamAV: ultima scanare completă acum %1 de zile"
+  },
+  "panel.fullScan": "Scanare completă",
+  "panel.scanFolder": "Scanează dosarul…",
+  "panel.cancel": "Anulează",
+  "panel.folderPlaceholder": "Calea dosarului, de ex. ~/Downloads",
+  "panel.recentScans": "Scanări recente",
+  "panel.noScans": "Nicio scanare înregistrată încă.",
+  "panel.commandFailed": "Comanda a eșuat (cod de ieșire %1).",
+  "dependency.jq": "jq nu este instalat și fără el nu poate rula nicio scanare. Instalați-l cu: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV nu este instalat. Instalați-l cu: sudo pacman -S clamav",
+  "dependency.clamd": "clamd este oprit, așa că va fi folosit clamscan, mult mai lent. Activați-l cu: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Amenințare detectată",
+  "alert.infectedFiles": {
+    "one": "%1 fișier infectat",
+    "few": "%1 fișiere infectate",
+    "other": "%1 de fișiere infectate"
+  },
+  "alert.more": "și încă %1",
+  "alert.log": "Jurnal: %1",
+  "alert.markReviewed": "Marchează ca verificat",
+  "history.full": "Completă",
+  "history.folder": "Dosar",
+  "history.files": {
+    "one": "%1 fișier",
+    "few": "%1 fișiere",
+    "other": "%1 de fișiere"
+  },
+  "status.ok": "curată",
+  "status.infected": "infectată",
+  "status.infectedCount": {
+    "one": "infectate: %1",
+    "few": "infectate: %1",
+    "other": "infectate: %1"
+  },
+  "status.error": "eroare",
+  "status.cancelled": "anulată",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "O scanare rulează deja.",
+  "notify.cancelled": "Scanare anulată",
+  "notify.done": "Scanare finalizată",
+  "notify.doneBody": "Fișiere scanate: %1. Nu s-au găsit amenințări. Durată: %2.",
+  "notify.unread": "Fișiere care nu au putut fi citite: %1.",
+  "notify.fallback": "clamd era oprit, așa că s-a folosit clamscan.",
+  "notify.threat": "Amenințare detectată",
+  "notify.threatBody": "Fișiere infectate: %1. Jurnal: %2",
+  "notify.failed": "Scanarea a eșuat",
+  "notify.failedBody": "Vedeți jurnalul: %1",
+  "error.alreadyRunning": "o scanare rulează deja (unitatea %1); așteptați sau folosiți 'clamav-scan cancel'",
+  "error.folderNotFound": "dosarul nu a fost găsit: '%1'; indicați un dosar existent",
+  "error.lockHeld": "altă scanare deține blocarea %1; așteptați să se termine",
+  "error.noScan": "nicio scanare în curs"
+}

@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "skannar…",
+  "pill.never": "aldrei",
+  "pill.today": "í dag",
+  "pill.daysAgo": {
+    "one": "fyrir %1 degi",
+    "other": "fyrir %1 dögum"
+  },
+  "hero.scanning": "Skannar %1",
+  "hero.never": "Engin full skönnun enn",
+  "hero.today": "Síðasta fulla skönnun í dag",
+  "hero.daysAgo": {
+    "one": "Síðasta fulla skönnun fyrir %1 degi",
+    "other": "Síðasta fulla skönnun fyrir %1 dögum"
+  },
+  "tooltip.alert": "ClamAV: ógn fannst, farðu yfir viðvörunina",
+  "tooltip.alertScanning": "ClamAV: ógn fannst, farðu yfir viðvörunina (skannar…)",
+  "tooltip.scanning": "ClamAV: skannar…",
+  "tooltip.never": "ClamAV: engin full skönnun enn",
+  "tooltip.today": "ClamAV: síðasta fulla skönnun í dag",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: síðasta fulla skönnun fyrir %1 degi",
+    "other": "ClamAV: síðasta fulla skönnun fyrir %1 dögum"
+  },
+  "panel.fullScan": "Full skönnun",
+  "panel.scanFolder": "Skanna möppu…",
+  "panel.cancel": "Hætta við",
+  "panel.folderPlaceholder": "Slóð möppu, t.d. ~/Downloads",
+  "panel.recentScans": "Nýlegar skannanir",
+  "panel.noScans": "Engar skannanir skráðar enn.",
+  "panel.commandFailed": "Skipunin mistókst (villukóði %1).",
+  "dependency.jq": "jq er ekki uppsett og engin skönnun getur keyrt án þess. Settu það upp með: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV er ekki uppsett. Settu það upp með: sudo pacman -S clamav",
+  "dependency.clamd": "clamd er stöðvað, svo hið mun hægara clamscan verður notað. Virkjaðu það með: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Ógn fannst",
+  "alert.infectedFiles": {
+    "one": "%1 sýkt skrá",
+    "other": "%1 sýktar skrár"
+  },
+  "alert.more": "og %1 í viðbót",
+  "alert.log": "Annáll: %1",
+  "alert.markReviewed": "Merkja sem yfirfarið",
+  "history.full": "Full",
+  "history.folder": "Mappa",
+  "history.files": {
+    "one": "%1 skrá",
+    "other": "%1 skrár"
+  },
+  "status.ok": "hrein",
+  "status.infected": "sýkt",
+  "status.infectedCount": {
+    "one": "%1 sýkt",
+    "other": "%1 sýktar"
+  },
+  "status.error": "villa",
+  "status.cancelled": "hætt við",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Skönnun er þegar í gangi.",
+  "notify.cancelled": "Hætt við skönnun",
+  "notify.done": "Skönnun lokið",
+  "notify.doneBody": "Skannaðar skrár: %1. Engar ógnir fundust. Tími: %2.",
+  "notify.unread": "Skrár sem ekki var hægt að lesa: %1.",
+  "notify.fallback": "clamd var stöðvað, svo clamscan var notað.",
+  "notify.threat": "Ógn fannst",
+  "notify.threatBody": "Sýktar skrár: %1. Annáll: %2",
+  "notify.failed": "Skönnun mistókst",
+  "notify.failedBody": "Sjá annál: %1",
+  "error.alreadyRunning": "skönnun er þegar í gangi (eining %1); bíddu eða notaðu 'clamav-scan cancel'",
+  "error.folderNotFound": "mappa fannst ekki: '%1'; tilgreindu möppu sem er til",
+  "error.lockHeld": "önnur skönnun heldur læsingunni %1; bíddu þar til henni lýkur",
+  "error.noScan": "engin skönnun í gangi"
+}

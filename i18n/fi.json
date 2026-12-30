@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "tarkistetaan…",
+  "pill.never": "ei koskaan",
+  "pill.today": "tänään",
+  "pill.daysAgo": {
+    "one": "%1 päivä sitten",
+    "other": "%1 päivää sitten"
+  },
+  "hero.scanning": "Tarkistetaan %1",
+  "hero.never": "Ei vielä täyttä tarkistusta",
+  "hero.today": "Viimeisin täysi tarkistus tänään",
+  "hero.daysAgo": {
+    "one": "Viimeisin täysi tarkistus %1 päivä sitten",
+    "other": "Viimeisin täysi tarkistus %1 päivää sitten"
+  },
+  "tooltip.alert": "ClamAV: uhka havaittu, tarkista hälytys",
+  "tooltip.alertScanning": "ClamAV: uhka havaittu, tarkista hälytys (tarkistetaan…)",
+  "tooltip.scanning": "ClamAV: tarkistetaan…",
+  "tooltip.never": "ClamAV: ei vielä täyttä tarkistusta",
+  "tooltip.today": "ClamAV: viimeisin täysi tarkistus tänään",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: viimeisin täysi tarkistus %1 päivä sitten",
+    "other": "ClamAV: viimeisin täysi tarkistus %1 päivää sitten"
+  },
+  "panel.fullScan": "Täysi tarkistus",
+  "panel.scanFolder": "Tarkista kansio…",
+  "panel.cancel": "Peruuta",
+  "panel.folderPlaceholder": "Kansion polku, esim. ~/Downloads",
+  "panel.recentScans": "Viimeisimmät tarkistukset",
+  "panel.noScans": "Tarkistuksia ei ole vielä kirjattu.",
+  "panel.commandFailed": "Komento epäonnistui (paluukoodi %1).",
+  "dependency.jq": "jq ei ole asennettu, eikä mikään tarkistus voi toimia ilman sitä. Asenna se komennolla: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV ei ole asennettu. Asenna se komennolla: sudo pacman -S clamav",
+  "dependency.clamd": "clamd on pysäytetty, joten käytetään paljon hitaampaa clamscania. Ota se käyttöön komennolla: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Uhka havaittu",
+  "alert.infectedFiles": {
+    "one": "%1 saastunut tiedosto",
+    "other": "%1 saastunutta tiedostoa"
+  },
+  "alert.more": "ja %1 muuta",
+  "alert.log": "Loki: %1",
+  "alert.markReviewed": "Merkitse tarkistetuksi",
+  "history.full": "Täysi",
+  "history.folder": "Kansio",
+  "history.files": {
+    "one": "%1 tiedosto",
+    "other": "%1 tiedostoa"
+  },
+  "status.ok": "puhdas",
+  "status.infected": "saastunut",
+  "status.infectedCount": {
+    "one": "%1 saastunut",
+    "other": "%1 saastunutta"
+  },
+  "status.error": "virhe",
+  "status.cancelled": "peruttu",
+  "duration.hours": "%1 h %2 min",
+  "duration.minutes": "%1 min %2 s",
+  "duration.seconds": "%1 s",
+  "notify.alreadyRunning": "Tarkistus on jo käynnissä.",
+  "notify.cancelled": "Tarkistus peruttu",
+  "notify.done": "Tarkistus valmis",
+  "notify.doneBody": "Tarkistettuja tiedostoja: %1. Uhkia ei löytynyt. Kesto: %2.",
+  "notify.unread": "Tiedostoja, joita ei voitu lukea: %1.",
+  "notify.fallback": "clamd oli pysäytetty, joten käytettiin clamscania.",
+  "notify.threat": "Uhka havaittu",
+  "notify.threatBody": "Saastuneita tiedostoja: %1. Loki: %2",
+  "notify.failed": "Tarkistus epäonnistui",
+  "notify.failedBody": "Katso loki: %1",
+  "error.alreadyRunning": "tarkistus on jo käynnissä (yksikkö %1); odota tai käytä komentoa 'clamav-scan cancel'",
+  "error.folderNotFound": "kansiota ei löytynyt: '%1'; anna olemassa oleva kansio",
+  "error.lockHeld": "toinen tarkistus pitää lukkoa %1; odota, että se valmistuu",
+  "error.noScan": "mikään tarkistus ei ole käynnissä"
+}

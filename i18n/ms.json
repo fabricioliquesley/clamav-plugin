@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "mengimbas…",
+  "pill.never": "tidak pernah",
+  "pill.today": "hari ini",
+  "pill.daysAgo": {
+    "other": "%1 hari lalu"
+  },
+  "hero.scanning": "Mengimbas %1",
+  "hero.never": "Belum ada imbasan penuh",
+  "hero.today": "Imbasan penuh terakhir hari ini",
+  "hero.daysAgo": {
+    "other": "Imbasan penuh terakhir %1 hari lalu"
+  },
+  "tooltip.alert": "ClamAV: ancaman dikesan, semak amaran",
+  "tooltip.alertScanning": "ClamAV: ancaman dikesan, semak amaran (mengimbas…)",
+  "tooltip.scanning": "ClamAV: mengimbas…",
+  "tooltip.never": "ClamAV: belum ada imbasan penuh",
+  "tooltip.today": "ClamAV: imbasan penuh terakhir hari ini",
+  "tooltip.daysAgo": {
+    "other": "ClamAV: imbasan penuh terakhir %1 hari lalu"
+  },
+  "panel.fullScan": "Imbasan penuh",
+  "panel.scanFolder": "Imbas folder…",
+  "panel.cancel": "Batal",
+  "panel.folderPlaceholder": "Laluan folder, cth. ~/Downloads",
+  "panel.recentScans": "Imbasan terkini",
+  "panel.noScans": "Belum ada imbasan yang direkodkan.",
+  "panel.commandFailed": "Arahan gagal (kod keluar %1).",
+  "dependency.jq": "jq tidak dipasang, dan tanpanya tiada imbasan boleh dijalankan. Pasang dengan: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV tidak dipasang. Pasang dengan: sudo pacman -S clamav",
+  "dependency.clamd": "clamd dihentikan, jadi clamscan yang jauh lebih perlahan akan digunakan. Dayakan dengan: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Ancaman dikesan",
+  "alert.infectedFiles": {
+    "other": "%1 fail dijangkiti"
+  },
+  "alert.more": "dan %1 lagi",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Tandakan sebagai disemak",
+  "history.full": "Penuh",
+  "history.folder": "Folder",
+  "history.files": {
+    "other": "%1 fail"
+  },
+  "status.ok": "bersih",
+  "status.infected": "dijangkiti",
+  "status.infectedCount": {
+    "other": "%1 dijangkiti"
+  },
+  "status.error": "ralat",
+  "status.cancelled": "dibatalkan",
+  "duration.hours": "%1 j %2 min",
+  "duration.minutes": "%1 min %2 s",
+  "duration.seconds": "%1 s",
+  "notify.alreadyRunning": "Imbasan sedang berjalan.",
+  "notify.cancelled": "Imbasan dibatalkan",
+  "notify.done": "Imbasan selesai",
+  "notify.doneBody": "Fail diimbas: %1. Tiada ancaman ditemui. Tempoh: %2.",
+  "notify.unread": "Fail yang tidak dapat dibaca: %1.",
+  "notify.fallback": "clamd dihentikan, jadi clamscan digunakan.",
+  "notify.threat": "Ancaman dikesan",
+  "notify.threatBody": "Fail dijangkiti: %1. Log: %2",
+  "notify.failed": "Imbasan gagal",
+  "notify.failedBody": "Lihat log: %1",
+  "error.alreadyRunning": "imbasan sedang berjalan (unit %1); tunggu atau gunakan 'clamav-scan cancel'",
+  "error.folderNotFound": "folder tidak dijumpai: '%1'; masukkan folder yang wujud",
+  "error.lockHeld": "imbasan lain memegang kunci %1; tunggu sehingga ia selesai",
+  "error.noScan": "tiada imbasan sedang berjalan"
+}

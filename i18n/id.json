@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "memindai…",
+  "pill.never": "tidak pernah",
+  "pill.today": "hari ini",
+  "pill.daysAgo": {
+    "other": "%1 hari lalu"
+  },
+  "hero.scanning": "Memindai %1",
+  "hero.never": "Belum ada pemindaian penuh",
+  "hero.today": "Pemindaian penuh terakhir hari ini",
+  "hero.daysAgo": {
+    "other": "Pemindaian penuh terakhir %1 hari lalu"
+  },
+  "tooltip.alert": "ClamAV: ancaman terdeteksi, tinjau peringatannya",
+  "tooltip.alertScanning": "ClamAV: ancaman terdeteksi, tinjau peringatannya (memindai…)",
+  "tooltip.scanning": "ClamAV: memindai…",
+  "tooltip.never": "ClamAV: belum ada pemindaian penuh",
+  "tooltip.today": "ClamAV: pemindaian penuh terakhir hari ini",
+  "tooltip.daysAgo": {
+    "other": "ClamAV: pemindaian penuh terakhir %1 hari lalu"
+  },
+  "panel.fullScan": "Pemindaian penuh",
+  "panel.scanFolder": "Pindai folder…",
+  "panel.cancel": "Batal",
+  "panel.folderPlaceholder": "Jalur folder, mis. ~/Downloads",
+  "panel.recentScans": "Pemindaian terbaru",
+  "panel.noScans": "Belum ada pemindaian yang tercatat.",
+  "panel.commandFailed": "Perintah gagal (kode keluar %1).",
+  "dependency.jq": "jq tidak terpasang, dan tanpanya tidak ada pemindaian yang bisa berjalan. Pasang dengan: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV tidak terpasang. Pasang dengan: sudo pacman -S clamav",
+  "dependency.clamd": "clamd berhenti, jadi clamscan yang jauh lebih lambat akan digunakan. Aktifkan dengan: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Ancaman terdeteksi",
+  "alert.infectedFiles": {
+    "other": "%1 file terinfeksi"
+  },
+  "alert.more": "dan %1 lainnya",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Tandai sudah ditinjau",
+  "history.full": "Penuh",
+  "history.folder": "Folder",
+  "history.files": {
+    "other": "%1 file"
+  },
+  "status.ok": "bersih",
+  "status.infected": "terinfeksi",
+  "status.infectedCount": {
+    "other": "%1 terinfeksi"
+  },
+  "status.error": "galat",
+  "status.cancelled": "dibatalkan",
+  "duration.hours": "%1 j %2 mnt",
+  "duration.minutes": "%1 mnt %2 dtk",
+  "duration.seconds": "%1 dtk",
+  "notify.alreadyRunning": "Pemindaian sudah berjalan.",
+  "notify.cancelled": "Pemindaian dibatalkan",
+  "notify.done": "Pemindaian selesai",
+  "notify.doneBody": "File dipindai: %1. Tidak ada ancaman ditemukan. Durasi: %2.",
+  "notify.unread": "File yang tidak dapat dibaca: %1.",
+  "notify.fallback": "clamd berhenti, jadi clamscan yang digunakan.",
+  "notify.threat": "Ancaman terdeteksi",
+  "notify.threatBody": "File terinfeksi: %1. Log: %2",
+  "notify.failed": "Pemindaian gagal",
+  "notify.failedBody": "Lihat log: %1",
+  "error.alreadyRunning": "pemindaian sudah berjalan (unit %1); tunggu atau gunakan 'clamav-scan cancel'",
+  "error.folderNotFound": "folder tidak ditemukan: '%1'; masukkan folder yang ada",
+  "error.lockHeld": "pemindaian lain memegang kunci %1; tunggu hingga selesai",
+  "error.noScan": "tidak ada pemindaian yang berjalan"
+}

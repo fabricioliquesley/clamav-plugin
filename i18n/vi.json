@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "đang quét…",
+  "pill.never": "chưa bao giờ",
+  "pill.today": "hôm nay",
+  "pill.daysAgo": {
+    "other": "%1 ngày trước"
+  },
+  "hero.scanning": "Đang quét %1",
+  "hero.never": "Chưa có lần quét toàn bộ nào",
+  "hero.today": "Lần quét toàn bộ gần nhất: hôm nay",
+  "hero.daysAgo": {
+    "other": "Lần quét toàn bộ gần nhất: %1 ngày trước"
+  },
+  "tooltip.alert": "ClamAV: phát hiện mối đe dọa, hãy xem cảnh báo",
+  "tooltip.alertScanning": "ClamAV: phát hiện mối đe dọa, hãy xem cảnh báo (đang quét…)",
+  "tooltip.scanning": "ClamAV: đang quét…",
+  "tooltip.never": "ClamAV: chưa có lần quét toàn bộ nào",
+  "tooltip.today": "ClamAV: lần quét toàn bộ gần nhất hôm nay",
+  "tooltip.daysAgo": {
+    "other": "ClamAV: lần quét toàn bộ gần nhất %1 ngày trước"
+  },
+  "panel.fullScan": "Quét toàn bộ",
+  "panel.scanFolder": "Quét thư mục…",
+  "panel.cancel": "Hủy",
+  "panel.folderPlaceholder": "Đường dẫn thư mục, ví dụ ~/Downloads",
+  "panel.recentScans": "Lần quét gần đây",
+  "panel.noScans": "Chưa có lần quét nào được ghi lại.",
+  "panel.commandFailed": "Lệnh thất bại (mã thoát %1).",
+  "dependency.jq": "jq chưa được cài đặt, và không có nó thì không lần quét nào chạy được. Cài đặt bằng: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV chưa được cài đặt. Cài đặt bằng: sudo pacman -S clamav",
+  "dependency.clamd": "clamd đang dừng, nên sẽ dùng clamscan chậm hơn nhiều. Bật nó bằng: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Phát hiện mối đe dọa",
+  "alert.infectedFiles": {
+    "other": "%1 tệp bị nhiễm"
+  },
+  "alert.more": "và %1 tệp khác",
+  "alert.log": "Nhật ký: %1",
+  "alert.markReviewed": "Đánh dấu đã xem",
+  "history.full": "Toàn bộ",
+  "history.folder": "Thư mục",
+  "history.files": {
+    "other": "%1 tệp"
+  },
+  "status.ok": "sạch",
+  "status.infected": "bị nhiễm",
+  "status.infectedCount": {
+    "other": "%1 bị nhiễm"
+  },
+  "status.error": "lỗi",
+  "status.cancelled": "đã hủy",
+  "duration.hours": "%1 giờ %2 phút",
+  "duration.minutes": "%1 phút %2 giây",
+  "duration.seconds": "%1 giây",
+  "notify.alreadyRunning": "Đã có một lần quét đang chạy.",
+  "notify.cancelled": "Đã hủy quét",
+  "notify.done": "Quét xong",
+  "notify.doneBody": "Số tệp đã quét: %1. Không tìm thấy mối đe dọa. Thời gian: %2.",
+  "notify.unread": "Tệp không đọc được: %1.",
+  "notify.fallback": "clamd đã dừng, nên đã dùng clamscan.",
+  "notify.threat": "Phát hiện mối đe dọa",
+  "notify.threatBody": "Tệp bị nhiễm: %1. Nhật ký: %2",
+  "notify.failed": "Quét thất bại",
+  "notify.failedBody": "Xem nhật ký: %1",
+  "error.alreadyRunning": "đã có một lần quét đang chạy (unit %1); hãy chờ hoặc dùng 'clamav-scan cancel'",
+  "error.folderNotFound": "không tìm thấy thư mục: '%1'; hãy nhập một thư mục có sẵn",
+  "error.lockHeld": "một lần quét khác đang giữ khóa %1; hãy chờ nó kết thúc",
+  "error.noScan": "không có lần quét nào đang chạy"
+}

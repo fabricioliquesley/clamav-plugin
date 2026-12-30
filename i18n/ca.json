@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "analitzant…",
+  "pill.never": "mai",
+  "pill.today": "avui",
+  "pill.daysAgo": {
+    "one": "fa %1 dia",
+    "many": "fa %1 dies",
+    "other": "fa %1 dies"
+  },
+  "hero.scanning": "Analitzant %1",
+  "hero.never": "Encara no hi ha cap anàlisi completa",
+  "hero.today": "Última anàlisi completa avui",
+  "hero.daysAgo": {
+    "one": "Última anàlisi completa fa %1 dia",
+    "many": "Última anàlisi completa fa %1 dies",
+    "other": "Última anàlisi completa fa %1 dies"
+  },
+  "tooltip.alert": "ClamAV: amenaça detectada, revisa l’alerta",
+  "tooltip.alertScanning": "ClamAV: amenaça detectada, revisa l’alerta (analitzant…)",
+  "tooltip.scanning": "ClamAV: analitzant…",
+  "tooltip.never": "ClamAV: encara no hi ha cap anàlisi completa",
+  "tooltip.today": "ClamAV: última anàlisi completa avui",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: última anàlisi completa fa %1 dia",
+    "many": "ClamAV: última anàlisi completa fa %1 dies",
+    "other": "ClamAV: última anàlisi completa fa %1 dies"
+  },
+  "panel.fullScan": "Anàlisi completa",
+  "panel.scanFolder": "Analitza una carpeta…",
+  "panel.cancel": "Cancel·la",
+  "panel.folderPlaceholder": "Camí de la carpeta, p. ex. ~/Downloads",
+  "panel.recentScans": "Anàlisis recents",
+  "panel.noScans": "Encara no hi ha anàlisis registrades.",
+  "panel.commandFailed": "L’ordre ha fallat (codi de sortida %1).",
+  "dependency.jq": "jq no està instal·lat i sense ell no es pot executar cap anàlisi. Instal·la’l amb: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV no està instal·lat. Instal·la’l amb: sudo pacman -S clamav",
+  "dependency.clamd": "clamd està aturat, així que es farà servir clamscan, molt més lent. Activa’l amb: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "Amenaça detectada",
+  "alert.infectedFiles": {
+    "one": "%1 fitxer infectat",
+    "many": "%1 fitxers infectats",
+    "other": "%1 fitxers infectats"
+  },
+  "alert.more": "i %1 més",
+  "alert.log": "Registre: %1",
+  "alert.markReviewed": "Marca com a revisat",
+  "history.full": "Completa",
+  "history.folder": "Carpeta",
+  "history.files": {
+    "one": "%1 fitxer",
+    "many": "%1 fitxers",
+    "other": "%1 fitxers"
+  },
+  "status.ok": "sense amenaces",
+  "status.infected": "infectada",
+  "status.infectedCount": {
+    "one": "%1 infectat",
+    "many": "%1 infectats",
+    "other": "%1 infectats"
+  },
+  "status.error": "error",
+  "status.cancelled": "cancel·lada",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "Ja hi ha una anàlisi en curs.",
+  "notify.cancelled": "Anàlisi cancel·lada",
+  "notify.done": "Anàlisi acabada",
+  "notify.doneBody": "Fitxers analitzats: %1. No s’ha trobat cap amenaça. Durada: %2.",
+  "notify.unread": "Fitxers que no s’han pogut llegir: %1.",
+  "notify.fallback": "clamd estava aturat, així que s’ha fet servir clamscan.",
+  "notify.threat": "Amenaça detectada",
+  "notify.threatBody": "Fitxers infectats: %1. Registre: %2",
+  "notify.failed": "L’anàlisi ha fallat",
+  "notify.failedBody": "Consulta el registre: %1",
+  "error.alreadyRunning": "ja hi ha una anàlisi en curs (unitat %1); espera o fes servir 'clamav-scan cancel'",
+  "error.folderNotFound": "no s’ha trobat la carpeta: '%1'; indica una carpeta existent",
+  "error.lockHeld": "una altra anàlisi té el bloqueig %1; espera que acabi",
+  "error.noScan": "no hi ha cap anàlisi en curs"
+}

@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "검사 중…",
+  "pill.never": "기록 없음",
+  "pill.today": "오늘",
+  "pill.daysAgo": {
+    "other": "%1일 전"
+  },
+  "hero.scanning": "%1 검사 중",
+  "hero.never": "아직 전체 검사가 없습니다",
+  "hero.today": "마지막 전체 검사: 오늘",
+  "hero.daysAgo": {
+    "other": "마지막 전체 검사: %1일 전"
+  },
+  "tooltip.alert": "ClamAV: 위협이 감지되었습니다. 알림을 확인하세요",
+  "tooltip.alertScanning": "ClamAV: 위협이 감지되었습니다. 알림을 확인하세요 (검사 중…)",
+  "tooltip.scanning": "ClamAV: 검사 중…",
+  "tooltip.never": "ClamAV: 아직 전체 검사가 없습니다",
+  "tooltip.today": "ClamAV: 마지막 전체 검사 오늘",
+  "tooltip.daysAgo": {
+    "other": "ClamAV: 마지막 전체 검사 %1일 전"
+  },
+  "panel.fullScan": "전체 검사",
+  "panel.scanFolder": "폴더 검사…",
+  "panel.cancel": "취소",
+  "panel.folderPlaceholder": "폴더 경로, 예: ~/Downloads",
+  "panel.recentScans": "최근 검사",
+  "panel.noScans": "기록된 검사가 아직 없습니다.",
+  "panel.commandFailed": "명령이 실패했습니다(종료 코드 %1).",
+  "dependency.jq": "jq가 설치되어 있지 않아 검사를 실행할 수 없습니다. 다음으로 설치하세요: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV가 설치되어 있지 않습니다. 다음으로 설치하세요: sudo pacman -S clamav",
+  "dependency.clamd": "clamd가 중지되어 훨씬 느린 clamscan을 사용합니다. 다음으로 활성화하세요: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "위협 감지",
+  "alert.infectedFiles": {
+    "other": "감염된 파일 %1개"
+  },
+  "alert.more": "외 %1개",
+  "alert.log": "로그: %1",
+  "alert.markReviewed": "확인함으로 표시",
+  "history.full": "전체",
+  "history.folder": "폴더",
+  "history.files": {
+    "other": "파일 %1개"
+  },
+  "status.ok": "이상 없음",
+  "status.infected": "감염",
+  "status.infectedCount": {
+    "other": "%1개 감염"
+  },
+  "status.error": "오류",
+  "status.cancelled": "취소됨",
+  "duration.hours": "%1시간 %2분",
+  "duration.minutes": "%1분 %2초",
+  "duration.seconds": "%1초",
+  "notify.alreadyRunning": "이미 검사가 실행 중입니다.",
+  "notify.cancelled": "검사 취소됨",
+  "notify.done": "검사 완료",
+  "notify.doneBody": "검사한 파일: %1개. 위협이 발견되지 않았습니다. 소요 시간: %2.",
+  "notify.unread": "읽을 수 없었던 파일: %1개.",
+  "notify.fallback": "clamd가 중지되어 있어 clamscan을 사용했습니다.",
+  "notify.threat": "위협 감지",
+  "notify.threatBody": "감염된 파일: %1개. 로그: %2",
+  "notify.failed": "검사 실패",
+  "notify.failedBody": "로그를 확인하세요: %1",
+  "error.alreadyRunning": "이미 검사가 실행 중입니다(유닛 %1). 기다리거나 'clamav-scan cancel'을 사용하세요",
+  "error.folderNotFound": "폴더를 찾을 수 없습니다: '%1'. 존재하는 폴더를 입력하세요",
+  "error.lockHeld": "다른 검사가 잠금 %1을(를) 보유하고 있습니다. 끝날 때까지 기다리세요",
+  "error.noScan": "실행 중인 검사가 없습니다"
+}

@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "扫描中…",
+  "pill.never": "从未",
+  "pill.today": "今天",
+  "pill.daysAgo": {
+    "other": "%1 天前"
+  },
+  "hero.scanning": "正在扫描 %1",
+  "hero.never": "尚未进行完整扫描",
+  "hero.today": "上次完整扫描：今天",
+  "hero.daysAgo": {
+    "other": "上次完整扫描：%1 天前"
+  },
+  "tooltip.alert": "ClamAV：检测到威胁，请查看警报",
+  "tooltip.alertScanning": "ClamAV：检测到威胁，请查看警报（扫描中…）",
+  "tooltip.scanning": "ClamAV：扫描中…",
+  "tooltip.never": "ClamAV：尚未进行完整扫描",
+  "tooltip.today": "ClamAV：上次完整扫描是今天",
+  "tooltip.daysAgo": {
+    "other": "ClamAV：上次完整扫描是 %1 天前"
+  },
+  "panel.fullScan": "完整扫描",
+  "panel.scanFolder": "扫描文件夹…",
+  "panel.cancel": "取消",
+  "panel.folderPlaceholder": "文件夹路径，例如 ~/Downloads",
+  "panel.recentScans": "最近的扫描",
+  "panel.noScans": "尚无扫描记录。",
+  "panel.commandFailed": "命令失败（退出代码 %1）。",
+  "dependency.jq": "未安装 jq，没有它无法运行任何扫描。安装命令：sudo pacman -S jq",
+  "dependency.clamav": "未安装 ClamAV。安装命令：sudo pacman -S clamav",
+  "dependency.clamd": "clamd 已停止，将使用慢得多的 clamscan。启用命令：sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "检测到威胁",
+  "alert.infectedFiles": {
+    "other": "%1 个受感染文件"
+  },
+  "alert.more": "另有 %1 个",
+  "alert.log": "日志：%1",
+  "alert.markReviewed": "标记为已查看",
+  "history.full": "完整",
+  "history.folder": "文件夹",
+  "history.files": {
+    "other": "%1 个文件"
+  },
+  "status.ok": "无威胁",
+  "status.infected": "已感染",
+  "status.infectedCount": {
+    "other": "%1 个感染"
+  },
+  "status.error": "错误",
+  "status.cancelled": "已取消",
+  "duration.hours": "%1 小时 %2 分",
+  "duration.minutes": "%1 分 %2 秒",
+  "duration.seconds": "%1 秒",
+  "notify.alreadyRunning": "已有扫描正在运行。",
+  "notify.cancelled": "扫描已取消",
+  "notify.done": "扫描完成",
+  "notify.doneBody": "已扫描文件：%1。未发现威胁。耗时：%2。",
+  "notify.unread": "无法读取的文件：%1。",
+  "notify.fallback": "clamd 已停止，因此使用了 clamscan。",
+  "notify.threat": "检测到威胁",
+  "notify.threatBody": "受感染文件：%1。日志：%2",
+  "notify.failed": "扫描失败",
+  "notify.failedBody": "查看日志：%1",
+  "error.alreadyRunning": "已有扫描正在运行（单元 %1）；请等待或使用 'clamav-scan cancel'",
+  "error.folderNotFound": "未找到文件夹：'%1'；请输入一个存在的文件夹",
+  "error.lockHeld": "另一个扫描持有锁 %1；请等待它结束",
+  "error.noScan": "没有正在进行的扫描"
+}

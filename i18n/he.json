@@ -1,0 +1,80 @@
+{
+  "pill.scanning": "סורק…",
+  "pill.never": "אף פעם",
+  "pill.today": "היום",
+  "pill.daysAgo": {
+    "one": "לפני יום",
+    "two": "לפני יומיים",
+    "other": "לפני %1 ימים"
+  },
+  "hero.scanning": "סורק את %1",
+  "hero.never": "עדיין לא בוצעה סריקה מלאה",
+  "hero.today": "הסריקה המלאה האחרונה: היום",
+  "hero.daysAgo": {
+    "one": "הסריקה המלאה האחרונה: לפני יום",
+    "two": "הסריקה המלאה האחרונה: לפני יומיים",
+    "other": "הסריקה המלאה האחרונה: לפני %1 ימים"
+  },
+  "tooltip.alert": "ClamAV: זוהה איום, יש לעיין בהתראה",
+  "tooltip.alertScanning": "ClamAV: זוהה איום, יש לעיין בהתראה (סורק…)",
+  "tooltip.scanning": "ClamAV: סורק…",
+  "tooltip.never": "ClamAV: עדיין לא בוצעה סריקה מלאה",
+  "tooltip.today": "ClamAV: הסריקה המלאה האחרונה היום",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: הסריקה המלאה האחרונה לפני יום",
+    "two": "ClamAV: הסריקה המלאה האחרונה לפני יומיים",
+    "other": "ClamAV: הסריקה המלאה האחרונה לפני %1 ימים"
+  },
+  "panel.fullScan": "סריקה מלאה",
+  "panel.scanFolder": "סריקת תיקייה…",
+  "panel.cancel": "ביטול",
+  "panel.folderPlaceholder": "נתיב התיקייה, למשל ~/Downloads",
+  "panel.recentScans": "סריקות אחרונות",
+  "panel.noScans": "עדיין לא נרשמו סריקות.",
+  "panel.commandFailed": "הפקודה נכשלה (קוד יציאה %1).",
+  "dependency.jq": "jq אינו מותקן, ובלעדיו אי אפשר להריץ סריקה. אפשר להתקין עם: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV אינו מותקן. אפשר להתקין עם: sudo pacman -S clamav",
+  "dependency.clamd": "clamd מושבת, ולכן ייעשה שימוש ב־clamscan האיטי בהרבה. אפשר להפעיל עם: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "זוהה איום",
+  "alert.infectedFiles": {
+    "one": "קובץ נגוע אחד",
+    "two": "שני קבצים נגועים",
+    "other": "%1 קבצים נגועים"
+  },
+  "alert.more": "ועוד %1",
+  "alert.log": "יומן: %1",
+  "alert.markReviewed": "סימון כנבדק",
+  "history.full": "מלאה",
+  "history.folder": "תיקייה",
+  "history.files": {
+    "one": "קובץ אחד",
+    "two": "שני קבצים",
+    "other": "%1 קבצים"
+  },
+  "status.ok": "נקייה",
+  "status.infected": "נגועה",
+  "status.infectedCount": {
+    "one": "נגועים: %1",
+    "two": "נגועים: %1",
+    "other": "נגועים: %1"
+  },
+  "status.error": "שגיאה",
+  "status.cancelled": "בוטלה",
+  "duration.hours": "%1 שע׳ %2 דק׳",
+  "duration.minutes": "%1 דק׳ %2 שנ׳",
+  "duration.seconds": "%1 שנ׳",
+  "notify.alreadyRunning": "סריקה כבר פועלת.",
+  "notify.cancelled": "הסריקה בוטלה",
+  "notify.done": "הסריקה הסתיימה",
+  "notify.doneBody": "קבצים שנסרקו: %1. לא נמצאו איומים. משך: %2.",
+  "notify.unread": "קבצים שלא ניתן היה לקרוא: %1.",
+  "notify.fallback": "clamd היה מושבת, ולכן נעשה שימוש ב־clamscan.",
+  "notify.threat": "זוהה איום",
+  "notify.threatBody": "קבצים נגועים: %1. יומן: %2",
+  "notify.failed": "הסריקה נכשלה",
+  "notify.failedBody": "ראו את היומן: %1",
+  "error.alreadyRunning": "סריקה כבר פועלת (יחידה %1); יש להמתין או להשתמש ב־'clamav-scan cancel'",
+  "error.folderNotFound": "התיקייה לא נמצאה: '%1'; יש לציין תיקייה קיימת",
+  "error.lockHeld": "סריקה אחרת מחזיקה בנעילה %1; יש להמתין לסיומה",
+  "error.noScan": "אין סריקה פעילה"
+}

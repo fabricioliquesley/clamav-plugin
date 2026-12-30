@@ -1,0 +1,68 @@
+{
+  "pill.scanning": "掃描中…",
+  "pill.never": "從未",
+  "pill.today": "今天",
+  "pill.daysAgo": {
+    "other": "%1 天前"
+  },
+  "hero.scanning": "正在掃描 %1",
+  "hero.never": "尚未進行完整掃描",
+  "hero.today": "上次完整掃描：今天",
+  "hero.daysAgo": {
+    "other": "上次完整掃描：%1 天前"
+  },
+  "tooltip.alert": "ClamAV：偵測到威脅，請查看警示",
+  "tooltip.alertScanning": "ClamAV：偵測到威脅，請查看警示（掃描中…）",
+  "tooltip.scanning": "ClamAV：掃描中…",
+  "tooltip.never": "ClamAV：尚未進行完整掃描",
+  "tooltip.today": "ClamAV：上次完整掃描是今天",
+  "tooltip.daysAgo": {
+    "other": "ClamAV：上次完整掃描是 %1 天前"
+  },
+  "panel.fullScan": "完整掃描",
+  "panel.scanFolder": "掃描資料夾…",
+  "panel.cancel": "取消",
+  "panel.folderPlaceholder": "資料夾路徑，例如 ~/Downloads",
+  "panel.recentScans": "最近的掃描",
+  "panel.noScans": "尚無掃描紀錄。",
+  "panel.commandFailed": "指令失敗（結束代碼 %1）。",
+  "dependency.jq": "未安裝 jq，沒有它就無法執行任何掃描。安裝指令：sudo pacman -S jq",
+  "dependency.clamav": "未安裝 ClamAV。安裝指令：sudo pacman -S clamav",
+  "dependency.clamd": "clamd 已停止，將使用慢得多的 clamscan。啟用指令：sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "偵測到威脅",
+  "alert.infectedFiles": {
+    "other": "%1 個受感染檔案"
+  },
+  "alert.more": "另有 %1 個",
+  "alert.log": "記錄檔：%1",
+  "alert.markReviewed": "標示為已檢視",
+  "history.full": "完整",
+  "history.folder": "資料夾",
+  "history.files": {
+    "other": "%1 個檔案"
+  },
+  "status.ok": "無威脅",
+  "status.infected": "已感染",
+  "status.infectedCount": {
+    "other": "%1 個感染"
+  },
+  "status.error": "錯誤",
+  "status.cancelled": "已取消",
+  "duration.hours": "%1 小時 %2 分",
+  "duration.minutes": "%1 分 %2 秒",
+  "duration.seconds": "%1 秒",
+  "notify.alreadyRunning": "已有掃描正在執行。",
+  "notify.cancelled": "掃描已取消",
+  "notify.done": "掃描完成",
+  "notify.doneBody": "已掃描檔案：%1。未發現威脅。耗時：%2。",
+  "notify.unread": "無法讀取的檔案：%1。",
+  "notify.fallback": "clamd 已停止，因此使用了 clamscan。",
+  "notify.threat": "偵測到威脅",
+  "notify.threatBody": "受感染檔案：%1。記錄檔：%2",
+  "notify.failed": "掃描失敗",
+  "notify.failedBody": "查看記錄檔：%1",
+  "error.alreadyRunning": "已有掃描正在執行（單元 %1）；請等待或使用 'clamav-scan cancel'",
+  "error.folderNotFound": "找不到資料夾：'%1'；請輸入存在的資料夾",
+  "error.lockHeld": "另一個掃描持有鎖定 %1；請等待它結束",
+  "error.noScan": "沒有進行中的掃描"
+}

@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "स्कैन हो रहा है…",
+  "pill.never": "कभी नहीं",
+  "pill.today": "आज",
+  "pill.daysAgo": {
+    "one": "%1 दिन पहले",
+    "other": "%1 दिन पहले"
+  },
+  "hero.scanning": "%1 स्कैन हो रहा है",
+  "hero.never": "अभी तक कोई पूरा स्कैन नहीं",
+  "hero.today": "आखिरी पूरा स्कैन आज",
+  "hero.daysAgo": {
+    "one": "आखिरी पूरा स्कैन %1 दिन पहले",
+    "other": "आखिरी पूरा स्कैन %1 दिन पहले"
+  },
+  "tooltip.alert": "ClamAV: खतरा मिला, अलर्ट देखें",
+  "tooltip.alertScanning": "ClamAV: खतरा मिला, अलर्ट देखें (स्कैन हो रहा है…)",
+  "tooltip.scanning": "ClamAV: स्कैन हो रहा है…",
+  "tooltip.never": "ClamAV: अभी तक कोई पूरा स्कैन नहीं",
+  "tooltip.today": "ClamAV: आखिरी पूरा स्कैन आज",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: आखिरी पूरा स्कैन %1 दिन पहले",
+    "other": "ClamAV: आखिरी पूरा स्कैन %1 दिन पहले"
+  },
+  "panel.fullScan": "पूरा स्कैन",
+  "panel.scanFolder": "फ़ोल्डर स्कैन करें…",
+  "panel.cancel": "रद्द करें",
+  "panel.folderPlaceholder": "फ़ोल्डर का पाथ, जैसे ~/Downloads",
+  "panel.recentScans": "हाल के स्कैन",
+  "panel.noScans": "अभी तक कोई स्कैन दर्ज नहीं हुआ।",
+  "panel.commandFailed": "कमांड विफल रहा (एग्ज़िट कोड %1)।",
+  "dependency.jq": "jq इंस्टॉल नहीं है, और इसके बिना कोई स्कैन नहीं चल सकता। इसे इंस्टॉल करें: sudo pacman -S jq",
+  "dependency.clamav": "ClamAV इंस्टॉल नहीं है। इसे इंस्टॉल करें: sudo pacman -S clamav",
+  "dependency.clamd": "clamd बंद है, इसलिए कहीं धीमा clamscan इस्तेमाल होगा। इसे चालू करें: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "खतरा मिला",
+  "alert.infectedFiles": {
+    "one": "%1 संक्रमित फ़ाइल",
+    "other": "%1 संक्रमित फ़ाइल"
+  },
+  "alert.more": "और %1 अन्य",
+  "alert.log": "लॉग: %1",
+  "alert.markReviewed": "समीक्षा की गई के रूप में चिह्नित करें",
+  "history.full": "पूरा",
+  "history.folder": "फ़ोल्डर",
+  "history.files": {
+    "one": "%1 फ़ाइल",
+    "other": "%1 फ़ाइल"
+  },
+  "status.ok": "साफ़",
+  "status.infected": "संक्रमित",
+  "status.infectedCount": {
+    "one": "%1 संक्रमित",
+    "other": "%1 संक्रमित"
+  },
+  "status.error": "त्रुटि",
+  "status.cancelled": "रद्द",
+  "duration.hours": "%1 घं %2 मि",
+  "duration.minutes": "%1 मि %2 से",
+  "duration.seconds": "%1 से",
+  "notify.alreadyRunning": "एक स्कैन पहले से चल रहा है।",
+  "notify.cancelled": "स्कैन रद्द किया गया",
+  "notify.done": "स्कैन पूरा हुआ",
+  "notify.doneBody": "स्कैन की गई फ़ाइलें: %1। कोई खतरा नहीं मिला। अवधि: %2।",
+  "notify.unread": "फ़ाइलें जिन्हें पढ़ा नहीं जा सका: %1।",
+  "notify.fallback": "clamd बंद था, इसलिए clamscan इस्तेमाल हुआ।",
+  "notify.threat": "खतरा मिला",
+  "notify.threatBody": "संक्रमित फ़ाइलें: %1। लॉग: %2",
+  "notify.failed": "स्कैन विफल रहा",
+  "notify.failedBody": "लॉग देखें: %1",
+  "error.alreadyRunning": "एक स्कैन पहले से चल रहा है (यूनिट %1); इंतज़ार करें या 'clamav-scan cancel' इस्तेमाल करें",
+  "error.folderNotFound": "फ़ोल्डर नहीं मिला: '%1'; कोई मौजूदा फ़ोल्डर दें",
+  "error.lockHeld": "दूसरा स्कैन लॉक %1 पकड़े हुए है; उसके खत्म होने का इंतज़ार करें",
+  "error.noScan": "कोई स्कैन नहीं चल रहा"
+}

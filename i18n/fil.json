@@ -1,0 +1,74 @@
+{
+  "pill.scanning": "nag-i-scan…",
+  "pill.never": "hindi kailanman",
+  "pill.today": "ngayon",
+  "pill.daysAgo": {
+    "one": "%1 araw na ang nakalipas",
+    "other": "%1 araw na ang nakalipas"
+  },
+  "hero.scanning": "Ini-scan ang %1",
+  "hero.never": "Wala pang buong scan",
+  "hero.today": "Huling buong scan ngayon",
+  "hero.daysAgo": {
+    "one": "Huling buong scan %1 araw na ang nakalipas",
+    "other": "Huling buong scan %1 araw na ang nakalipas"
+  },
+  "tooltip.alert": "ClamAV: may natukoy na banta, suriin ang alerto",
+  "tooltip.alertScanning": "ClamAV: may natukoy na banta, suriin ang alerto (nag-i-scan…)",
+  "tooltip.scanning": "ClamAV: nag-i-scan…",
+  "tooltip.never": "ClamAV: wala pang buong scan",
+  "tooltip.today": "ClamAV: huling buong scan ngayon",
+  "tooltip.daysAgo": {
+    "one": "ClamAV: huling buong scan %1 araw na ang nakalipas",
+    "other": "ClamAV: huling buong scan %1 araw na ang nakalipas"
+  },
+  "panel.fullScan": "Buong scan",
+  "panel.scanFolder": "I-scan ang folder…",
+  "panel.cancel": "Kanselahin",
+  "panel.folderPlaceholder": "Path ng folder, hal. ~/Downloads",
+  "panel.recentScans": "Mga kamakailang scan",
+  "panel.noScans": "Wala pang naitalang scan.",
+  "panel.commandFailed": "Nabigo ang command (exit code %1).",
+  "dependency.jq": "Hindi naka-install ang jq, at walang scan na tatakbo kung wala ito. I-install gamit ang: sudo pacman -S jq",
+  "dependency.clamav": "Hindi naka-install ang ClamAV. I-install gamit ang: sudo pacman -S clamav",
+  "dependency.clamd": "Nakahinto ang clamd, kaya gagamitin ang mas mabagal na clamscan. I-enable gamit ang: sudo systemctl enable --now clamav-daemon",
+  "alert.threat": "May natukoy na banta",
+  "alert.infectedFiles": {
+    "one": "%1 infected na file",
+    "other": "%1 infected na file"
+  },
+  "alert.more": "at %1 pa",
+  "alert.log": "Log: %1",
+  "alert.markReviewed": "Markahan bilang nasuri na",
+  "history.full": "Buo",
+  "history.folder": "Folder",
+  "history.files": {
+    "one": "%1 file",
+    "other": "%1 file"
+  },
+  "status.ok": "malinis",
+  "status.infected": "infected",
+  "status.infectedCount": {
+    "one": "%1 infected",
+    "other": "%1 infected"
+  },
+  "status.error": "error",
+  "status.cancelled": "kinansela",
+  "duration.hours": "%1h %2min",
+  "duration.minutes": "%1min %2s",
+  "duration.seconds": "%1s",
+  "notify.alreadyRunning": "May tumatakbo nang scan.",
+  "notify.cancelled": "Kinansela ang scan",
+  "notify.done": "Tapos na ang scan",
+  "notify.doneBody": "Mga na-scan na file: %1. Walang nakitang banta. Tagal: %2.",
+  "notify.unread": "Mga file na hindi nabasa: %1.",
+  "notify.fallback": "Nakahinto ang clamd, kaya ginamit ang clamscan.",
+  "notify.threat": "May natukoy na banta",
+  "notify.threatBody": "Mga infected na file: %1. Log: %2",
+  "notify.failed": "Nabigo ang scan",
+  "notify.failedBody": "Tingnan ang log: %1",
+  "error.alreadyRunning": "may tumatakbo nang scan (unit %1); maghintay o gamitin ang 'clamav-scan cancel'",
+  "error.folderNotFound": "hindi nahanap ang folder: '%1'; maglagay ng folder na umiiral",
+  "error.lockHeld": "may ibang scan na may hawak ng lock %1; hintaying matapos ito",
+  "error.noScan": "walang scan na tumatakbo"
+}
