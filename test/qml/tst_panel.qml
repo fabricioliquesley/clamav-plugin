@@ -40,6 +40,7 @@ TestCase {
   function init() {
     FakeDisk.reset()
     Quickshell.environment = { HOME: "/home/teste" }
+    Commons.I18n.language = "pt-BR"
   }
 
   function openPanel(settings) {
@@ -80,6 +81,11 @@ TestCase {
   function startScan() {
     FakeDisk.write(stateDir + "/current.json",
       JSON.stringify({ target: "/home/teste/Fotos", started: new Date(Date.now() - 65000).toISOString() }))
+  }
+
+  function test_titulo_sem_varredura_completa() {
+    openPanel()
+    compare(part("hero").title, "Nenhuma varredura completa")
   }
 
   function test_clicar_de_novo_na_pilula_fecha() {
@@ -196,9 +202,33 @@ TestCase {
     compare(rows.length, 2)
     compare(findChild(rows[0], "status").text, "2 infectados")
     compare(findChild(rows[0], "status").color, Commons.Color.urgent)
-    compare(rows[1].details, "Completa · 28/12 10:03 · 2min 05s · 48.210 arquivos")
+    compare(rows[1].details, "Completa · 28/12 10:03 · 2min 5s · 48210 arquivos")
     compare(findChild(rows[1], "status").color, Commons.Color.popups.text)
     verify(!part("emptyHistory").visible)
+  }
+
+  function test_painel_no_idioma_do_omarchy() {
+    Commons.I18n.language = "en"
+    FakeDisk.results = { check: { out: "clamd\n" } }
+    openPanel()
+    compare(part("full").text, "Full scan")
+    compare(part("choose").text, "Scan folder…")
+    compare(part("hero").title, "No full scan yet")
+    compare(part("emptyHistory").text, "No scans recorded yet.")
+    verify(parts("warning")[0].text.indexOf("clamd is stopped") === 0)
+    compare(part("folderField").placeholderText, "Folder path, e.g. ~/Downloads")
+  }
+
+  // Trocar o idioma no Omarchy com o painel aberto atualiza os textos (RNF-T8).
+  function test_troca_de_idioma_com_o_painel_aberto() {
+    writeScans([{ type: "full", target: "/home/teste", status: "infected", infected: 2, started: "2026-12-28T10:03:00", duration: 3, files: 1 }])
+    openPanel()
+    var row = parts("historyRow")[0]
+    compare(findChild(row, "status").text, "2 infectados")
+    Commons.I18n.language = "en"
+    compare(findChild(row, "status").text, "2 infected")
+    compare(row.details, "Full · 28/12 10:03 · 3s · 1 file")
+    compare(part("cancel").text, "Cancel")
   }
 
   function test_avisa_dependencias_ausentes_ao_abrir() {

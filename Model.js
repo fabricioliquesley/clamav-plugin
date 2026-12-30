@@ -68,22 +68,52 @@ function pillIcon(state) {
   return ICONS[state] || ICONS.fresh
 }
 
+// Uma mensagem é chave do catálogo em i18n/, argumentos para %1, %2… e,
+// se tiver plural, a contagem; o QML traduz com translate() (docs/decisoes.md D29).
+function message(key, args, count) {
+  return { key: key, args: args || [], count: count }
+}
+
+// "Hoje" e "há N dias" são frases inteiras em cada lugar: juntar pedaços
+// traduzidos quebra em idiomas com outra ordem de palavras.
+var SINCE = {
+  pill: { never: "pill.never", today: "pill.today", daysAgo: "pill.daysAgo" },
+  hero: { never: "hero.never", today: "hero.today", daysAgo: "hero.daysAgo" },
+  tooltip: { never: "tooltip.never", today: "tooltip.today", daysAgo: "tooltip.daysAgo" }
+}
+
+function sinceMessage(keys, days) {
+  if (days < 0) return message(keys.never)
+  if (days === 0) return message(keys.today)
+  return message(keys.daysAgo, [days], days)
+}
+
 function pillText(days, running) {
-  if (running) return "varrendo…"
-  if (days < 0) return "nunca"
-  if (days === 0) return "hoje"
-  return days === 1 ? "há 1 dia" : "há " + days + " dias"
+  return running ? message("pill.scanning") : sinceMessage(SINCE.pill, days)
 }
 
 function heroTitle(days) {
-  return days < 0 ? "Nenhuma varredura completa" : "Última varredura completa " + pillText(days, false)
+  return sinceMessage(SINCE.hero, days)
 }
 
 function tooltip(days, running, hasAlert) {
-  if (hasAlert) return "ClamAV: ameaça detectada, revise o alerta" + (running ? " (varrendo…)" : "")
-  if (running) return "ClamAV: varrendo…"
-  if (days < 0) return "ClamAV: nenhuma varredura completa"
-  return "ClamAV: última varredura completa " + pillText(days, false)
+  if (hasAlert) return message(running ? "tooltip.alertScanning" : "tooltip.alert")
+  return running ? message("tooltip.scanning") : sinceMessage(SINCE.tooltip, days)
+}
+
+// strings é um Commons.Translations; numbers, o Commons.I18n, para números
+// no idioma do Omarchy. Uma passada só: um %1 dentro de um caminho fica intacto.
+// Vazio enquanto o painel ainda não recebeu os catálogos do BarWidget.
+function translate(msg, strings, numbers) {
+  if (!msg) return ""
+  if (msg.text !== undefined) return msg.text
+  if (!strings) return ""
+  var text = msg.count === undefined ? strings.t(msg.key) : strings.tn(msg.key, msg.count)
+  return text.replace(/%([1-9])/g, function(hole, index) {
+    var arg = msg.args[index - 1]
+    if (arg === undefined) return hole
+    return typeof arg === "number" ? numbers.formatNumber(arg) : String(arg)
+  })
 }
 
 // Caminho local de uma URL file://, com espaços e acentos decodificados.

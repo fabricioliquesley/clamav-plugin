@@ -1,11 +1,22 @@
 import QtQuick
 import QtTest
+import qs.Commons as Commons
 import "../../Model.js" as Model
 
 TestCase {
   name: "Model"
 
   readonly property date now: new Date(2026, 11, 28, 10, 0, 0)
+
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("../../i18n") }
+
+  function init() {
+    Commons.I18n.language = "pt-BR"
+  }
+
+  function tr(msg) {
+    return Model.translate(msg, strings, Commons.I18n)
+  }
 
   function line(fields) {
     var scan = { type: "full", status: "ok", ended: "2026-12-25T10:00:00" }
@@ -105,7 +116,7 @@ TestCase {
   }
 
   function test_texto(row) {
-    compare(Model.pillText(row.days, row.running), row.expected)
+    compare(tr(Model.pillText(row.days, row.running)), row.expected)
   }
 
   // O estado se distingue pelo ícone, não só pela cor (RF4).
@@ -122,11 +133,46 @@ TestCase {
   }
 
   function test_tooltip() {
-    compare(Model.tooltip(-1, false, false), "ClamAV: nenhuma varredura completa")
-    compare(Model.tooltip(0, false, false), "ClamAV: última varredura completa hoje")
-    compare(Model.tooltip(12, false, false), "ClamAV: última varredura completa há 12 dias")
-    compare(Model.tooltip(12, true, false), "ClamAV: varrendo…")
-    compare(Model.tooltip(0, false, true), "ClamAV: ameaça detectada, revise o alerta")
-    compare(Model.tooltip(0, true, true), "ClamAV: ameaça detectada, revise o alerta (varrendo…)")
+    compare(tr(Model.tooltip(-1, false, false)), "ClamAV: nenhuma varredura completa")
+    compare(tr(Model.tooltip(0, false, false)), "ClamAV: última varredura completa hoje")
+    compare(tr(Model.tooltip(12, false, false)), "ClamAV: última varredura completa há 12 dias")
+    compare(tr(Model.tooltip(12, true, false)), "ClamAV: varrendo…")
+    compare(tr(Model.tooltip(0, false, true)), "ClamAV: ameaça detectada, revise o alerta")
+    compare(tr(Model.tooltip(0, true, true)), "ClamAV: ameaça detectada, revise o alerta (varrendo…)")
+  }
+
+  function test_titulo_do_painel() {
+    compare(tr(Model.heroTitle(-1)), "Nenhuma varredura completa")
+    compare(tr(Model.heroTitle(0)), "Última varredura completa hoje")
+    compare(tr(Model.heroTitle(1)), "Última varredura completa há 1 dia")
+  }
+
+  function test_textos_em_ingles() {
+    Commons.I18n.language = "en"
+    compare(tr(Model.pillText(1, false)), "1 day ago")
+    compare(tr(Model.pillText(12, false)), "12 days ago")
+    compare(tr(Model.tooltip(-1, false, false)), "ClamAV: no full scan yet")
+    compare(tr(Model.heroTitle(0)), "Last full scan today")
+  }
+
+  // Sem catálogo do idioma, vale o inglês (Commons.Translations).
+  function test_idioma_sem_catalogo_usa_o_ingles() {
+    Commons.I18n.language = "xx"
+    compare(tr(Model.pillText(-1, false)), "never")
+  }
+
+  // Números saem com os dígitos do idioma (docs/decisoes.md D33).
+  function test_numeros_seguem_o_idioma() {
+    Commons.I18n.language = "fa"
+    verify(tr(Model.pillText(12, false)).indexOf("۱۲") >= 0)
+  }
+
+  function test_argumento_com_porcento_fica_intacto() {
+    compare(tr(Model.message("hero.scanning", ["/tmp/100%1"])), "Varrendo /tmp/100%1")
+  }
+
+  function test_texto_pronto_nao_passa_pelo_catalogo() {
+    compare(tr({ text: "erro do wrapper" }), "erro do wrapper")
+    compare(tr(null), "")
   }
 }

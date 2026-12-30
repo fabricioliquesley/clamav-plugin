@@ -34,6 +34,7 @@ TestCase {
     Quickshell.environment = { HOME: "/home/teste" }
     Commons.Style.reduceMotion = false
     fakeBar.vertical = false
+    Commons.I18n.language = "pt-BR"
   }
 
   function createPill(settings) {
@@ -145,6 +146,23 @@ TestCase {
     var pill = createPill()
     FakeDisk.write("/estado/clamav-widget/current.json", "{\"id\":\"x\"}")
     compare(pill.button.labelText, "varrendo…")
+  }
+
+  function test_textos_no_idioma_do_omarchy() {
+    Commons.I18n.language = "en"
+    writeFullScan(12)
+    var pill = createPill()
+    compare(pill.button.labelText, "12 days ago")
+    compare(pill.button.tooltipText, "ClamAV: last full scan 12 days ago")
+  }
+
+  // Trocar o idioma no Omarchy atualiza a pílula sem recarregar (RNF-T8).
+  function test_troca_de_idioma_ao_vivo() {
+    writeFullScan(1)
+    var pill = createPill()
+    compare(pill.button.labelText, "há 1 dia")
+    Commons.I18n.language = "en"
+    compare(pill.button.labelText, "1 day ago")
   }
 
   function test_tamanho_vem_do_botao() {

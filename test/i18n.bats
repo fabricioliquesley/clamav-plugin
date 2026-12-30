@@ -11,7 +11,9 @@ setup() {
 readonly KEY_PATTERN='"(pill|hero|tooltip|panel|dependency|alert|history|status|duration|notify|error)\.[A-Za-z]+"'
 
 used_keys() {
-	grep -ohE "$KEY_PATTERN" ./*.qml ./*.js bin/clamav-scan bin/lib/*.sh 2>/dev/null | tr -d '"' | sort -u
+	# "alert.json" é o arquivo de estado, não uma chave.
+	grep -ohE "$KEY_PATTERN" ./*.qml ./*.js bin/clamav-scan bin/lib/*.sh 2>/dev/null |
+		tr -d '"' | grep -vE '\.(json|jsonl|log)$' | sort -u
 }
 
 catalog_keys() { # catalog_keys <arquivo>
@@ -62,4 +64,10 @@ catalog_keys() { # catalog_keys <arquivo>
 		echo "$catalog: $output"
 		[ -z "$output" ]
 	done
+}
+
+@test "toda chave usada no código existe no en.json" {
+	run comm -23 <(used_keys) <(catalog_keys i18n/en.json)
+	echo "$output"
+	[ -z "$output" ]
 }

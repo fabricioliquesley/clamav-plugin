@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Commons
 import qs.Commons as Commons
+import "Model.js" as Model
 import "PanelModel.js" as PanelModel
 
 // Uma varredura do histórico: alvo, tipo, data, duração, arquivos e status (RF5).
@@ -11,17 +12,22 @@ RowLayout {
 
   required property var scan
   property string home: ""
+  property Commons.Translations strings: null
   property color foreground: Commons.Color.popups.text
   property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   readonly property bool failed: scan.status === "infected" || scan.status === "error"
   readonly property string details: [
-    scan.type === "full" ? "Completa" : "Pasta",
+    tr(Model.message(scan.type === "full" ? "history.full" : "history.folder")),
     Qt.formatDateTime(new Date(scan.started), "dd/MM HH:mm"),
-    PanelModel.formatDuration(scan.duration),
-    PanelModel.formatFiles(scan.files)
+    tr(PanelModel.formatDuration(scan.duration)),
+    tr(PanelModel.formatFiles(scan.files))
   ].filter(function(part) { return part !== "" }).join(" · ")
+
+  function tr(message) {
+    return Model.translate(message, strings, Commons.I18n)
+  }
 
   spacing: Style.spacing.rowGap
 
@@ -59,7 +65,7 @@ RowLayout {
 
   Label {
     objectName: "status"
-    text: PanelModel.statusLabel(root.scan.status, root.scan.infected)
+    text: root.tr(PanelModel.statusLabel(root.scan.status, root.scan.infected))
     color: root.failed ? root.urgent : root.foreground
   }
 }

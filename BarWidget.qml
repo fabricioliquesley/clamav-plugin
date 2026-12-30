@@ -32,6 +32,15 @@ BarWidget {
   function close() { if (panelLoader.item) panelLoader.item.close() }
   function closeForPopoutSwitch() { if (panelLoader.item) panelLoader.item.closeForPopoutSwitch() }
 
+  // Catálogos em i18n/, no idioma escolhido no Omarchy, ao vivo (docs/decisoes.md D27).
+  readonly property Commons.Translations strings: Commons.Translations {
+    directory: Qt.resolvedUrl("i18n")
+  }
+
+  function tr(message) {
+    return Model.translate(message, strings, Commons.I18n)
+  }
+
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
@@ -49,6 +58,7 @@ BarWidget {
       item.anchorItem = button
       item.hostWidget = root
       item.scanState = scanState
+      item.strings = root.strings
     }
   }
 
@@ -74,8 +84,8 @@ BarWidget {
       anchors.fill: parent
       bar: root.bar
       text: Model.pillIcon(root.pillState)
-      labelText: root.vertical ? "" : Model.pillText(scanState.daysSinceFull, scanState.running)
-      tooltipText: Model.tooltip(scanState.daysSinceFull, scanState.running, scanState.hasAlert)
+      labelText: root.vertical ? "" : root.tr(Model.pillText(scanState.daysSinceFull, scanState.running))
+      tooltipText: root.tr(Model.tooltip(scanState.daysSinceFull, scanState.running, scanState.hasAlert))
       foreground: root.stateColor
       onPressed: root.opened ? root.close() : root.open()
     }

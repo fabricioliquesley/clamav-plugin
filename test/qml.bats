@@ -8,6 +8,8 @@ setup() {
 	# No Arch as ferramentas do Qt 6 ficam fora do PATH.
 	PATH="$PATH:/usr/lib/qt6/bin"
 	export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+	# O fake do Commons.Translations lê os catálogos de i18n/ por XHR.
+	export QML_XHR_ALLOW_FILE_READ=1
 }
 
 run_qml_test() { # run_qml_test <arquivo>
